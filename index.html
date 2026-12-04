@@ -78,6 +78,23 @@ button:active{transform:scale(.97)}
 .pl-s:hover{border-color:var(--ink);transform:translateY(-1px)}.pl-s span{font-size:13.5px;color:var(--mute);line-height:1.4}.pl-s em{font-style:normal;font-size:12.5px;font-weight:600}
 .pl-sig{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
 pre.tab{margin:10px 0 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.pp-share{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.pp-share>div{display:grid;gap:2px}
+#pubProf{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:rise .3s ease both}#pubProf[hidden]{display:none}
+.pp-in{max-width:760px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left)) 60px}
+.pp-hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 14%,var(--card)),var(--card))}
+.pp-bg{position:absolute;inset:0;opacity:.9}.pp-bg svg{width:100%;height:100%}
+.pp-top{position:relative;display:flex;align-items:flex-end;gap:18px;padding:56px 20px 20px}
+.pp-av{flex:none;width:118px;height:118px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 46px Outfit,sans-serif;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}.pp-av img{width:100%;height:100%;object-fit:cover}
+.pp-k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pp-n{font:800 clamp(30px,8vw,54px)/1.02 Outfit,sans-serif;margin:4px 0;word-break:break-word}
+.pp-t{font-size:15px;color:var(--mute)}.pp-m{font-size:13px;margin-top:8px;color:var(--mute)}
+.pp-art{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.pp-art button{display:grid;justify-items:center;gap:4px;border:0;background:none;padding:10px 6px;border-radius:14px;color:var(--ink);transition:background .15s}
+.pp-art button:hover{background:var(--card)}.pp-art .thumb{border-radius:50%}.pp-art b{font-size:14px;text-align:center;line-height:1.2}.pp-art span{font-size:12px;color:var(--mute)}
+@media (max-width:480px){.pp-top{flex-direction:column;align-items:flex-start;padding-top:40px}.pp-av{width:104px;height:104px}}
+.anav{position:sticky;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:8px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.anav::-webkit-scrollbar{display:none}.anav .chip{flex:none;min-height:34px;font-size:13px}.anav .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gcard .full{font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
@@ -176,7 +193,7 @@ table.dt td:first-child{font:600 16px Outfit,sans-serif;color:var(--acc);width:6
 </style>
 <section class="view" id="v-theorie" hidden>
   <div class="card tip"><span class="k" id="tipK">Conseil du jour</span><button class="btn ghost small" id="tipNext" style="min-height:36px">Suivant</button><p id="tipTxt"></p></div>
-  <div class="seg" id="thSeg"><button data-t="g" class="on">Gammes, modes & degrés</button><button data-t="c">Cercle des quintes</button></div>
+  <div class="seg" id="thSeg"><button data-t="g" class="on">Gammes</button><button data-t="a">Accords</button><button data-t="c">Cercle</button></div>
   <div id="th-g">
     <div class="keys" id="keyGrid"></div>
     <div class="chips" id="scChips"></div>
@@ -189,6 +206,14 @@ table.dt td:first-child{font:600 16px Outfit,sans-serif;color:var(--acc);width:6
     <p class="cap" id="fbCap"></p>
     <div id="diaBox"></div>
     <div id="progBox"></div>
+  </div>
+  <div id="th-a" hidden>
+    <div class="card">
+      <label for="chIn" style="margin-top:0">Chercher un accord</label>
+      <form class="row" id="chForm" style="flex-wrap:nowrap"><input type="text" id="chIn" placeholder="ex. F#m7, Sol7, Bb, Dsus4, E5" autocomplete="off"><button class="btn pri" type="submit">Voir</button></form>
+      <p class="hint" style="margin:8px 0 0">Notation anglaise (C, Am7) ou française (Do, Lam7). Diagramme et son selon ton accordage actif.</p>
+    </div>
+    <div id="chQuick"></div>
   </div>
   <div id="th-c" hidden>
     <div class="circ"><svg id="circ" viewBox="0 0 360 360" role="img" aria-label="Cercle des quintes"></svg></div>
@@ -319,10 +344,6 @@ pre.sheet .ch{font-size:inherit;padding:0 3px;margin:0 -3px}
 </style>
 <section class="view" id="v-morceaux" hidden>
   <div id="songHome">
-    <div class="card">
-      <label for="chIn" style="margin-top:0">Chercher un accord</label>
-      <form class="row" id="chForm" style="flex-wrap:nowrap"><input type="text" id="chIn" placeholder="ex. F#m7, Sol7, Bb, Dsus4" autocomplete="off"><button class="btn pri" type="submit">Voir</button></form>
-    </div>
     <div class="row sp"><h2>Ma bibliothèque</h2><button class="btn pri" id="newSong">+ Morceau</button></div>
     <div class="seg" id="mSeg" style="margin-bottom:10px"><button data-m="a" class="on">Artistes</button><button data-m="s">Morceaux</button><button data-m="m">Matos</button></div>
     <input type="search" id="songQ" placeholder="Rechercher">
@@ -1324,7 +1345,11 @@ $('#thSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.thTab=
 $('#lblSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lbl=b.dataset.l;$$('#lblSeg button').forEach(x=>x.classList.toggle('on',x===b));renderFB()};
 $('#keyGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tonic=+b.dataset.k;store.set('tonic',S.tonic);renderScale()};
 $('#scChips').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;S.scale=b.dataset.s;store.set('scale',S.scale);renderScale()};
-function renderTheory(){renderTip();$$('#thSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.thTab));$('#th-g').hidden=S.thTab!=='g';$('#th-c').hidden=S.thTab!=='c';if(S.thTab==='g')renderScale();else renderCircle()}
+function renderTheory(){renderTip();$$('#thSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.thTab));$('#th-g').hidden=S.thTab!=='g';$('#th-c').hidden=S.thTab!=='c';$('#th-a').hidden=S.thTab!=='a';if(S.thTab==='g')renderScale();else if(S.thTab==='a')renderChQuick();else renderCircle()}
+function renderChQuick(){const nm=t=>disp(nname(bestSpell(t,scaleById('maj'))[0]));const ns=bestSpell(S.tonic,scaleById('maj')).map(nname),q=['','m','m','','','m','dim'],deg=['I','ii','iii','IV','V','vi','vii°'];
+  const grp=[['Accords de '+nm(S.tonic)+' majeur',ns.map((n,i)=>[deg[i],n+q[i]])],['Accords ouverts courants',['C','D','E','G','A','Am','Dm','Em'].map(x=>['',x])],['Power chords (metal)',['E5','D5','C5','B5','A5','G5','F5','B♭5'].map(x=>['',x])],['Couleurs',['Cmaj7','Am7','G7','Dsus4','Asus2','Cadd9','E7','Bm7♭5'].map(x=>['',x])]];
+  $('#chQuick').innerHTML=grp.map(g=>`<div class="pc-h" style="margin-top:18px"><h2 style="font-size:17px">${esc(g[0])}</h2></div><div class="chips">${g[1].map(c=>`<button class="chip" data-ch="${esc(c[1])}">${c[0]?`<small class="mute" style="margin-right:6px">${c[0]}</small>`:''}${esc(disp(c[1]))}</button>`).join('')}</div>`).join('')+'<p class="hint" style="margin-top:12px">La première ligne suit la tonique choisie dans l’onglet Gammes.</p>';
+  $('#chQuick').onclick=e=>{const b=e.target.closest('[data-ch]');if(b)showChord(b.dataset.ch.replace('♯','#').replace('♭','b'))}}
 function cur(){const sc=scaleById(S.scale);return {sc,ns:bestSpell(S.tonic,sc)}}
 function renderScale(){const {sc,ns}=cur();
   $('#keyGrid').innerHTML=Array.from({length:12},(_,k)=>{const lab=SH[k]===FL[k]?disp(SH[k]):disp(SH[k])+'/'+disp(FL[k]);return `<button data-k="${k}" class="${k===S.tonic?'on':''}" style="${lab.length>6?'font-size:12px':''}">${lab}</button>`}).join('');
@@ -1423,7 +1448,7 @@ function renderArtistDB(q){const mineN=artistsList().length;if(!S.atab)S.atab=mi
   ${isCat?`<div class="chips" id="aFam"><button class="chip ${S.afam===''?'on':''}" data-f="">Toutes familles</button>${FAMS.map((f,i)=>`<button class="chip ${S.afam===String(i)?'on':''}" data-f="${i}">${f}</button>`).join('')}</div>`:`<div class="chips" id="aFilt"><button class="chip ${S.afilt?'':'on'}" data-f="">Tous</button>${STATUS.map(s=>`<button class="chip ${S.afilt===s[0]?'on':''}" data-f="${s[0]}">${s[0]}${counts[s[0]]?' · '+counts[s[0]]:''}</button>`).join('')}</div>`}`;
   const total=A.length;if(A.length>S.alim)A=A.slice(0,S.alim);
   let body;if(!A.length)body=isCat?'<div class="empty">Aucun artiste trouvé. Crée sa fiche avec « + Artiste ».</div>':'<div class="empty">Aucun favori pour le moment. Ouvre le Catalogue et touche ☆ sur les groupes que tu aimes.</div>';
-  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv">${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${a.a.follow===true?'★ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}<div class="row sp small"><span class="mute">${a.n} morceau${a.n>1?'x':''}</span>${a.a.rating?starsH(a.a.rating):''}</div></div></button>`).join('')}</div>`;
+  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv">${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${a.a.follow===true?'★ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}${a.n||a.a.rating||CATFULL[a.k]?`<div class="row sp small">${CATFULL[a.k]?'<span class="full">✓ Fiche complète</span>':a.n?`<span class="mute">${a.n} morceau${a.n>1?'x':''}</span>`:'<span></span>'}${a.a.rating?starsH(a.a.rating):''}</div>`:''}</div></button>`).join('')}</div>`;
   else body=`<div class="scroll drag" style="margin:0 -16px;padding:0 16px"><table class="db"><thead><tr><th>Artiste</th><th>Statut</th><th>Genres</th><th>Pays</th><th>Formé en</th><th>Accordage</th><th>Note</th><th>Morceaux</th></tr></thead><tbody>${A.map(a=>`<tr data-a="${esc(a.name)}"><td><span class="nmc">${thumb(a.name,28)}${esc(a.name)}</span></td><td>${statH(a.a.status)}</td><td><div class="tags" style="flex-wrap:nowrap">${(a.a.genres||[]).map(g=>tagH(g)).join('')}</div></td><td>${esc(a.a.country||'')}</td><td>${esc(a.a.since||'')}</td><td>${esc(a.a.tuning||'')}</td><td>${starsH(a.a.rating)}</td><td>${a.n}</td></tr>`).join('')}</tbody></table></div>`;
   if(total>A.length)body+=`<button class="btn wide" id="aMore" style="margin-top:12px">Afficher plus (${total-A.length})</button>`;
   $('#songList').innerHTML=bar+body;$('#aSort').value=S.asort;
@@ -1519,6 +1544,12 @@ function learnAlbum(k,t,tracks){const a=S.artists[k],name=a.name,P=PLAY[k],tun=(
     let n=0;if($('#lrS').checked){tracks.slice().reverse().forEach((tt,i)=>{if(!S.songs.some(s=>akey(s.artist)===k&&s.title.toLowerCase()===tt.toLowerCase())){S.songs.unshift({id:'s'+Date.now().toString(36)+i,title:tt,artist:name,key:'',tun:tu,capo:0,bpm:'',tr:0,body:''});n++}});saveSongs()}
     if($('#lrA').checked){S.inst='g6';S.tun=tu;store.set('inst','g6');store.set('tun',tu);badge()}
     closeModal();toast('Objectif créé'+(n?' · '+n+' morceaux ajoutés':''));renderAlbum()}}
+function secNav(root,navSel,map){const nav=$(navSel);if(!nav)return;const hs=$$(root+' .wk-h').filter(h=>Object.keys(map).some(k=>h.textContent.trim().startsWith(k)));
+  nav.innerHTML=hs.map((h,i)=>{const k=Object.keys(map).find(k=>h.textContent.trim().startsWith(k));h.dataset.sec=i;return `<button class="chip" data-go="${i}">${map[k]}</button>`}).join('');
+  const hd=document.querySelector('header');nav.style.top=(hd?hd.offsetHeight:60)+'px';
+  nav.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const h=$(root+' [data-sec="'+b.dataset.go+'"]');if(h)window.scrollTo({top:h.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:60)-nav.offsetHeight-8,behavior:'smooth'})};
+  const mark=()=>{if(nav.offsetParent===null){removeEventListener('scroll',mark);return}const lim=(hd?hd.offsetHeight:60)+nav.offsetHeight+90;let cur=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<lim)cur=i});$$(navSel+' [data-go]').forEach(b=>{const on=+b.dataset.go===cur;if(on!==b.classList.contains('on')){b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})}})};
+  if(window._secMark)removeEventListener('scroll',window._secMark);window._secMark=mark;addEventListener('scroll',mark,{passive:true});mark()}
 function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.songs.filter(s=>akey(s.artist)===k);
   const albs=parseDisco(a.disco),rg=a.rg||{},tuns=(a.tunings&&a.tunings.length)?a.tunings:(a.tuning&&tunNotes(a.tuning)?[{n:a.tuning,notes:tunNotes(a.tuning),u:''}]:[]);
   const libKeys={};L.forEach(s=>{const kl=songKeyLabel(s);if(kl!=='—')libKeys[kl]=(libKeys[kl]||0)+1});const libTun={};L.forEach(s=>{const t=(INST.g6.s.find(x=>x[0]===s.tun)||INST.g6.s[0])[1];libTun[t]=(libTun[t]||0)+1});
@@ -1540,6 +1571,7 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
    <span>☺ Membres</span><div><input type="text" data-p="members" value="${esc(a.members||'')}" placeholder="Vide"></div>
    <span>▣ Photo</span><div class="row" style="gap:6px"><label class="btn filebtn" style="min-height:36px">${a.img?'Changer':'Ajouter'}<input type="file" accept="image/*" id="avImg" hidden></label>${a.img?'<button class="btn ghost" id="avDel" style="min-height:36px">Retirer</button>':''}</div>
   </div>
+  <nav class="anav drag" id="aNav" aria-label="Sections de la fiche"></nav>
   ${playHTML(k,a,name)}
   ${sec('Présentation',ta(WK[0]))}
   ${sec('Albums'+(albs.length?' · '+albs.length:''),albs.length?`<div class="albs anim">${albs.map(x=>{const id=rg[x.t],det=(a.ad||{})[x.t];return `<button class="alb" data-alb="${esc(x.t)}"><div class="cov">${coverArt(x.t)}${okRG(id)?`<img alt="" data-fb loading="lazy" src="https://coverartarchive.org/release-group/${id}/front-250">`:''}</div><b>${esc(x.t)}</b><span>${esc(x.y)}${det&&det.tracks&&det.tracks.length?' · '+det.tracks.length+' titres':''}</span></button>`}).join('')}</div>`:'')}
@@ -1571,7 +1603,7 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
   $('#pR').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r;setA(k,{rating:S.artists[k].rating===r?0:r});$$('#pR button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=S.artists[k].rating))};
   $('#wkN').onchange=e=>{const nn=e.target.value.trim();if(!nn||akey(nn)===k){setA(k,{name:nn||a.name});return}const nk=akey(nn);S.artists[nk]=Object.assign({},S.artists[nk],S.artists[k],{name:nn});delete S.artists[k];S.songs.forEach(s=>{if(akey(s.artist)===k)s.artist=nn});saveArt();saveSongs();S.curA=nn;renderArtist();toast('Artiste renommé')};
   $('#avBack').onclick=closeArtist;$('#avEnr').onclick=()=>enrichArtist(k);
-  $('#avGear').onclick=()=>gearForm(null,name);bindPlay(k,a);if($('#avDz'))$('#avDz').onclick=()=>dzPlay($('#dzA'),'artist',name);
+  $('#avGear').onclick=()=>gearForm(null,name);bindPlay(k,a);secNav('#artistView','#aNav',{'Jouer':'Jouer','Présentation':'Bio','Albums':'Albums','Accordages':'Accordages','Tonalités':'Tonalités','Matos':'Matos','Écouter':'Écouter','Actualité':'Actu','Morceaux':'Morceaux','Ce que':'Notes'});if($('#avDz'))$('#avDz').onclick=()=>dzPlay($('#dzA'),'artist',name);
   $$('#artistView .glst').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-gid]');if(b)gearForm(b.dataset.gid)});
   if($('#artistView .albs'))$('#artistView .albs').onclick=e=>{const b=e.target.closest('[data-alb]');if(b)openAlbum(k,b.dataset.alb)};
   $('#avImg').onchange=e=>{const f=e.target.files[0];if(!f)return;loadImg(f,url=>{setA(k,{img:url});renderArtist()},320)};
@@ -1896,8 +1928,40 @@ function wzRender(){const W=WZ,steps=['Instruments','Niveau','Styles','Objectif'
     const m=MAINS.find(x=>x[0]===W.main);if(m&&W.main!==prevMain){const t=m[3]>=0?GTPL[m[3]]:['Préparer un premier concert','Scène',['Choisir 5 morceaux pour la setlist','Les jouer au métronome sans erreur','Faire une répétition filmée','Jouer devant des amis','Trouver une date (bar, scène ouverte)']];
       if(!S.goals.some(g=>g.title===t[0])){S.goals.push({id:'g'+Date.now().toString(36),title:t[0],cat:t[1],due:'',steps:t[2].map(x=>({t:x,done:false})),done:false,created:today()});saveGoals()}}
     closeModal();toast(first?'Profil créé · premier objectif ajouté':'Profil mis à jour');renderParcours()}}
+
+function profPayload(){const X=xpCalc(),V=lvl(X.xp),favs=artistsList().filter(a=>a.a.follow===true).sort((x,y)=>((y.a.rating||0)-(x.a.rating||0))||x.name.localeCompare(y.name)).slice(0,12).map(a=>a.name),MM=MAINS.find(m=>m[0]===S.me.main);
+  return {v:1,n:(S.me.name||'').slice(0,40),t:(S.me.tag||'').slice(0,60),b:(S.me.bio||'').slice(0,240),i:S.me.inst.slice(0,6).map(x=>[String(x.n||'').slice(0,30),Math.max(0,LEVELS.indexOf(x.l))]),s:S.me.styles.slice(0,10),a:favs,m:MM?MM[1]:'',L:V.L,x:X.xp,k:S.songs.length,g:S.goals.filter(g=>g.done).length,d:streak()}}
+function profEncode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function profDecode(c){try{const b=c.replace(/-/g,'+').replace(/_/g,'/');const o=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));if(!o||typeof o!=='object')return null;const st=(x,n)=>String(x==null?'':x).slice(0,n),nb=x=>Math.max(0,Math.min(99999,parseInt(x)||0));
+  return {n:st(o.n,40),t:st(o.t,60),b:st(o.b,240),i:(Array.isArray(o.i)?o.i:[]).slice(0,6).map(x=>[st(x&&x[0],30),Math.max(0,Math.min(3,parseInt(x&&x[1])||0))]),s:(Array.isArray(o.s)?o.s:[]).slice(0,10).map(x=>st(x,40)),a:(Array.isArray(o.a)?o.a:[]).slice(0,12).map(x=>st(x,60)),m:st(o.m,40),L:nb(o.L)||1,x:nb(o.x),k:nb(o.k),g:nb(o.g),d:nb(o.d)}}catch(e){return null}}
+function profUrl(){return location.origin+location.pathname+'#u='+profEncode(profPayload())}
+function profHTML(P,mine){const ini=(P.n||'?').trim().slice(0,1).toUpperCase()||'?';
+  return `<div class="pp-hero"><div class="pp-bg">${bannerArt(P.n||'profil')}</div><div class="pp-top"><span class="pp-av">${mine&&S.me.img?`<img alt="" src="${esc(S.me.img)}">`:esc(ini)}</span><div style="min-width:0"><div class="pp-k">Profil musicien</div><h1 class="pp-n">${esc(P.n||'Musicien anonyme')}</h1>${P.t?`<div class="pp-t">${esc(P.t)}</div>`:''}<div class="pp-m">Niveau ${P.L} · ${P.x} XP · ${P.k} morceau${P.k>1?'x':''} · ${P.g} objectif${P.g>1?'s':''} atteint${P.g>1?'s':''}${P.d?' · '+P.d+' j d’affilée':''}</div></div></div></div>
+  ${P.a.length?`<div class="pc-h"><h2>Top artistes</h2><span class="small mute">${P.a.length}</span></div><div class="pp-art">${P.a.map(n=>`<button data-pa="${esc(n)}">${thumb(n,96)}<b>${esc(n)}</b><span>Artiste</span></button>`).join('')}</div>`:''}
+  ${P.i.length?`<div class="pc-h"><h2>Joue de</h2></div><div class="icards">${P.i.map(x=>`<div class="icard"><b>${esc(x[0])}</b><div class="lbar">${[0,1,2,3].map(i=>`<i class="${i<=x[1]?'on':''}"></i>`).join('')}</div><span class="small mute">${esc(LEVELS[x[1]])}</span></div>`).join('')}</div>`:''}
+  ${P.s.length?`<div class="pc-h"><h2>Styles</h2></div><div class="card"><div class="tags">${P.s.map(t=>tagH(t)).join('')}</div></div>`:''}
+  ${P.m?`<div class="pc-h"><h2>Priorité du moment</h2></div><div class="card"><b>${esc(P.m)}</b></div>`:''}
+  ${P.b?`<div class="pc-h"><h2>Son histoire</h2></div><div class="card"><p style="margin:0;white-space:pre-wrap">${esc(P.b)}</p></div>`:''}`}
+function openPubProfile(P){let o=$('#pubProf');if(!o){o=document.createElement('div');o.id='pubProf';document.body.appendChild(o)}
+  o.innerHTML=`<div class="pp-in"><div class="row sp" style="margin-bottom:12px"><button class="btn ghost" id="ppClose">← COUTEAU ZIK</button><span class="small mute">Profil partagé</span></div>${profHTML(P,false)}
+  <div class="card cta" style="margin-top:22px"><b style="font:600 18px Outfit,sans-serif">Toi aussi, crée ton profil</b><span class="small mute">Accordeur, théorie, fiches de groupes et parcours de progression. Gratuit.</span><button class="btn pri" id="ppMine" style="justify-self:center">Créer mon profil</button></div></div>`;
+  o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;
+  const close=v=>{o.hidden=true;document.body.style.overflow='';go(v)};
+  $('#ppClose').onclick=()=>close('studio');$('#ppMine').onclick=()=>{close('parcours');S.pc='profil';renderParcours()};
+  o.querySelector('.pp-art')&&(o.querySelector('.pp-art').onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;close('morceaux');openArtist(b.dataset.pa)})}
+function shareProfile(){const url=profUrl(),P=profPayload();
+  openModal(`<div class="mhead"><h3>Partager mon profil</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
+  <p class="small mute" style="margin-top:0">Un lien en lecture seule : nom, titre, niveau, instruments, styles, top artistes et histoire. Ta photo, ton journal et tes morceaux restent privés.</p>
+  ${!P.n?'<p class="hint" style="margin:0 0 10px">Astuce : ajoute ton nom en haut du Parcours avant de partager.</p>':''}
+  <div class="row" style="flex-wrap:nowrap;gap:8px"><input type="text" id="shU" readonly value="${esc(url)}" style="flex:1;min-width:0"><button class="btn pri" id="shC">Copier</button></div>
+  <div class="row" style="gap:8px;margin-top:10px">${navigator.share?'<button class="btn" id="shN">↗ Envoyer…</button>':''}<button class="btn" id="shP">Aperçu</button></div>
+  <p class="hint" style="margin:10px 0 0">Le lien est une photo de ton profil à l’instant T : repartage-le après tes progrès.</p>`);
+  $('#shU').onclick=e=>e.target.select();
+  $('#shC').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#shC').textContent='Copié ✓'}catch(e){$('#shU').select();$('#shC').textContent='Sélectionné'}};
+  if($('#shN'))$('#shN').onclick=()=>navigator.share({title:(P.n||'Mon')+' · COUTEAU ZIK',text:'Mon profil de musicien sur COUTEAU ZIK',url}).catch(()=>{});
+  $('#shP').onclick=()=>{closeModal();openPubProfile(P)}}
 function pcProfil(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L},favs=artistsList().filter(a=>a.a.follow===true),yr=new Date().getFullYear(),empty=!S.me.inst.length&&!S.me.styles.length,MM=MAINS.find(m=>m[0]===S.me.main);
-  $('#pcBody').innerHTML=`${empty?`<div class="card cta" style="margin-top:12px"><b style="font:600 19px Outfit,sans-serif">Crée ton profil de musicien</b><span class="small mute">Instruments, niveau, styles, objectif : 4 étapes, une minute.</span><button class="btn pri" id="wzGo" style="justify-self:center">Commencer</button></div>`:''}
+  $('#pcBody').innerHTML=`<div class="card pp-share"><div style="min-width:0"><b>Mon profil public</b><span class="small mute">Un lien à envoyer, façon Spotify : niveau, instruments, styles, top artistes.</span></div><button class="btn pri" id="ppShare">↗ Partager</button></div>${empty?`<div class="card cta" style="margin-top:12px"><b style="font:600 19px Outfit,sans-serif">Crée ton profil de musicien</b><span class="small mute">Instruments, niveau, styles, objectif : 4 étapes, une minute.</span><button class="btn pri" id="wzGo" style="justify-self:center">Commencer</button></div>`:''}
   <div class="pc-h"><h2>Badges</h2><span class="small mute">${BADGES.filter(b=>b[2](ctx)).length}/${BADGES.length}</span></div>
   <div class="badges anim">${BADGES.map(b=>{const on=b[2](ctx);return `<div class="bdg ${on?'on':''}"><div class="ic">${STAR}</div><b>${b[0]}</b><span>${b[1]}</span></div>`}).join('')}</div>
   <div class="pc-h"><h2>Mes instruments</h2><button class="btn" data-wz="0">${S.me.inst.length?'Modifier':'+ Ajouter'}</button></div>
@@ -1911,7 +1975,7 @@ function pcProfil(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L},favs=ar
   <div class="pc-h"><h2>Mon matos</h2><button class="btn" id="myGear">Gérer</button></div>${S.gear.filter(x=>x.own==='own').length?`<div class="glst anim" id="myGL" style="margin-bottom:10px">${S.gear.filter(x=>x.own==='own').map(gearCard).join('')}</div>`:'<p class="small mute" style="margin:0 0 10px">Dans Biblio › Matos, marque ton matériel « Je l\'ai » pour le voir ici.</p>'}<textarea class="wk-t card" id="meG" rows="3" placeholder="Guitare, ampli, pédales, cordes, accordage…" style="width:100%">${esc(S.me.gear)}</textarea>
   <div class="pc-h"><h2>Mon histoire musicale</h2></div><textarea class="wk-t card" id="meB" rows="3" placeholder="Comment tu as commencé, tes groupes, tes envies…" style="width:100%">${esc(S.me.bio)}</textarea>`;
   const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};['#meG','#meB'].forEach(id=>{const t=$(id);grow(t);t.oninput=()=>{grow(t);S.me[id==='#meG'?'gear':'bio']=t.value;saveMe()}});
-  if($('#wzGo'))$('#wzGo').onclick=()=>openWizard(0);
+  $('#ppShare').onclick=shareProfile;if($('#wzGo'))$('#wzGo').onclick=()=>openWizard(0);
   $('#myGear').onclick=()=>{S.mtab='m';S.gf='own';go('morceaux');closeSongViews()};if($('#myGL'))$('#myGL').onclick=e=>{const b=e.target.closest('[data-gid]');if(b)gearForm(b.dataset.gid)};
   $('#favGo').onclick=()=>{S.mtab='a';S.atab='mine';S.afilt='';go('morceaux');closeSongViews()};
   $('#pcBody').onclick=e=>{const w=e.target.closest('[data-wz]');if(w){openWizard(+w.dataset.wz);return}const b=e.target.closest('[data-fa]');if(b){go('morceaux');openArtist(b.dataset.fa)}}}
@@ -2174,12 +2238,13 @@ function refreshAll(){renderInst();renderTheory();renderList();if(S.curAl&&!$('#
   document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const d=e.target.closest('.drag');if(!d||e.target.closest('input,select,textarea,.kb'))return;el=d;sx=e.clientX;sy=e.clientY;sl=d.scrollLeft;st=d.scrollTop;moved=false});
   document.addEventListener('pointermove',e=>{if(!el)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;moved=true;el.classList.add('grabbing');el.scrollLeft=sl-dx;el.scrollTop=st-dy});
   document.addEventListener('pointerup',()=>{if(el){el.classList.remove('grabbing');if(moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};window.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>window.removeEventListener('click',stop,{capture:true}),50)}}el=null});
-  document.addEventListener('wheel',e=>{const d=e.target.closest('.fb,.kbw,.scroll');if(!d||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(d.scrollHeight>d.clientHeight+2)return;if(d.scrollWidth<=d.clientWidth+2)return;const max=d.scrollWidth-d.clientWidth;if((e.deltaY<0&&d.scrollLeft<=0)||(e.deltaY>0&&d.scrollLeft>=max))return;e.preventDefault();d.scrollLeft+=e.deltaY},{passive:false})})();
+  document.addEventListener('wheel',e=>{const d=e.target.closest('.fb,.kbw,.scroll,.anav');if(!d||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(d.scrollHeight>d.clientHeight+2)return;if(d.scrollWidth<=d.clientWidth+2)return;const max=d.scrollWidth-d.clientWidth;if((e.deltaY<0&&d.scrollLeft<=0)||(e.deltaY>0&&d.scrollLeft>=max))return;e.preventDefault();d.scrollLeft+=e.deltaY},{passive:false})})();
 
 /* ---------- démarrage ---------- */
 czInit();
+const PUBH=/^#u=/.test(location.hash)?profDecode(location.hash.slice(3)):null;
 renderInst();renderTip();renderList();renderBeats();setBpm(met.bpm);
-go(AUTHH?'parcours':(location.hash.slice(1)||'studio'));
+if(PUBH){go('studio');openPubProfile(PUBH)}else go(AUTHH?'parcours':(location.hash.slice(1)||'studio'));
 }
 </script>
 </body>
