@@ -111,22 +111,7 @@ nav.tabs button.on{color:var(--acc)}
 .cust div{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 15px Outfit,sans-serif}
 .cust button{width:100%;min-height:36px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 </style>
-<section class="view" id="v-accorder">
-  <div class="seg" id="instSeg"></div>
-  <div class="chips" id="tunChips" style="margin-top:10px"></div>
-  <div class="card tuner">
-    <div class="seg" id="tModeSeg" style="max-width:320px;margin:0 auto"><button data-m="auto" class="on">Auto (corde)</button><button data-m="chro">Chromatique</button></div>
-    <div class="tnote" id="tNote">–</div>
-    <div class="gauge" id="gauge"><div class="zone"></div><div class="ndl" id="ndl"></div></div>
-    <div class="tinfo"><span id="tHz">— Hz</span><b id="tMsg">Touche Démarrer</b><span id="tCents">± 0 ct</span></div>
-    <div class="strings" id="tStrings"></div>
-    <button class="btn pri wide" id="micBtn">Démarrer l'accordeur</button>
-    <p class="hint" id="micHint" hidden></p>
-    <p class="hint">Touche une corde pour entendre la note de référence.</p>
-  </div>
-  <h2>Grilles d'accordage</h2>
-  <div class="tlist anim" id="tunList"></div>
-</section>
+
 
 <!-- ============ THÉORIE ============ -->
 <style>
@@ -220,7 +205,7 @@ table.db .nmc{display:flex;align-items:center;gap:8px;font-weight:600;white-spac
 .banner svg{width:100%;height:100%;display:block}
 .wk-head{display:flex;align-items:flex-end;gap:14px;margin-top:-44px;position:relative;padding:0 4px}
 .wk-head .thumb{border:4px solid var(--bg)}
-.wk-title{font:700 30px Outfit,sans-serif!important;border:0!important;background:none!important;padding:0!important;min-height:0!important}
+.wk-title{font:700 clamp(21px,6.4vw,30px) Outfit,sans-serif!important;border:0!important;background:none!important;padding:0!important;min-height:0!important}
 .props{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:16px 0 6px;align-items:center}
 .props>span{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center;white-space:nowrap;min-height:40px}
 .props>div{min-height:40px;display:flex;align-items:center}
@@ -321,7 +306,7 @@ pre.sheet .ch{font-size:inherit;padding:0 3px;margin:0 -3px}
       <form class="row" id="chForm" style="flex-wrap:nowrap"><input type="text" id="chIn" placeholder="ex. F#m7, Sol7, Bb, Dsus4" autocomplete="off"><button class="btn pri" type="submit">Voir</button></form>
     </div>
     <div class="row sp"><h2>Ma bibliothèque</h2><button class="btn pri" id="newSong">+ Morceau</button></div>
-    <div class="seg" id="mSeg" style="margin-bottom:10px"><button data-m="a" class="on">Artistes</button><button data-m="s">Morceaux</button><button data-m="g">Styles</button><button data-m="m">Matos</button></div>
+    <div class="seg" id="mSeg" style="margin-bottom:10px"><button data-m="a" class="on">Artistes</button><button data-m="s">Morceaux</button><button data-m="m">Matos</button></div>
     <input type="search" id="songQ" placeholder="Rechercher">
     <div class="slist anim" id="songList"></div>
     <p class="hint" id="songTip">Astuce : copie la page d'accords d'un site de tablatures et colle-la dans un nouveau morceau. L'app reconnaît les accords, la tonalité, le capo et l'accordage.</p>
@@ -375,8 +360,24 @@ audio{width:100%;margin-top:10px}
 .stp[hidden]{display:none}
 </style>
 <section class="view" id="v-studio" hidden>
-  <div class="seg" id="stSeg"><button data-s="kb" class="on">Clavier</button><button data-s="dic">Dictaphone</button><button data-s="met">Métronome</button></div>
-  <div id="st-kb" class="stp" style="margin-top:14px">
+  <div class="seg" id="stSeg" style="font-size:13px"><button data-s="tun" class="on">Accordeur</button><button data-s="kb">Clavier</button><button data-s="dic">Dictaphone</button><button data-s="met">Métronome</button></div>
+  <div id="st-tun" class="stp" style="margin-top:14px">
+  <div class="seg" id="instSeg"></div>
+  <div class="chips" id="tunChips" style="margin-top:10px"></div>
+  <div class="card tuner">
+    <div class="seg" id="tModeSeg" style="max-width:320px;margin:0 auto"><button data-m="auto" class="on">Auto (corde)</button><button data-m="chro">Chromatique</button></div>
+    <div class="tnote" id="tNote">–</div>
+    <div class="gauge" id="gauge"><div class="zone"></div><div class="ndl" id="ndl"></div></div>
+    <div class="tinfo"><span id="tHz">— Hz</span><b id="tMsg">Touche Démarrer</b><span id="tCents">± 0 ct</span></div>
+    <div class="strings" id="tStrings"></div>
+    <button class="btn pri wide" id="micBtn">Démarrer l'accordeur</button>
+    <p class="hint" id="micHint" hidden></p>
+    <p class="hint">Touche une corde pour entendre la note de référence.</p>
+  </div>
+  <h2>Grilles d'accordage</h2>
+  <div class="tlist anim" id="tunList"></div>
+</div>
+  <div id="st-kb" class="stp" hidden style="margin-top:14px">
     <div class="card">
       <div class="row sp"><b style="font:600 18px Outfit,sans-serif">Clavier</b><div class="row" style="gap:6px"><button class="ib" id="kbDown" aria-label="Octave plus grave">−</button><span id="kbOct" class="small mute" style="min-width:64px;text-align:center"></span><button class="ib" id="kbUp" aria-label="Octave plus aiguë">+</button></div></div>
       <div class="seg sndSeg" style="margin:12px 0"><button data-snd="p">Piano</button><button data-snd="g">Guitare</button><button data-snd="s">Doux (chant)</button></div>
@@ -408,6 +409,29 @@ audio{width:100%;margin-top:10px}
     <p class="hint">En 6/8 et 7/8, le tempo compte les croches. Astuce : quand un passage est propre 3 fois de suite, monte de 5 BPM.</p>
   </div>
 </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<style>
+.mapintro{margin:4px 0 12px}
+.mapintro h2{margin:0 0 6px;font-size:28px}
+.tree{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tree.root{border-left:0;padding-left:0}
+.tree li{position:relative;padding:3px 0 3px 10px}
+.tree li:before{content:"";position:absolute;left:-18px;top:22px;width:24px;border-top:2px solid var(--line)}
+.tree.root>li:before{display:none}
+.tnode{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);text-align:left;max-width:100%;animation:rise .35s ease both}
+.tnode i{width:10px;height:10px;border-radius:3px;flex:none}
+.tnode b{font-weight:600;font-size:14.5px}.tnode span{font-size:12px;color:var(--mute)}
+.tnode.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px;font-size:13px}
+.crumbs button{border:0;background:var(--accs);border-radius:8px;padding:4px 8px;font-size:13px}
+.gtx{font-size:16px;line-height:1.6;margin:12px 0}
+</style>
+<section class="view" id="v-map" hidden>
+  <div class="mapintro"><h2>Map musique</h2><p class="mute" style="margin:0">134 styles, de la musique baroque au djent : leur histoire, leurs influences et leurs héritiers. Inspiré de Musicmap.</p></div>
+  <input type="search" id="mapQ" placeholder="Rechercher un style ou un artiste repère" style="margin-bottom:10px">
+  <div id="mapBody"></div>
 </section>
 
 <!-- ============ PARCOURS ============ -->
@@ -499,10 +523,10 @@ audio{width:100%;margin-top:10px}
 </main>
 
 <nav class="tabs" aria-label="Sections"><div class="in">
-  <button data-v="accorder"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M8 3v6a4 4 0 0 0 8 0V3"/><path d="M12 13v8"/></svg>Accorder</button>
-  <button data-v="theorie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg>Théorie</button>
-  <button data-v="morceaux"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 4.8l3.8-1 3.2 15.4-3.8 1z" transform="translate(-2 .4)"/></svg>Biblio</button>
   <button data-v="studio"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v10M12 4v16M16 4v10"/><path d="M7 4h2v10H7zM15 4h2v10h-2z" fill="currentColor"/></svg>Studio</button>
+  <button data-v="theorie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg>Théorie</button>
+  <button data-v="map"><svg viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/></svg>Map</button>
+  <button data-v="morceaux"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 4.8l3.8-1 3.2 15.4-3.8 1z" transform="translate(-2 .4)"/></svg>Biblio</button>
   <button data-v="parcours"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/><path d="M17.5 3.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></svg>Parcours</button>
 </div></nav>
 
@@ -533,6 +557,7 @@ textarea.body{font:14px/1.5 'JetBrains Mono',monospace;min-height:240px;white-sp
   <pre class="sheet" id="scBody"></pre>
 </div>
 
+<script src="config.js"></script>
 <script id="core">
 /* ===== Théorie musicale : fonctions pures, sans DOM ===== */
 var LET='CDEFGAB',LETPC=[0,2,4,5,7,9,11],MAJ=[0,2,4,5,7,9,11],MINS=[0,2,3,5,7,8,10];
@@ -777,6 +802,344 @@ var GBY={};GENRES.forEach(function(g){GBY[g.n.toLowerCase()]=g});
 var GALIAS={'melodic death metal':'mélodeath','melodic metalcore':'metalcore mélodique','progressive metal':'metal progressif','alternative rock':'rock alternatif','alternative metal':'nu metal','industrial metal':'metal industriel','symphonic metal':'metal symphonique','gothic rock':'rock gothique','progressive rock':'rock progressif','psychedelic rock':'rock psychédélique','pop punk':'pop-punk','punk':'punk rock','hardcore':'hardcore punk','thrash':'thrash metal','death':'death metal','heavy':'heavy metal','rock and roll':"rock'n'roll","rock 'n' roll":"rock'n'roll",'r&b':'rhythm and blues','hip hop':'hip-hop','rap':'hip-hop','electronic':'musique électronique','drum & bass':'drum and bass','new wave of british heavy metal':'nwobhm','melodeath':'mélodeath','death métal':'death metal','métal':'heavy metal','melodic hardcore':'post-hardcore'};
 function genreOf(t){var k=String(t||'').toLowerCase().trim();return GBY[k]||GBY[GALIAS[k]]||null}
 
+var GTXT={"Baroque": "Période de la musique savante européenne qui va de 1600 à 1750 environ. Plusieurs lignes mélodiques s'entremêlent (le contrepoint) au-dessus d'une basse continue jouée au clavecin ou à l'orgue. Les ornements sont partout, les formes s'appellent fugue, concerto ou suite. Les guitaristes néoclassiques y puisent arpèges et progressions, à commencer par Yngwie Malmsteen.", "Classique": "De 1750 à 1820 environ, la musique cherche l'équilibre et la clarté : mélodie accompagnée, phrases symétriques, formes codifiées comme la sonate et la symphonie. L'orchestre moderne prend forme et le piano détrône le clavecin. Mozart, Haydn puis Beethoven en sont les figures, Beethoven ouvrant déjà la porte au romantisme.", "Romantique": "Au XIXe siècle, l'émotion et l'individu passent au premier plan. Les orchestres grossissent, les harmonies s'enrichissent de chromatismes, les virtuoses deviennent des stars, comme Liszt au piano ou Paganini au violon. Ce goût du grandiose et du dramatique se retrouve plus tard dans la musique de film et le metal symphonique.", "Musique de film": "Avec le cinéma parlant, les compositeurs reprennent les codes de l'orchestre romantique pour servir l'image : thèmes associés aux personnages (leitmotivs), crescendos, tension. Hollywood en fait un art à part entière, de Max Steiner à John Williams, puis Hans Zimmer y mêle synthés et percussions massives.", "Minimalisme": "Né aux États-Unis dans les années 60, le minimalisme répète de courts motifs qui évoluent très lentement, par décalages et superpositions. L'effet est hypnotique. Terry Riley, Steve Reich et Philip Glass en sont les pionniers, et leur influence va jusqu'à l'électro, le post-rock et la musique de film.", "Musique de jeux vidéo": "D'abord limitée par les puces sonores des consoles 8 bits, qui imposaient mélodies simples et boucles courtes, la musique de jeu est devenue un genre majeur. Koji Kondo (Mario, Zelda) et Nobuo Uematsu (Final Fantasy) ont écrit des thèmes devenus cultes, aujourd'hui joués par des orchestres et repris par des groupes de metal.", "Flamenco": "Tradition andalouse mêlant héritages gitans, arabes et espagnols : chant déchirant (cante), danse (baile) et guitare (toque). La guitare flamenca utilise le rasgueado, ces rafales de doigts sur les cordes, et le mode phrygien, avec sa cadence andalouse caractéristique. Paco de Lucía l'a fait entrer dans l'ère moderne.", "Musique celtique": "Ensemble des musiques traditionnelles d'Irlande, d'Écosse, de Bretagne et des autres régions celtes : gigues, reels, airs lents, avec violon, flûtes, cornemuses, bouzouki et harpe. Le renouveau des années 60-70 (The Chieftains, Alan Stivell) l'a popularisée, et le folk metal lui emprunte mélodies et instruments.", "Son cubain": "Né dans l'est de Cuba au début du XXe siècle, le son mélange chanson espagnole et rythmes africains. Il repose sur la clave, un motif rythmique de cinq coups, et sur le tres, une guitare à cordes doublées. C'est l'ancêtre direct de la salsa, remis à l'honneur par le Buena Vista Social Club.", "Samba": "Rythme brésilien né dans les quartiers de Rio au début du XXe siècle, héritier des traditions afro-brésiliennes. Percussions foisonnantes (surdo, pandeiro, tamborim) et cavaquinho portent les écoles de samba du carnaval. Ralentie et harmonisée à la façon du jazz, elle donnera la bossa nova.", "Bossa nova": "À la fin des années 50 à Rio, João Gilberto et Antônio Carlos Jobim ralentissent la samba, la jouent à la guitare en accords jazz (7e, 9e, 13e) et la chantent presque à voix basse. Le résultat, intime et sophistiqué, conquiert le monde avec « The Girl from Ipanema ». Un excellent terrain pour travailler les accords enrichis.", "Salsa": "Née à New York dans les années 60 au sein des communautés portoricaine et cubaine, la salsa modernise le son cubain avec des cuivres puissants, des arrangements jazz et des percussions nombreuses (congas, timbales, bongos). Le label Fania en fait un phénomène, porté par Celia Cruz et Héctor Lavoe.", "Afrobeat": "Créé au Nigeria par Fela Kuti et le batteur Tony Allen à la fin des années 60, l'afrobeat fusionne highlife, funk de James Brown et jazz. Les morceaux sont longs, hypnotiques, portés par des guitares rythmiques entrelacées et des cuivres, avec des textes souvent très politiques.", "Blues": "Né dans le Sud des États-Unis à la fin du XIXe siècle chez les Afro-Américains, le blues repose souvent sur une grille de 12 mesures (I-IV-V) et sur les blue notes, ces notes légèrement abaissées. C'est la racine de presque toute la musique populaire moderne : jazz, rock, soul, metal.", "Jazz": "Apparu à La Nouvelle-Orléans au début du XXe siècle, le jazz mêle blues, ragtime et fanfares. Son cœur : l'improvisation et le swing, cette façon de placer les croches avec souplesse. Ses harmonies riches et son goût de la virtuosité ont nourri le rock progressif, la fusion et le metal technique.", "Delta blues": "La forme la plus brute du blues, venue du delta du Mississippi : un homme, une guitare acoustique, souvent jouée au bottleneck (slide), et une voix rugueuse. Robert Johnson, Son House et Charley Patton en sont les légendes, et leurs riffs ont été repris par les Rolling Stones comme par Led Zeppelin.", "Gospel": "Chant religieux afro-américain qui donne une place centrale à la voix, aux chœurs et à l'échange entre soliste et assemblée (le call and response). Mahalia Jackson en est la grande voix. Sa ferveur se retrouve dans la soul, le rhythm and blues et une bonne partie du chant pop moderne.", "Swing": "Dans les années 30 et 40, le jazz devient la musique de danse de l'Amérique avec les big bands : sections de cuivres et de saxophones, arrangements écrits, rythme qui balance. Count Basie, Duke Ellington et Benny Goodman règnent sur les salles de bal.", "Bebop": "Au milieu des années 40, de jeunes musiciens new-yorkais quittent les big bands pour jouer en petits groupes, très vite, sur des harmonies complexes. Le jazz devient une musique d'écoute et de virtuosité. Charlie Parker et Dizzy Gillespie en sont les pionniers.", "Chicago blues": "Dans l'après-guerre, les bluesmen du Sud montent à Chicago et branchent leurs guitares. Section rythmique, harmonica amplifié, son plus dur : le blues électrique est né. Muddy Waters et Howlin' Wolf influenceront directement les Rolling Stones, Cream et tout le rock britannique.", "Cool jazz": "Réponse plus détendue au bebop à la fin des années 40 : tempos modérés, sonorités douces, arrangements soignés. Miles Davis (Birth of the Cool), Chet Baker et Dave Brubeck lui donnent ses classiques.", "Jazz modal": "À la fin des années 50, Miles Davis et John Coltrane improvisent sur des modes (dorien, mixolydien…) plutôt que sur des enchaînements d'accords rapides. Kind of Blue (1959), l'album de jazz le plus vendu, en est le manifeste. Une porte d'entrée idéale pour comprendre les modes à la guitare.", "Free jazz": "À la fin des années 50, Ornette Coleman puis d'autres abandonnent grilles d'accords, tempo fixe et parfois tonalité pour une improvisation totalement libre. Musique exigeante et radicale, elle a ouvert la voie à l'expérimentation dans le rock et le metal avant-gardiste.", "Jazz fusion": "À la fin des années 60, Miles Davis électrifie le jazz (Bitches Brew) en y mêlant rock et funk. Guitares saturées, claviers électriques, virtuosité extrême : Mahavishnu Orchestra, Weather Report ou Return to Forever influenceront le rock progressif et le metal technique.", "Rhythm and blues": "Dans l'Amérique d'après-guerre, le blues devient urbain et dansant : saxophones, piano boogie, section rythmique qui pousse. Ray Charles, Fats Domino ou Louis Jordan font danser les foules. Le rock'n'roll naîtra directement de cette musique.", "Soul": "À la fin des années 50, le rhythm and blues se charge de la ferveur du gospel. Le chant devient habité, les arrangements gagnent en cuivres et en cordes. Les labels Motown et Stax portent Aretha Franklin, Otis Redding ou Marvin Gaye.", "Funk": "Au milieu des années 60, James Brown met tout l'accent sur le rythme : le premier temps martelé (« the one »), une basse syncopée, des guitares rythmiques très percussives en grattés étouffés. Parliament, Sly Stone et plus tard les Red Hot Chili Peppers prolongent ce groove.", "Disco": "Musique de club des années 70, issue du funk et de la soul : rythme en quatre temps à la grosse caisse, charleston ouvert sur les contretemps, lignes de basse en octaves, cordes et paillettes. Donna Summer et les Bee Gees en sont les icônes ; la house en descend directement.", "R&B contemporain": "À partir du milieu des années 80, la soul se modernise avec les boîtes à rythmes et la production hip-hop. Le chant reste au centre, très travaillé, avec ses mélismes. De Whitney Houston à Beyoncé et Usher, c'est l'un des styles dominants des charts.", "Neo soul": "Au milieu des années 90, des artistes comme D'Angelo, Erykah Badu ou Lauryn Hill renouent avec la chaleur de la soul des années 70 : vrais instruments, accords jazz, grooves décontractés, avec une sensibilité hip-hop.", "Hip-hop": "Né dans le Bronx au début des années 70, quand des DJ comme Kool Herc bouclent les breaks de disques funk pour faire danser. Les MC rappent par-dessus, et le mouvement englobe aussi le graffiti et le breakdance. Une culture devenue la musique la plus écoutée au monde.", "Gangsta rap": "Né au milieu des années 80, notamment à Los Angeles, le gangsta rap raconte la violence et la vie de rue avec un réalisme cru. N.W.A et Ice-T en sont les figures. Il a déclenché de nombreuses controverses et dominé le rap des années 90.", "Boom bap": "Le son classique du rap new-yorkais de la fin des années 80 et des années 90 : grosse caisse et caisse claire bien marquées (le « boom » et le « bap »), samples de jazz et de soul découpés à la boîte à rythmes. Gang Starr, Nas et le Wu-Tang Clan en sont les références.", "Rap français": "Le rap arrive en France au milieu des années 80 et s'impose au début des années 90 avec NTM, IAM et MC Solaar. La France devient le deuxième marché du rap au monde, avec une forte tradition d'écriture et une scène qui va du conscient à la trap.", "G-funk": "Au début des années 90, Dr. Dre ralentit le tempo et ressort les synthés aigus et les basses du funk de Parliament : le son de la côte Ouest est né. The Chronic de Dr. Dre et Doggystyle de Snoop Dogg en sont les albums phares.", "Trap": "Née à Atlanta au début des années 2000, la trap repose sur la boîte à rythmes Roland TR-808 : basses longues et profondes, charlestons en rafales, ambiance sombre. D'abord locale avec T.I., elle domine le rap mondial à partir des années 2010.", "Drill": "Variante sombre et menaçante de la trap, née à Chicago autour de 2010 avec Chief Keef, puis réinventée à Londres avec des rythmes glissants. La scène de Brooklyn (Pop Smoke) et la France l'ont ensuite adoptée.", "Cloud rap": "Apparu au début des années 2010, le cloud rap pose des voix souvent nonchalantes sur des productions vaporeuses, pleines de réverbération et de nappes de synthé. Yung Lean et A$AP Rocky en ont popularisé l'esthétique.", "Ska": "Né en Jamaïque à la fin des années 50, le ska accélère le rhythm and blues et place la guitare sur les contretemps. Cuivres joyeux et tempo rapide font danser l'île au moment de son indépendance. The Skatalites en sont les maîtres ; le punk en fera le ska punk.", "Rocksteady": "Vers 1966, la chaleur de l'été jamaïcain aurait poussé les musiciens à ralentir le ska. Le rythme se pose, la basse prend plus de place, les harmonies vocales soul s'installent. Période courte mais décisive, qui débouche sur le reggae.", "Reggae": "Né en Jamaïque à la fin des années 60, le reggae installe le skank (accord de guitare étouffé sur les contretemps), une basse ronde très présente et la batterie one drop. Bob Marley le fait connaître dans le monde entier avec des textes spirituels et engagés.", "Dub": "Au début des années 70, des ingénieurs du son jamaïcains comme King Tubby et Lee « Scratch » Perry remixent les morceaux de reggae : ils retirent la voix, isolent basse et batterie et noient le reste d'échos et de réverbes. Une révolution de studio qui influence hip-hop, électro et post-punk.", "Dancehall": "À la fin des années 70, le reggae jamaïcain devient plus dansant et plus brut : les chanteurs « toastent » (un chant parlé et rythmé) sur des riddims, qui deviennent numériques à partir du milieu des années 80. Shabba Ranks puis Sean Paul l'exportent.", "Reggaeton": "Né à Porto Rico au milieu des années 90 à partir du dancehall et du hip-hop, le reggaeton repose sur le rythme dembow, chanté en espagnol. Daddy Yankee (Gasolina) puis Bad Bunny en font l'un des genres les plus écoutés au monde.", "Musique électronique": "Dès la fin des années 40, des pionniers comme Pierre Schaeffer et Pierre Henry à Paris, ou Karlheinz Stockhausen en Allemagne, créent de la musique à partir de bandes magnétiques, de bruits et d'oscillateurs. Les synthétiseurs des années 60-70 (Moog, groupe Kraftwerk) la rendront populaire.", "Ambient": "Théorisée par Brian Eno à la fin des années 70 (Music for Airports), l'ambient privilégie les atmosphères, les nappes et les textures plutôt que le rythme et la mélodie. Une musique faite pour accompagner un lieu, qu'Aphex Twin et toute l'électro reprendront.", "House": "Née à Chicago au milieu des années 80 dans le club The Warehouse (d'où son nom), la house prolonge le disco avec boîtes à rythmes et synthés : grosse caisse sur chaque temps, ligne de basse hypnotique. Frankie Knuckles en est le parrain.", "Techno": "Créée à Detroit au milieu des années 80 par Juan Atkins, Derrick May et Kevin Saunderson, la techno est plus froide, plus mécanique et plus répétitive que la house, inspirée par Kraftwerk et l'industrie automobile. Berlin en fera sa capitale après la chute du Mur.", "Acid house": "Variante de la house née à Chicago vers 1987 autour du son de la Roland TB-303, une boîte à basse dont on tourne les filtres pour obtenir des sons qui « couinent ». Elle déclenche le phénomène des raves en Angleterre.", "Trance": "Apparue au début des années 90 en Allemagne, la trance construit de longues montées vers des pics d'euphorie : arpèges de synthé, mélodies épiques, breaks qui suspendent le rythme. Paul van Dyk et Armin van Buuren en sont les figures.", "Jungle": "Née en Angleterre au début des années 90, la jungle accélère les breakbeats (souvent l'« Amen break ») au-dessus de basses lentes et lourdes héritées du dub et du reggae. Elle donnera rapidement la drum and bass.", "Trip-hop": "Né à Bristol au début des années 90, le trip-hop ralentit les beats du hip-hop et y ajoute ambiances sombres, samples de musique de film et voix mélancoliques. Massive Attack, Portishead et Tricky en sont les références.", "Gabber": "Techno hardcore apparue à Rotterdam au début des années 90 : tempo très rapide (souvent au-delà de 160 BPM), grosse caisse saturée jusqu'à la distorsion, ambiance agressive. Une scène très marquée par sa culture, ses looks et ses danses.", "Drum and bass": "Héritière directe de la jungle au milieu des années 90 : breakbeats rapides autour de 170-175 BPM, basses énormes, production plus propre. Goldie, Roni Size puis Pendulum, qui y mêle des guitares rock, l'ont portée.", "French touch": "Au milieu des années 90, des producteurs français (Daft Punk, Cassius, Air, Modjo) inventent une house filtrée, construite sur des samples de disco et de funk. Homework de Daft Punk (1997) en fait un phénomène mondial.", "Dubstep": "Né à Londres au début des années 2000, le dubstep pose une basse vrombissante (la wobble bass) sur un rythme en demi-tempo autour de 140 BPM. D'abord sombre et minimaliste (Skream, Burial), il devient spectaculaire aux États-Unis avec Skrillex.", "Synthwave": "Apparue au milieu des années 2000, la synthwave recrée l'esthétique des années 80 : synthés analogiques, boîtes à rythmes, ambiances de films de science-fiction et de jeux vidéo. Kavinsky, Perturbator et la bande originale de Drive l'ont popularisée.", "EDM": "Terme qui désigne à partir des années 2010 l'électro des grands festivals : drops spectaculaires, mélodies taillées pour les foules, production très puissante. David Guetta, Avicii, Calvin Harris et Martin Garrix en sont les stars.", "Pop": "Musique populaire au sens large, née avec le disque et la radio à la fin des années 50 : chansons courtes, refrains accrocheurs, structure couplet-refrain-pont. Des Beatles à Michael Jackson et Taylor Swift, la pop absorbe toutes les tendances de son époque.", "Variété française": "Dans les années 60, la vague yé-yé adapte le rock et la pop anglo-saxonne en français (Johnny Hallyday, Sylvie Vartan, France Gall). La variété désigne ensuite toute la chanson populaire française grand public, de Michel Sardou à Céline Dion.", "Pop rock": "La pop jouée avec une formation rock (guitares, basse, batterie) et des mélodies accrocheuses, apparue avec les Beatles au milieu des années 60. The Police, U2 ou Coldplay en sont des héritiers.", "Synthpop": "À la fin des années 70, synthétiseurs et boîtes à rythmes prennent la place des guitares. Inspirés par Kraftwerk, Depeche Mode, Eurythmics, Pet Shop Boys ou Tears for Fears dominent les années 80 avec une pop électronique souvent mélancolique.", "Dance-pop": "Dans les années 80, la pop se met au service du dancefloor : tempo dansant, production électronique, refrains immédiats. Madonna et Kylie Minogue l'ont imposée ; elle reste la base de la pop mondiale.", "Indie pop": "Apparue en Angleterre au milieu des années 80 avec les labels indépendants, l'indie pop privilégie les guitares claires, les mélodies douces et une production modeste. The Smiths en sont les précurseurs, Belle and Sebastian ou Phoenix des héritiers.", "K-pop": "Pop sud-coréenne apparue au début des années 90 et devenue un phénomène mondial dans les années 2010 : groupes formés et entraînés par des agences, chorégraphies millimétrées, production mêlant pop, hip-hop et électro. BTS et Blackpink en sont les ambassadeurs.", "Folk": "Musique traditionnelle transmise de génération en génération. Aux États-Unis, le folk revival des années 40-60 (Woody Guthrie, Pete Seeger, puis Bob Dylan et Joan Baez) en fait une musique de protestation, à la guitare acoustique et à l'harmonica.", "Country": "Née dans les Appalaches et le Sud des États-Unis, enregistrée dès le début des années 1920, la country mêle folk des immigrés européens et blues. Guitare acoustique, violon, banjo, pedal steel et textes narratifs : Hank Williams, Johnny Cash, Dolly Parton.", "Chanson française": "Tradition où le texte prime : poésie, humour ou réalisme, porté par une voix et souvent une guitare ou un piano. Charles Trenet, Édith Piaf, puis Brel, Brassens et Barbara en ont fait un art reconnu dans le monde entier.", "Bluegrass": "Créé dans les années 40 par Bill Monroe et ses Blue Grass Boys, le bluegrass accélère la country acoustique : banjo joué en roulements rapides, mandoline, violon et guitare en flatpicking, harmonies vocales serrées. Un terrain de virtuosité au médiator.", "Folk rock": "Au milieu des années 60, les Byrds électrifient les chansons de Bob Dylan, puis Dylan lui-même passe à l'électrique en 1965. Le folk rencontre le rock : Simon & Garfunkel, Crosby, Stills & Nash et Neil Young en sont les figures.", "Outlaw country": "Dans les années 70, Willie Nelson et Waylon Jennings rejettent le son lisse de Nashville pour une country plus rugueuse, proche du rock, avec des textes de rebelles. Johnny Cash en est une figure tutélaire.", "Americana": "Étiquette apparue dans les années 90 pour une musique de racines américaines qui mélange country, folk, blues et rock, loin des radios commerciales. Lucinda Williams, Wilco ou Jason Isbell en sont des références.", "Rock'n'roll": "Au milieu des années 50, des musiciens blancs et noirs du Sud des États-Unis mélangent rhythm and blues et country. Elvis Presley, Chuck Berry, Little Richard et Jerry Lee Lewis lancent la musique de la jeunesse. Les riffs de Chuck Berry restent une base du jeu de guitare rock.", "Rockabilly": "Version country et sauvage du rock'n'roll des années 50 : contrebasse slappée, guitare électrique twangy, écho slapback sur la voix. Carl Perkins et le jeune Elvis chez Sun Records en sont les pionniers ; les Stray Cats l'ont relancé dans les années 80.", "Surf rock": "Au début des années 60 en Californie, Dick Dale invente un rock instrumental au son de vagues : guitare noyée de réverbération à ressort, jeu en aller-retour rapide au médiator, gammes orientales. The Ventures, puis les Beach Boys pour la version chantée.", "Beat": "Au début des années 60, Liverpool et Londres se réapproprient le rock'n'roll américain : guitares électriques, harmonies vocales, chansons courtes et énergiques. Les Beatles, les Kinks et les Rolling Stones lancent l'« invasion britannique » des États-Unis.", "Garage rock": "Au milieu des années 60, des milliers de jeunes groupes américains jouent un rock brut et approximatif dans leurs garages : guitares saturées, orgue, voix criées. The Sonics puis les Stooges sont les ancêtres directs du punk.", "Blues rock": "Au milieu des années 60, de jeunes Britanniques passionnés de Chicago blues (Eric Clapton, Jeff Beck, Jimmy Page) le jouent plus fort, plus saturé et avec de longs solos. Cream, Jimi Hendrix et Led Zeppelin ouvrent la voie du hard rock.", "Rock psychédélique": "Vers 1966, inspiré par les drogues hallucinogènes, le rock s'ouvre à l'expérimentation : effets (fuzz, wah, delays), longues improvisations, instruments indiens, techniques de studio. Les Beatles, Pink Floyd, The Doors et Jefferson Airplane en sont les phares.", "Hard rock": "À la fin des années 60, le blues rock se durcit : riffs saturés au centre des morceaux, batterie massive, chant puissant. Led Zeppelin, Deep Purple, puis AC/DC en posent les bases. Le heavy metal naît de ce durcissement.", "Krautrock": "Rock expérimental allemand de la fin des années 60 et des années 70 : rythmes répétitifs et hypnotiques (le motorik), synthés, improvisations. Can, Neu!, Faust et les premiers Kraftwerk influencent le post-punk, l'électro et le post-rock.", "Rock progressif": "À la fin des années 60 en Angleterre, des groupes veulent élever le rock au niveau de la musique savante : morceaux longs en plusieurs parties, mesures complexes, claviers, virtuosité, albums-concepts. King Crimson, Yes, Genesis et Pink Floyd en sont les figures.", "Southern rock": "Rock du Sud des États-Unis né au début des années 70 : blues, country et hard rock réunis, guitares jumelles en harmonie et longs solos. Lynyrd Skynyrd (Free Bird, Sweet Home Alabama) et l'Allman Brothers Band en sont les références.", "Glam rock": "Au début des années 70 en Angleterre, le rock se maquille et se met en scène : paillettes, personnages, androgynie, riffs simples et refrains à chanter en chœur. David Bowie (Ziggy Stardust), T. Rex et Slade en sont les stars.", "Rock alternatif": "À partir du milieu des années 80, des groupes nés du post-punk tracent leur route hors des grandes radios, via les labels indépendants et les radios universitaires. R.E.M., Pixies et The Cure ouvrent la voie au grunge et à l'explosion « alternative » des années 90.", "Indie rock": "Rock produit par des labels indépendants dans un esprit « fais-le toi-même ». De Sonic Youth et Pavement dans les années 80-90 aux Strokes et Arctic Monkeys dans les années 2000, l'indie privilégie la personnalité et le son brut à la production léchée.", "Grunge": "Né à Seattle à la fin des années 80, le grunge mélange l'énergie du punk et la lourdeur du heavy metal, avec des guitares crasseuses et des textes désabusés. Nirvana (Nevermind, 1991), Pearl Jam, Soundgarden et Alice in Chains le font exploser. Le Drop D y est très présent.", "Shoegaze": "Né en Angleterre à la fin des années 80, le shoegaze superpose des murs de guitares saturées et d'effets (réverbération, distorsion, vibrato) où la voix se noie. Son nom vient des musiciens qui fixent leurs pédales d'effet. My Bloody Valentine (Loveless) en est la référence.", "Stoner rock": "Né dans le désert californien au début des années 90, le stoner reprend la lourdeur de Black Sabbath avec des guitares très fuzz, des riffs lents et groovy et des ambiances psychédéliques. Kyuss puis Queens of the Stone Age en sont les figures. Les accordages graves (C, D) dominent.", "Math rock": "Apparu vers 1990 aux États-Unis, le math rock joue sur des mesures asymétriques, des changements de tempo et des motifs de guitare complexes, souvent en tapping et en son clair. Don Caballero, Slint puis Toe et TTNG en sont des références.", "Post-rock": "Au début des années 90, des groupes utilisent les instruments du rock pour créer des textures et des paysages, souvent sans chant : longs crescendos, nappes de guitare, explosions finales. Mogwai, Godspeed You! Black Emperor et Explosions in the Sky en sont les maîtres.", "Britpop": "Au milieu des années 90, le rock britannique renoue avec les Beatles et les Kinks : guitares, mélodies, fierté anglaise. Oasis (Wonderwall) et Blur se disputent le trône, avec Pulp et Suede.", "Post-grunge": "Au milieu des années 90, après le grunge, des groupes en reprennent le son en plus accessible et plus mélodique, taillé pour la radio. Foo Fighters, Creed et Nickelback en sont les représentants les plus connus.", "Punk rock": "Au milieu des années 70 à New York et Londres, le punk répond aux excès du rock progressif : morceaux courts, trois accords, énergie brute, esprit « fais-le toi-même ». Ramones, Sex Pistols et The Clash changent tout en quelques mois.", "Pop-punk": "Dès la fin des années 70 avec les Buzzcocks, le punk s'adoucit en mélodies accrocheuses. Il explose dans les années 90-2000 avec Green Day (Dookie), The Offspring et Blink-182 : power chords rapides, refrains à chanter, thèmes adolescents.", "Post-punk": "À la fin des années 70, des groupes gardent l'énergie du punk mais l'ouvrent à l'expérimentation : basses en avant, guitares anguleuses, ambiances froides, influence du dub et de l'électro. Joy Division, The Cure, Siouxsie and the Banshees.", "New wave": "À la fin des années 70, la new wave rend le punk plus mélodique et plus pop, en y ajoutant des synthés. Blondie, Talking Heads, The Police ou Duran Duran dominent les débuts de MTV.", "Hardcore punk": "Au début des années 80 aux États-Unis, le punk devient plus rapide, plus court et plus agressif. Black Flag, Minor Threat (à l'origine du mouvement straight edge) et Bad Brains créent une scène indépendante très soudée. Le metalcore naîtra de sa rencontre avec le metal.", "Post-hardcore": "Au milieu des années 80, des groupes issus du hardcore (Hüsker Dü, Fugazi) gardent son intensité mais explorent mélodies, dynamiques et structures plus complexes. At the Drive-In, Thursday, puis Alexisonfire et Pierce the Veil en élargiront le public.", "Emo": "Né à Washington en 1985 (Rites of Spring), l'emo est un hardcore introspectif aux textes intimes. Il passe par l'indie avec Sunny Day Real Estate et American Football, avant de devenir un phénomène pop dans les années 2000 (Jimmy Eat World, My Chemical Romance).", "Ska punk": "Au milieu des années 80, des groupes croisent l'énergie du punk et le contretemps du ska, avec des cuivres. Operation Ivy en pose les bases, puis Reel Big Fish, Less Than Jake et Sublime le popularisent dans les années 90.", "Crossover thrash": "Au milieu des années 80, punks hardcore et métalleux thrash se rencontrent : riffs de metal, tempos et attitude hardcore, morceaux courts. Suicidal Tendencies, D.R.I. et Corrosion of Conformity en sont les pionniers.", "Screamo": "Au début des années 90, l'emo se fait plus chaotique et plus crié : dynamiques extrêmes, passages calmes puis explosions, voix hurlées. Saetia et Orchid pour la scène underground ; Thursday et Alexisonfire en ont popularisé une version plus accessible.", "Heavy metal": "Né à la fin des années 60 et au début des années 70, notamment avec Black Sabbath à Birmingham : riffs lourds et sombres, guitares saturées, ambiance menaçante. Judas Priest et Iron Maiden en fixent les codes : guitares jumelles, chant aigu, cuir et clous.", "NWOBHM": "La New Wave of British Heavy Metal, vers 1979-1981, rajeunit le metal avec l'énergie du punk : riffs rapides, guitares jumelles en harmonie, galops rythmiques. Iron Maiden, Saxon et Def Leppard en sont issus. Metallica y puise une grande partie de son inspiration.", "Doom metal": "Inspiré par les morceaux les plus lents de Black Sabbath, le doom s'affirme au début des années 80 : tempos très lents, riffs écrasants, ambiances sombres et mélancoliques. Saint Vitus, Candlemass et Pentagram en sont les pionniers.", "Black metal": "La première vague du début des années 80 (Venom, Bathory, Celtic Frost) pose une esthétique satanique et brute. La seconde vague norvégienne du début des années 90 (Mayhem, Emperor, Darkthrone) fixe le son : trémolos rapides, blast beats, production froide, chant hurlé.", "Glam metal": "Au début des années 80 à Los Angeles, le heavy metal emprunte au glam rock son look (cheveux crêpés, maquillage) et vise les refrains de stade. Mötley Crüe, Bon Jovi, Def Leppard, Poison : le hair metal règne sur MTV jusqu'à l'arrivée du grunge.", "Speed metal": "Au début des années 80, des groupes accélèrent le heavy metal : riffs en aller-retour rapides, double grosse caisse, énergie punk. Motörhead en est un précurseur, Exciter, Agent Steel ou les premiers Helloween en sont des représentants. Il mène au thrash et au power metal.", "Thrash metal": "Né au début des années 80 dans la baie de San Francisco, le thrash mélange la NWOBHM et la vitesse du hardcore : riffs serrés en palm mute, tempos très rapides, solos agressifs. Le « Big Four » (Metallica, Slayer, Megadeth, Anthrax) en est la référence. Excellente école de main droite.", "Metal néoclassique": "Au milieu des années 80, Yngwie Malmsteen applique au shred les gammes et arpèges de la musique baroque et classique (Bach, Paganini) : mineure harmonique, arpèges en sweep picking, vitesse extrême. Jason Becker et Marty Friedman explorent la même veine.", "Death metal": "Né au milieu des années 80 en Floride, le death pousse le thrash à l'extrême : chant guttural (growl), blast beats, riffs chromatiques et techniques, accordages graves. Death, Morbid Angel, Obituary et Cannibal Corpse en sont les fondateurs.", "Power metal": "Au milieu des années 80, en Allemagne surtout, le power metal mêle la vitesse du speed metal à des mélodies épiques et des refrains héroïques, avec un chant aigu. Helloween (Keeper of the Seven Keys), puis Blind Guardian et Stratovarius.", "Metal progressif": "Au milieu des années 80, des groupes croisent metal et rock progressif : morceaux longs, mesures impaires, virtuosité, claviers. Queensrÿche, Fates Warning puis Dream Theater en posent les bases ; Opeth, Tool et Mastodon l'ont emmené ailleurs.", "Grindcore": "Né au milieu des années 80 en Angleterre, le grindcore mélange hardcore punk et death metal sous forme de morceaux ultra-courts, ultra-rapides et bruitistes, souvent très politiques. Napalm Death (Scum) en est l'acte fondateur.", "Sludge metal": "Né à la fin des années 80 autour de La Nouvelle-Orléans, le sludge mélange la lenteur écrasante du doom et la rage du hardcore : son boueux, voix hurlées. Eyehategod, Crowbar et Melvins en sont les références.", "Metalcore": "Au début des années 90, des groupes hardcore intègrent riffs et lourdeur du metal : riffs en palm mute, breakdowns (ces ralentissements écrasants pour faire bouger la fosse), chant hurlé. Earth Crisis, Integrity, Converge et Hatebreed en sont les pionniers.", "Groove metal": "Au début des années 90, le thrash ralentit et se fait plus syncopé et plus lourd, avec un groove qui fait bouger la tête. Pantera (Cowboys from Hell, Vulgar Display of Power) en est la référence, suivi par Sepultura, Machine Head et Lamb of God.", "Folk metal": "Au début des années 90, des groupes intègrent instruments et mélodies traditionnelles au metal : violons, flûtes, cornemuses, vielle à roue. Skyclad en est le pionnier ; Finntroll, Korpiklaani et Eluveitie l'ont rendu populaire.", "Gothic metal": "Au début des années 90, le doom metal s'imprègne du romantisme du rock gothique : ambiances mélancoliques, claviers, alternance de voix gutturales et de voix féminines. Paradise Lost, Type O Negative et Theatre of Tragedy en sont les références.", "Mélodeath": "Le death metal mélodique naît vers 1993 à Göteborg en Suède : riffs de death joués en harmonies de guitares héritées d'Iron Maiden, chant hurlé. In Flames, At the Gates (Slaughter of the Soul) et Dark Tranquillity en posent le son, qui inspirera directement le metalcore des années 2000.", "Nu metal": "Au milieu des années 90, Korn mélange metal, hip-hop et rock alternatif : guitares 7 cordes accordées très bas, riffs syncopés, peu de solos, platines et rap. Limp Bizkit, Slipknot et Linkin Park en font un phénomène mondial vers 2000.", "Metal symphonique": "Au milieu des années 90, des groupes associent metal et orchestre, avec chœurs et souvent une chanteuse lyrique. Therion pose les bases, Nightwish (Tarja Turunen), Within Temptation et Epica l'amènent au grand public.", "Post-metal": "Au milieu des années 90, des groupes mêlent la lourdeur du sludge aux longues structures du post-rock : crescendos, répétitions hypnotiques, explosions de saturation. Neurosis en est le père, Isis et Cult of Luna ses héritiers.", "Mathcore": "À la fin des années 90, le metalcore devient chaotique et technique : mesures impaires, changements brutaux, dissonances, énergie explosive. The Dillinger Escape Plan (Calculating Infinity) et Converge (Jane Doe) en sont les références.", "Metalcore mélodique": "Au début des années 2000, des groupes américains fusionnent metalcore et death mélodique suédois : riffs en harmonies de guitares, solos, refrains chantés en voix claire et breakdowns. Killswitch Engage, As I Lay Dying, All That Remains, Shadows Fall, August Burns Red et Bullet for My Valentine en sont les références. Le Drop C domine.", "Deathcore": "Au milieu des années 2000, le metalcore rencontre le death metal : accordages très graves (souvent 7 cordes ou Drop A), growls et cris aigus, blast beats et breakdowns ultra-lourds. Suicide Silence, Whitechapel, Job for a Cowboy puis Thy Art Is Murder en sont les références.", "Djent": "Le mot imite le son d'une corde grave étouffée et saturée. Inspirée par Meshuggah, la scène djent explose vers 2008-2010 avec Periphery, TesseracT et Animals as Leaders : guitares 7 et 8 cordes, palm mutes polyrythmiques, son très précis, passages atmosphériques.", "Musique industrielle": "Lancée vers 1975 par Throbbing Gristle, qui fonde le label Industrial Records, la musique industrielle utilise bruits, machines, bandes et provocations pour rompre avec le rock. Cabaret Voltaire, Einstürzende Neubauten et Skinny Puppy la prolongent.", "Rock gothique": "Vers 1979, le post-punk devient sombre et romantique : basses en avant, guitares chargées d'effets, voix graves et théâtrales, imagerie macabre. Bauhaus (Bela Lugosi's Dead), Siouxsie and the Banshees, The Cure et The Sisters of Mercy en sont les références.", "EBM": "L'Electronic Body Music naît au début des années 80, notamment en Belgique et en Allemagne : séquences de synthé répétitives et martiales, voix scandées, rythmes faits pour danser. Front 242, DAF et Nitzer Ebb en sont les pionniers.", "Darkwave": "Au début des années 80, le rock gothique rencontre la synthpop : synthés froids, ambiances mélancoliques, voix graves. Clan of Xymox et le premier Dead Can Dance en sont des références, et la scène reste vivante aujourd'hui.", "Metal industriel": "À la fin des années 80, des groupes associent riffs de metal et machines industrielles : boîtes à rythmes, samples, voix traitées. Ministry, Godflesh, Nine Inch Nails puis Marilyn Manson et Fear Factory en font un succès des années 90.", "Neue Deutsche Härte": "Au milieu des années 90 en Allemagne, la « nouvelle dureté allemande » mêle metal industriel, riffs simples et massifs, claviers et chant grave en allemand. Rammstein en est le représentant le plus célèbre, avec Oomph! et Eisbrecher."};
+var CATRAW=`Killswitch Engage|Metalcore mélodique|États-Unis|1999|Drop C|a
+As I Lay Dying|Metalcore mélodique|États-Unis|2000|Drop C|a
+All That Remains|Metalcore mélodique|États-Unis|1998|Drop C|a
+August Burns Red|Metalcore mélodique|États-Unis|2003||a
+Bullet for My Valentine|Metalcore mélodique|Royaume-Uni|1998||a
+Shadows Fall|Metalcore mélodique|États-Unis|1995||a
+Trivium|Metalcore mélodique;Thrash metal|États-Unis|1999||a
+Atreyu|Metalcore mélodique|États-Unis|1998||a
+Unearth|Metalcore mélodique|États-Unis|1998||a
+Avenged Sevenfold|Heavy metal;Metalcore|États-Unis|1999||a
+Parkway Drive|Metalcore|Australie|2003||a
+Architects|Metalcore|Royaume-Uni|2004||a
+Bring Me the Horizon|Metalcore;Rock alternatif|Royaume-Uni|2004||a
+Asking Alexandria|Metalcore|Royaume-Uni|2008||a
+Of Mice & Men|Metalcore|États-Unis|2009||a
+Underoath|Metalcore;Post-hardcore|États-Unis|1997||a
+The Devil Wears Prada|Metalcore|États-Unis|2005||a
+Miss May I|Metalcore|États-Unis|2007||a
+Wage War|Metalcore|États-Unis|2010||a
+Ice Nine Kills|Metalcore|États-Unis|2000||a
+While She Sleeps|Metalcore|Royaume-Uni|2006||a
+Polaris|Metalcore|Australie|2012||a
+Northlane|Metalcore;Djent|Australie|2009||a
+Erra|Metalcore;Djent|États-Unis|2009||a
+Currents|Metalcore|États-Unis|2011||a
+A Day to Remember|Metalcore;Pop-punk|États-Unis|2003||a
+Spiritbox|Metalcore;Djent|Canada|2017||a
+Knocked Loose|Metalcore;Hardcore punk|États-Unis|2013||a
+Code Orange|Metalcore;Metal industriel|États-Unis|2008||a
+Motionless in White|Metalcore;Metal industriel|États-Unis|2005||a
+Beartooth|Metalcore|États-Unis|2012||a
+Bad Omens|Metalcore|États-Unis|2015||a
+Jinjer|Metalcore;Groove metal|Ukraine|2008||a
+Converge|Mathcore;Metalcore|États-Unis|1990||a
+Hatebreed|Metalcore|États-Unis|1994||a
+Earth Crisis|Metalcore|États-Unis|1989||a
+Every Time I Die|Mathcore;Metalcore|États-Unis|1998||s
+The Dillinger Escape Plan|Mathcore|États-Unis|1997||s
+Landmvrks|Metalcore|France|2014||a
+Novelists|Metalcore;Metal progressif|France|2013||a
+Rise of the Northstar|Metalcore;Crossover thrash|France|2008||a
+Betraying the Martyrs|Deathcore|France|2008||a
+Lorna Shore|Deathcore|États-Unis|2009||a
+Whitechapel|Deathcore|États-Unis|2006||a
+Suicide Silence|Deathcore|États-Unis|2002||a
+Thy Art Is Murder|Deathcore|Australie|2006||a
+Job for a Cowboy|Deathcore;Death metal|États-Unis|2003||a
+Chelsea Grin|Deathcore|États-Unis|2007||a
+Born of Osiris|Deathcore;Metal progressif|États-Unis|2003||a
+Fit for an Autopsy|Deathcore|États-Unis|2008||a
+Silverstein|Post-hardcore|Canada|2000||a
+Alexisonfire|Post-hardcore|Canada|2001||a
+Thursday|Post-hardcore;Screamo|États-Unis|1997||a
+Pierce the Veil|Post-hardcore|États-Unis|2006||a
+Fugazi|Post-hardcore|États-Unis|1987||
+At the Drive-In|Post-hardcore|États-Unis|1994||
+Meshuggah|Djent;Metal progressif|Suède|1987||a
+Periphery|Djent;Metal progressif|États-Unis|2005||a
+TesseracT|Djent;Metal progressif|Royaume-Uni|2003||a
+Animals as Leaders|Djent;Metal progressif|États-Unis|2007||a
+Polyphia|Metal progressif;Math rock|États-Unis|2010||a
+Intervals|Metal progressif|Canada|2011||a
+Plini|Metal progressif|Australie|2012||a
+Gojira|Metal progressif;Death metal|France|1996||a
+Mastodon|Metal progressif;Sludge metal|États-Unis|2000||a
+Opeth|Metal progressif;Death metal|Suède|1990||a
+Dream Theater|Metal progressif|États-Unis|1985||a
+Tool|Metal progressif|États-Unis|1990|Drop D|a
+Between the Buried and Me|Metal progressif;Metalcore|États-Unis|2000||a
+Haken|Metal progressif|Royaume-Uni|2007||a
+Leprous|Metal progressif|Norvège|2001||a
+Sleep Token|Metal progressif|Royaume-Uni|2016||a
+Metallica|Thrash metal;Heavy metal|États-Unis|1981|Standard (E)|a
+Slayer|Thrash metal|États-Unis|1981|E♭ standard|
+Megadeth|Thrash metal|États-Unis|1983|Standard (E)|a
+Anthrax|Thrash metal|États-Unis|1981||a
+Testament|Thrash metal|États-Unis|1983||a
+Exodus|Thrash metal|États-Unis|1979||a
+Kreator|Thrash metal|Allemagne|1982||a
+Sepultura|Thrash metal;Groove metal|Brésil|1984||a
+Suicidal Tendencies|Crossover thrash|États-Unis|1980||a
+Pantera|Groove metal|États-Unis|1981|E♭ standard|a
+Lamb of God|Groove metal|États-Unis|1994|Drop D|a
+Machine Head|Groove metal;Thrash metal|États-Unis|1991||a
+Five Finger Death Punch|Groove metal|États-Unis|2005||a
+Dagoba|Groove metal|France|2000||a
+Black Sabbath|Heavy metal;Doom metal|Royaume-Uni|1968||s
+Judas Priest|Heavy metal|Royaume-Uni|1969|Standard (E)|a
+Iron Maiden|NWOBHM;Heavy metal|Royaume-Uni|1975|Standard (E)|a
+Motörhead|Speed metal;Heavy metal|Royaume-Uni|1975||s
+Saxon|NWOBHM|Royaume-Uni|1975||a
+Def Leppard|Hard rock;NWOBHM|Royaume-Uni|1977||a
+Dio|Heavy metal|États-Unis|1982||s
+Ozzy Osbourne|Heavy metal|Royaume-Uni|1979||s
+Mötley Crüe|Glam metal|États-Unis|1981||a
+Bon Jovi|Glam metal;Hard rock|États-Unis|1983||a
+Ghost|Heavy metal;Hard rock|Suède|2006||a
+Volbeat|Heavy metal;Rockabilly|Danemark|2001||a
+Babymetal|Heavy metal|Japon|2010||a
+Helloween|Power metal|Allemagne|1984||a
+Blind Guardian|Power metal|Allemagne|1984||a
+Sabaton|Power metal|Suède|1999||a
+Nightwish|Metal symphonique|Finlande|1996||a
+Epica|Metal symphonique|Pays-Bas|2002||a
+Within Temptation|Metal symphonique;Gothic metal|Pays-Bas|1996||a
+Yngwie Malmsteen|Metal néoclassique|Suède|1984||a
+Death|Death metal|États-Unis|1983||s
+Cannibal Corpse|Death metal|États-Unis|1988||a
+Morbid Angel|Death metal|États-Unis|1983||a
+Obituary|Death metal|États-Unis|1984||a
+Napalm Death|Grindcore|Royaume-Uni|1981||a
+Loudblast|Death metal|France|1985||a
+Ultra Vomit|Grindcore;Heavy metal|France|1999||a
+Behemoth|Black metal;Death metal|Pologne|1991||a
+Amon Amarth|Mélodeath|Suède|1992||a
+Arch Enemy|Mélodeath|Suède|1995||a
+In Flames|Mélodeath|Suède|1990||a
+At the Gates|Mélodeath|Suède|1990||
+Dark Tranquillity|Mélodeath|Suède|1989||a
+Children of Bodom|Mélodeath;Power metal|Finlande|1993||s
+Insomnium|Mélodeath|Finlande|1997||a
+Mayhem|Black metal|Norvège|1984||a
+Emperor|Black metal|Norvège|1991||
+Darkthrone|Black metal|Norvège|1986||a
+Dimmu Borgir|Black metal;Metal symphonique|Norvège|1993||a
+Venom|Black metal;Speed metal|Royaume-Uni|1978||a
+Bathory|Black metal|Suède|1983||s
+Alcest|Post-metal;Shoegaze|France|2000||a
+Candlemass|Doom metal|Suède|1984||a
+Electric Wizard|Doom metal|Royaume-Uni|1993||a
+Sleep|Doom metal;Stoner rock|États-Unis|1990||a
+Neurosis|Post-metal;Sludge metal|États-Unis|1985||
+Isis|Post-metal|États-Unis|1997||s
+Cult of Luna|Post-metal|Suède|1998||a
+Crowbar|Sludge metal|États-Unis|1990||a
+Eyehategod|Sludge metal|États-Unis|1988||a
+Kyuss|Stoner rock|États-Unis|1987|C standard|s
+Queens of the Stone Age|Stoner rock;Rock alternatif|États-Unis|1996|C standard|a
+Paradise Lost|Gothic metal;Doom metal|Royaume-Uni|1988||a
+Type O Negative|Gothic metal|États-Unis|1989||s
+Eluveitie|Folk metal|Suisse|2002||a
+Korpiklaani|Folk metal|Finlande|2003||a
+Finntroll|Folk metal|Finlande|1997||a
+Korn|Nu metal|États-Unis|1993|A standard (7 cordes)|a
+Slipknot|Nu metal;Groove metal|États-Unis|1995|Drop B|a
+Linkin Park|Nu metal;Rock alternatif|États-Unis|1996||a
+Limp Bizkit|Nu metal|États-Unis|1994||a
+Deftones|Nu metal;Rock alternatif|États-Unis|1988||a
+System of a Down|Nu metal|États-Unis|1994|Drop C|a
+Papa Roach|Nu metal|États-Unis|1993||a
+Disturbed|Nu metal|États-Unis|1994||a
+Rage Against the Machine|Rock alternatif;Nu metal|États-Unis|1991||
+Mass Hysteria|Metal industriel|France|1993||a
+Rammstein|Neue Deutsche Härte|Allemagne|1994||a
+Nine Inch Nails|Metal industriel|États-Unis|1988||a
+Ministry|Metal industriel|États-Unis|1981||a
+Fear Factory|Metal industriel;Groove metal|États-Unis|1989||a
+The Cure|Post-punk;Rock gothique|Royaume-Uni|1978||a
+Bauhaus|Rock gothique|Royaume-Uni|1978||
+The Sisters of Mercy|Rock gothique|Royaume-Uni|1980||a
+Joy Division|Post-punk|Royaume-Uni|1976||s
+Depeche Mode|Synthpop|Royaume-Uni|1980||a
+Nirvana|Grunge|États-Unis|1987||s
+Pearl Jam|Grunge|États-Unis|1990||a
+Soundgarden|Grunge|États-Unis|1984|Drop D|s
+Alice in Chains|Grunge|États-Unis|1987|E♭ standard|a
+Stone Temple Pilots|Grunge|États-Unis|1989||a
+Foo Fighters|Post-grunge;Rock alternatif|États-Unis|1994||a
+The Smashing Pumpkins|Rock alternatif|États-Unis|1988||a
+Pixies|Rock alternatif|États-Unis|1986||a
+R.E.M.|Rock alternatif|États-Unis|1980||s
+Radiohead|Rock alternatif|Royaume-Uni|1985||a
+Muse|Rock alternatif|Royaume-Uni|1994||a
+Red Hot Chili Peppers|Funk;Rock alternatif|États-Unis|1983||a
+Placebo|Rock alternatif|Royaume-Uni|1994||a
+Biffy Clyro|Rock alternatif|Royaume-Uni|1995||a
+Royal Blood|Rock alternatif|Royaume-Uni|2011||a
+Arctic Monkeys|Indie rock|Royaume-Uni|2002||a
+The Strokes|Indie rock;Garage rock|États-Unis|1998||a
+The White Stripes|Garage rock|États-Unis|1997||s
+Sonic Youth|Indie rock|États-Unis|1981||s
+Oasis|Britpop|Royaume-Uni|1991||a
+Blur|Britpop|Royaume-Uni|1988||a
+My Bloody Valentine|Shoegaze|Irlande|1983||a
+Slowdive|Shoegaze|Royaume-Uni|1989||a
+Mogwai|Post-rock|Royaume-Uni|1995||a
+Explosions in the Sky|Post-rock|États-Unis|1999||a
+Godspeed You! Black Emperor|Post-rock|Canada|1994||a
+Sigur Rós|Post-rock|Islande|1994||a
+Toe|Math rock|Japon|2000||a
+CHON|Math rock|États-Unis|2008||a
+Indochine|New wave;Pop rock|France|1981||a
+Noir Désir|Rock alternatif|France|1980||s
+Téléphone|Pop rock|France|1976||s
+Trust|Hard rock|France|1977||a
+Shaka Ponk|Rock alternatif|France|2002||
+The Beatles|Beat;Pop rock;Rock psychédélique|Royaume-Uni|1960||s
+The Rolling Stones|Beat;Blues rock|Royaume-Uni|1962||a
+The Who|Beat;Hard rock|Royaume-Uni|1964||a
+Led Zeppelin|Hard rock;Blues rock|Royaume-Uni|1968|Standard (E)|s
+Deep Purple|Hard rock|Royaume-Uni|1968||a
+Pink Floyd|Rock progressif;Rock psychédélique|Royaume-Uni|1965||s
+Queen|Hard rock;Glam rock|Royaume-Uni|1970||
+AC/DC|Hard rock|Australie|1973|Standard (E)|a
+Jimi Hendrix|Blues rock;Rock psychédélique|États-Unis|1966|E♭ standard|s
+The Doors|Rock psychédélique|États-Unis|1965||s
+Cream|Blues rock|Royaume-Uni|1966||s
+Van Halen|Hard rock;Glam metal|États-Unis|1972|E♭ standard|s
+Aerosmith|Hard rock|États-Unis|1970||s
+Kiss|Hard rock;Glam rock|États-Unis|1973||s
+Guns N' Roses|Hard rock|États-Unis|1985|E♭ standard|a
+Scorpions|Hard rock|Allemagne|1965||a
+Lynyrd Skynyrd|Southern rock|États-Unis|1964||a
+Yes|Rock progressif|Royaume-Uni|1968||a
+Genesis|Rock progressif|Royaume-Uni|1967||s
+King Crimson|Rock progressif|Royaume-Uni|1968||
+Rush|Rock progressif;Hard rock|Canada|1968||
+David Bowie|Glam rock;Pop rock|Royaume-Uni|1967||s
+Santana|Blues rock;Salsa|États-Unis|1966||a
+Elvis Presley|Rock'n'roll|États-Unis|1954||s
+Chuck Berry|Rock'n'roll|États-Unis|1955||s
+Johnny Cash|Country;Rockabilly|États-Unis|1954||s
+Ramones|Punk rock|États-Unis|1974||s
+Sex Pistols|Punk rock|Royaume-Uni|1975||
+The Clash|Punk rock|Royaume-Uni|1976||s
+Green Day|Pop-punk|États-Unis|1987|E♭ standard|a
+Blink-182|Pop-punk|États-Unis|1992||a
+The Offspring|Pop-punk;Punk rock|États-Unis|1984||a
+Sum 41|Pop-punk|Canada|1996||s
+Simple Plan|Pop-punk|Canada|1999||a
+Fall Out Boy|Pop-punk|États-Unis|2001||a
+Paramore|Pop-punk;Rock alternatif|États-Unis|2004||
+My Chemical Romance|Emo;Pop-punk|États-Unis|2001||a
+Jimmy Eat World|Emo|États-Unis|1993||a
+NOFX|Punk rock|États-Unis|1983||s
+Bad Religion|Punk rock;Hardcore punk|États-Unis|1980||a
+Rise Against|Punk rock;Post-hardcore|États-Unis|1999||a
+Black Flag|Hardcore punk|États-Unis|1976||
+Minor Threat|Hardcore punk|États-Unis|1980||s
+Reel Big Fish|Ska punk|États-Unis|1991||a
+Tagada Jones|Punk rock|France|1993||a
+Robert Johnson|Delta blues|États-Unis|||s
+B.B. King|Blues|États-Unis|||s
+Muddy Waters|Chicago blues|États-Unis|||s
+Stevie Ray Vaughan|Blues rock|États-Unis|||s
+Gary Moore|Blues rock;Hard rock|Royaume-Uni|||s
+Joe Bonamassa|Blues rock|États-Unis|||a
+Joe Satriani|Hard rock|États-Unis|||a
+Steve Vai|Hard rock;Metal progressif|États-Unis|||a
+Miles Davis|Cool jazz;Jazz modal;Jazz fusion|États-Unis|||s
+John Coltrane|Jazz modal;Free jazz|États-Unis|||s
+Charlie Parker|Bebop|États-Unis|||s
+Louis Armstrong|Jazz|États-Unis|||s
+Duke Ellington|Swing|États-Unis|||s
+Django Reinhardt|Swing;Jazz|France|||s
+Mahavishnu Orchestra|Jazz fusion|États-Unis|1971||s
+Snarky Puppy|Jazz fusion|États-Unis|2004||a
+James Brown|Funk;Soul|États-Unis|||s
+Aretha Franklin|Soul|États-Unis|||s
+Stevie Wonder|Soul;Funk|États-Unis|||a
+Marvin Gaye|Soul|États-Unis|||s
+Prince|Funk;Pop|États-Unis|||s
+Earth, Wind & Fire|Funk;Disco|États-Unis|1969||a
+Michael Jackson|Pop;Dance-pop|États-Unis|||s
+Beyoncé|R&B contemporain|États-Unis|||a
+Madonna|Dance-pop|États-Unis|||a
+Taylor Swift|Pop;Country|États-Unis|||a
+Billie Eilish|Pop|États-Unis|||a
+Coldplay|Pop rock|Royaume-Uni|1997||a
+U2|Pop rock;Post-punk|Irlande|1976||a
+The Police|New wave;Pop rock|Royaume-Uni|1977||s
+BTS|K-pop|Corée du Sud|2013||a
+Blackpink|K-pop|Corée du Sud|2016||a
+Stromae|Pop|Belgique|||a
+Johnny Hallyday|Rock'n'roll;Variété française|France|||s
+Mylène Farmer|Synthpop;Variété française|France|||a
+Kraftwerk|Musique électronique;Krautrock|Allemagne|1970||a
+Daft Punk|French touch;House|France|1993||s
+Justice|French touch|France|2003||a
+Air|French touch;Ambient|France|1995||a
+Aphex Twin|Ambient;Musique électronique|Royaume-Uni|||a
+The Prodigy|Musique électronique|Royaume-Uni|1990||a
+Massive Attack|Trip-hop|Royaume-Uni|1988||a
+Portishead|Trip-hop|Royaume-Uni|1991||
+Skrillex|Dubstep|États-Unis|||a
+Pendulum|Drum and bass|Australie|2002||a
+Kavinsky|Synthwave|France|||a
+Perturbator|Synthwave|France|||a
+Carpenter Brut|Synthwave|France|||a
+Avicii|EDM|Suède|||s
+David Guetta|EDM;House|France|||a
+Run-DMC|Hip-hop|États-Unis|1983||s
+N.W.A|Gangsta rap|États-Unis|1986||s
+Snoop Dogg|G-funk|États-Unis|||a
+Tupac Shakur|Gangsta rap|États-Unis|||s
+The Notorious B.I.G.|Boom bap|États-Unis|||s
+Nas|Boom bap|États-Unis|||a
+Wu-Tang Clan|Boom bap|États-Unis|1992||a
+Eminem|Hip-hop|États-Unis|||a
+Kendrick Lamar|Hip-hop|États-Unis|||a
+Travis Scott|Trap|États-Unis|||a
+IAM|Rap français|France|1989||a
+NTM|Rap français|France|1988||
+MC Solaar|Rap français|France|||a
+Orelsan|Rap français|France|||a
+Booba|Rap français|France|||a
+PNL|Rap français;Cloud rap|France|||
+Bob Marley & The Wailers|Reggae|Jamaïque|1963||s
+Peter Tosh|Reggae|Jamaïque|||s
+The Skatalites|Ska|Jamaïque|1964||a
+Sean Paul|Dancehall|Jamaïque|||a
+Bad Bunny|Reggaeton|Porto Rico|||a
+Jacques Brel|Chanson française|Belgique|||s
+Georges Brassens|Chanson française|France|||s
+Édith Piaf|Chanson française|France|||s
+Bob Dylan|Folk;Folk rock|États-Unis|||a
+Simon & Garfunkel|Folk rock|États-Unis|||s
+Neil Young|Folk rock|Canada|||a
+Dolly Parton|Country|États-Unis|||a
+Willie Nelson|Outlaw country|États-Unis|||a
+Paco de Lucía|Flamenco|Espagne|||s
+Buena Vista Social Club|Son cubain|Cuba|1996||
+João Gilberto|Bossa nova|Brésil|||s
+Fela Kuti|Afrobeat|Nigeria|||s
+Alan Stivell|Musique celtique|France|||a
+Jean-Sébastien Bach|Baroque|Allemagne|||s
+Antonio Vivaldi|Baroque|Italie|||s
+Wolfgang Amadeus Mozart|Classique|Autriche|||s
+Ludwig van Beethoven|Classique;Romantique|Allemagne|||s
+Frédéric Chopin|Romantique|Pologne|||s
+John Williams|Musique de film|États-Unis|||a
+Hans Zimmer|Musique de film|Allemagne|||a
+Nobuo Uematsu|Musique de jeux vidéo|Japon|||a
+Koji Kondo|Musique de jeux vidéo|Japon|||a
+Steve Reich|Minimalisme|États-Unis|||a`;
+var CAT=CATRAW.split('\n').map(function(l){var f=l.split('|');return {name:f[0],genres:f[1]?f[1].split(';'):[],country:f[2]||'',since:f[3]||'',tuning:f[4]||'',st:f[5]||''}});
+var CATBY={};CAT.forEach(function(a){CATBY[a.name.toLowerCase()]=a});
 var CIRC=[0,7,2,9,4,11,6,1,8,3,10,5];
 </script>
 
@@ -784,7 +1147,7 @@ var CIRC=[0,7,2,9,4,11,6,1,8,3,10,5];
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem('mtb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mtb_'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('mtb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mtb_'+k,JSON.stringify(v))}catch(e){}if(window.czDirty)window.czDirty(k)}};
 
 const INST={
 g6:{n:'Guitare 6',s:[['std','Standard (E)',[40,45,50,55,59,64]],['eb','E♭ standard',[39,44,49,54,58,63],1],['d','D standard',[38,43,48,53,57,62]],['cs','C♯ standard',[37,42,47,52,56,61]],['c','C standard',[36,41,46,51,55,60]],['b','B standard',[35,40,45,50,54,59]],['dd','Drop D',[38,45,50,55,59,64]],['dcs','Drop C♯',[37,44,49,54,58,63]],['dc','Drop C',[36,43,48,53,57,62]],['db','Drop B',[35,42,47,52,56,61]],['da','Drop A',[33,40,45,50,54,59]],['og','Open G',[38,43,50,55,59,62]],['dadgad','DADGAD',[38,45,50,55,57,62]]]},
@@ -817,12 +1180,12 @@ function voicing(c){const sh=chordShape(npc(c.r),c.q);if(sh)return sh.f.map((v,i
 function strum(c,when=0){voicing(c).forEach((m,i)=>pluck(m,when+i*0.03,0.4))}
 
 /* ---------- navigation ---------- */
-const VIEWS=['accorder','theorie','morceaux','studio','parcours'];
-function go(v){v={metronome:'studio',oreille:'studio'}[v]||v;if(!VIEWS.includes(v))v='accorder';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='theorie')renderTheory();if(v==='studio')stShow(S.st||'kb');if(v==='parcours')renderParcours()}
+const VIEWS=['studio','theorie','map','morceaux','parcours'];
+function go(v){if(v==='accorder')S.st='tun';if(v==='metronome')S.st='met';v={accorder:'studio',metronome:'studio',oreille:'studio',styles:'map'}[v]||v;if(!VIEWS.includes(v))v='studio';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='theorie')renderTheory();if(v==='studio')stShow(S.st||'tun');if(v==='map')renderMap();if(v==='parcours')renderParcours()}
 $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 function badge(){const T=curTun();$('#badge').textContent=T.n;$('#badge').title=INST[S.inst].n+' · '+T.n}
-$('#badge').onclick=()=>go('accorder');
+$('#badge').onclick=()=>{S.st='tun';go('studio')};
 
 /* ---------- modale ---------- */
 function openModal(html){$('#mBox').innerHTML=html;$('#modal').hidden=false}
@@ -1014,26 +1377,41 @@ const starsH=n=>n?`<span class="stars">${'★'.repeat(n)}<span style="opacity:.2
 function thumb(name,size){const a=S.artists[akey(name)],ini=String(name||'?').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'?';return `<span class="thumb" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.36)}px">${a&&a.img?`<img alt="" src="${esc(a.img)}">`:esc(ini)}</span>`}
 function songKeyLabel(s){const a=analyse(s),k=a.key?{t:(a.key.t+(s.tr||0)+12)%12,mode:a.key.mode}:null;return k?disp(nname(bestSpell(k.t,scaleById(k.mode==='maj'?'maj':'min'))[0]))+(k.mode==='min'?'m':''):'—'}
 function songItem(s){return `<button class="sitem" data-id="${esc(s.id)}">${thumb(s.artist,44)}<span class="st">${esc(s.title||'Sans titre')}</span><span class="sk">${esc(songKeyLabel(s))}</span><span class="sa">${esc(s.artist||'Artiste inconnu')}</span></button>`}
-function artistsList(){const m=new Map();Object.keys(S.artists).forEach(k=>{const a=S.artists[k];if(a&&a.name)m.set(k,{k,name:a.name,n:0,a})});S.songs.forEach(s=>{const k=akey(s.artist);if(!k)return;if(!m.has(k))m.set(k,{k,name:s.artist.trim(),n:0,a:S.artists[k]||{}});m.get(k).n++});return [...m.values()]}
-function ensureA(name){const k=akey(name);if(!S.artists[k])S.artists[k]={};if(!S.artists[k].name)S.artists[k].name=String(name).trim();return k}
+const catBase=c=>({name:c.name,genres:c.genres.slice(),country:c.country,since:c.since,tuning:c.tuning,band:c.st==='a'?'En activité':c.st==='s'?'Séparé':''});
+function artistsList(scope){const m=new Map();
+  if(scope==='all')CAT.forEach(c=>{const k=akey(c.name);m.set(k,{k,name:c.name,n:0,a:Object.assign(catBase(c),S.artists[k]||{})})});
+  Object.keys(S.artists).forEach(k=>{const a=S.artists[k];if(a&&a.name&&!m.has(k))m.set(k,{k,name:a.name,n:0,a:Object.assign(CATBY[k]?catBase(CATBY[k]):{},a)})});
+  S.songs.forEach(s=>{const k=akey(s.artist);if(!k)return;if(!m.has(k))m.set(k,{k,name:s.artist.trim(),n:0,a:Object.assign(CATBY[k]?catBase(CATBY[k]):{},S.artists[k]||{})});m.get(k).n++});
+  const L=[...m.values()];return scope==='all'?L:L.filter(x=>x.a.follow!==false||x.n>0)}
+function ensureA(name){const k=akey(name);if(!S.artists[k])S.artists[k]={follow:false};const a=S.artists[k],c=CATBY[k];if(!a.name)a.name=c?c.name:String(name).trim();if(c&&!a._cat){const b=catBase(c);Object.keys(b).forEach(f=>{if(a[f]==null||(Array.isArray(a[f])&&!a[f].length)||a[f]==='')a[f]=b[f]});a._cat=1}return k}
+Object.keys(S.artists).forEach(k=>{if(S.artists[k]&&S.artists[k].follow===undefined)S.artists[k].follow=true});
 function setA(k,patch){S.artists[k]=Object.assign({},S.artists[k],patch);saveArt();const s=$('#wkSaved');if(s){s.textContent='Enregistré ✓';s.style.opacity=1;clearTimeout(setA.t);setA.t=setTimeout(()=>s.style.opacity=0,1200)}}
 function allGenres(){const g=new Set();Object.values(S.artists).forEach(a=>(a.genres||[]).forEach(x=>g.add(x)));return [...g].sort()}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function loadImg(file,cb,z=192){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=z;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);cb(c.toDataURL('image/jpeg',0.82))};im.src=r.result};r.readAsDataURL(file)}
-function renderArtistDB(q){let A=artistsList().filter(a=>a.name.toLowerCase().includes(q)||(a.a.genres||[]).some(g=>g.toLowerCase().includes(q)));
+S.atab=store.get('atab',null);S.alim=60;S.afam='';
+function renderArtistDB(q){const mineN=artistsList().length;if(!S.atab)S.atab=mineN?'mine':'cat';const isCat=S.atab==='cat';
+  let A=artistsList(isCat?'all':undefined).filter(a=>a.name.toLowerCase().includes(q)||(a.a.genres||[]).some(g=>g.toLowerCase().includes(q)));
+  if(isCat&&S.afam!=='')A=A.filter(a=>(a.a.genres||[]).some(g=>{const x=genreOf(g);return x&&String(x.f)===S.afam}));
   const counts={};A.forEach(a=>{const s=a.a.status||'';counts[s]=(counts[s]||0)+1});if(S.afilt)A=A.filter(a=>(a.a.status||'')===S.afilt);
   const so={name:(x,y)=>x.name.localeCompare(y.name),rate:(x,y)=>(y.a.rating||0)-(x.a.rating||0)||x.name.localeCompare(y.name),songs:(x,y)=>y.n-x.n||x.name.localeCompare(y.name),stat:(x,y)=>STATUS.findIndex(s=>s[0]===x.a.status)-STATUS.findIndex(s=>s[0]===y.a.status)};A.sort(so[S.asort]);
-  const bar=`<div class="dbbar"><div class="seg sm" id="aView" style="flex:none"><button data-v="gal" class="${S.aview==='gal'?'on':''}">Galerie</button><button data-v="tab" class="${S.aview==='tab'?'on':''}">Tableau</button></div><select id="aSort" aria-label="Trier"><option value="name">Nom A→Z</option><option value="rate">Note</option><option value="songs">Nb de morceaux</option><option value="stat">Statut</option></select><button class="btn" id="aNew" style="padding:0 12px">+ Artiste</button></div>
-  <div class="chips" id="aFilt"><button class="chip ${S.afilt?'':'on'}" data-f="">Tous</button>${STATUS.map(s=>`<button class="chip ${S.afilt===s[0]?'on':''}" data-f="${s[0]}">${s[0]}${counts[s[0]]?' · '+counts[s[0]]:''}</button>`).join('')}</div>`;
-  let body;if(!A.length)body='<div class="empty">Aucun artiste ici. Crée une fiche avec « + Artiste ».</div>';
-  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv">${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}<div class="row sp small"><span class="mute">${a.n} morceau${a.n>1?'x':''}</span>${a.a.rating?starsH(a.a.rating):''}</div></div></button>`).join('')}</div>`;
+  const tabs=`<div class="seg" id="aTab" style="margin-bottom:8px"><button data-t="mine" class="${isCat?'':'on'}">Ma biblio · ${mineN}</button><button data-t="cat" class="${isCat?'on':''}">Catalogue · ${artistsList('all').length}</button></div>`;
+  const bar=tabs+`<div class="dbbar"><div class="seg sm" id="aView" style="flex:none"><button data-v="gal" class="${S.aview==='gal'?'on':''}">Galerie</button><button data-v="tab" class="${S.aview==='tab'?'on':''}">Tableau</button></div><select id="aSort" aria-label="Trier"><option value="name">Nom A→Z</option><option value="rate">Note</option><option value="songs">Nb de morceaux</option><option value="stat">Statut</option></select><button class="btn" id="aNew" style="padding:0 12px">+ Artiste</button></div>
+  ${isCat?`<div class="chips" id="aFam"><button class="chip ${S.afam===''?'on':''}" data-f="">Toutes familles</button>${FAMS.map((f,i)=>`<button class="chip ${S.afam===String(i)?'on':''}" data-f="${i}">${f}</button>`).join('')}</div>`:`<div class="chips" id="aFilt"><button class="chip ${S.afilt?'':'on'}" data-f="">Tous</button>${STATUS.map(s=>`<button class="chip ${S.afilt===s[0]?'on':''}" data-f="${s[0]}">${s[0]}${counts[s[0]]?' · '+counts[s[0]]:''}</button>`).join('')}</div>`}`;
+  const total=A.length;if(A.length>S.alim)A=A.slice(0,S.alim);
+  let body;if(!A.length)body=isCat?'<div class="empty">Aucun artiste trouvé. Crée sa fiche avec « + Artiste ».</div>':'<div class="empty">Ta biblio est vide. Ouvre le Catalogue et ajoute tes groupes : leurs fiches sont déjà pré-remplies.</div>';
+  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv">${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${a.a.follow===true||a.n?'✓ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}<div class="row sp small"><span class="mute">${a.n} morceau${a.n>1?'x':''}</span>${a.a.rating?starsH(a.a.rating):''}</div></div></button>`).join('')}</div>`;
   else body=`<div class="scroll" style="margin:0 -16px;padding:0 16px"><table class="db"><thead><tr><th>Artiste</th><th>Statut</th><th>Genres</th><th>Pays</th><th>Formé en</th><th>Accordage</th><th>Note</th><th>Morceaux</th></tr></thead><tbody>${A.map(a=>`<tr data-a="${esc(a.name)}"><td><span class="nmc">${thumb(a.name,28)}${esc(a.name)}</span></td><td>${statH(a.a.status)}</td><td><div class="tags" style="flex-wrap:nowrap">${(a.a.genres||[]).map(g=>tagH(g)).join('')}</div></td><td>${esc(a.a.country||'')}</td><td>${esc(a.a.since||'')}</td><td>${esc(a.a.tuning||'')}</td><td>${starsH(a.a.rating)}</td><td>${a.n}</td></tr>`).join('')}</tbody></table></div>`;
+  if(total>A.length)body+=`<button class="btn wide" id="aMore" style="margin-top:12px">Afficher plus (${total-A.length})</button>`;
   $('#songList').innerHTML=bar+body;$('#aSort').value=S.asort;
+  $('#aTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.atab=b.dataset.t;S.afilt='';S.afam='';store.set('atab',S.atab);S.alim=60;renderList()};
+  if($('#aMore'))$('#aMore').onclick=()=>{S.alim+=90;renderList()};
+  if($('#aFam'))$('#aFam').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.afam=b.dataset.f;S.alim=60;renderList()};
   $('#aView').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.aview=b.dataset.v;store.set('aview',S.aview);renderList()};
   $('#aSort').onchange=e=>{S.asort=e.target.value;renderList()};
-  $('#aFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.afilt=b.dataset.f;renderList()};
+  if($('#aFilt'))$('#aFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.afilt=b.dataset.f;renderList()};
   $('#aNew').onclick=()=>{openModal(`<div class="mhead"><h3>Nouvel artiste</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><form id="naF"><label for="naN">Nom de l'artiste ou du groupe</label><input type="text" id="naN" required autocomplete="off"><label for="naS">Statut</label><select id="naS">${STATUS.map(s=>`<option>${s[0]}</option>`).join('')}</select><button class="btn pri wide" style="margin-top:16px">Créer la fiche</button></form>`);$('#naN').focus();
-    $('#naF').onsubmit=e=>{e.preventDefault();const n=$('#naN').value.trim();if(!n)return;const k=ensureA(n);if(!S.artists[k].status)S.artists[k].status=$('#naS').value;saveArt();closeModal();openArtist(n)}}}
+    $('#naF').onsubmit=e=>{e.preventDefault();const n=$('#naN').value.trim();if(!n)return;const k=ensureA(n);S.artists[k].follow=true;if(!S.artists[k].status)S.artists[k].status=$('#naS').value;saveArt();closeModal();openArtist(n)}}}
 function openArtist(name){S.curA=name;$('#songHome').hidden=true;$('#songView').hidden=true;$('#albumView').hidden=true;$('#artistView').hidden=false;renderArtist();window.scrollTo(0,0)}
 function closeArtist(){S.curA=null;$('#artistView').hidden=true;$('#songHome').hidden=false;S.mtab='a';renderList()}
 const WK=[['bio','Présentation','Qui sont-ils, d\'où ils viennent, ce qui les rend uniques…'],['disco','Discographie','Un album par ligne : 2004 – Frail Words Collapse'],['gear','Son & matériel','Guitares, amplis, accordage, effets, techniques de jeu…'],['learn','Ce que j\'en retiens','Riffs à bosser, idées à piquer, ce qui t\'inspire…'],['notes','Notes libres','Concerts vus, anecdotes, liens…']];
@@ -1059,9 +1437,10 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
   $('#artistView').innerHTML=`<div class="row sp"><button class="btn ghost" id="avBack">← Artistes</button><span class="saved" id="wkSaved" style="opacity:0"></span></div>
   <div class="banner">${banner}</div>
   <div class="wk-head">${thumb(name,92)}<input class="wk-title" id="wkN" value="${esc(a.name||name)}" aria-label="Nom"></div>
-  <div class="enr"><button class="btn pri" id="avEnr">✦ Remplir automatiquement</button><span class="src">${a.src?esc('Infos : '+a.src+(a.srcd?' · '+frDate(a.srcd):'')):'Wikipédia, MusicBrainz et Claude complètent la fiche'}</span></div>
+  <div class="enr"><button class="btn ${a.follow?'':'pri'}" id="avFol">${a.follow?'✓ Dans ma biblio':'+ Ajouter à ma biblio'}</button><button class="btn ${a.follow?'pri':''}" id="avEnr">✦ Remplir automatiquement</button><span class="src">${a.src?esc('Infos : '+a.src+(a.srcd?' · '+frDate(a.srcd):'')):'Wikipédia, MusicBrainz et Claude complètent la fiche'}</span></div>
   <div class="props">
-   <span>◉ Statut</span><div><select id="pSt"><option value="">—</option>${STATUS.map(s=>`<option ${a.status===s[0]?'selected':''}>${s[0]}</option>`).join('')}</select></div>
+   ${a.band?`<span>◎ Groupe</span><div style="padding-left:8px">${esc(a.band)}</div>`:''}
+   <span>◉ Mon statut</span><div><select id="pSt"><option value="">—</option>${STATUS.map(s=>`<option ${a.status===s[0]?'selected':''}>${s[0]}</option>`).join('')}</select></div>
    <span>≡ Genres</span><div class="tags" id="pG">${(a.genres||[]).map(g=>tagH(g,1)).join('')}<input class="tagin" id="pGi" list="gL" placeholder="+ Ajouter" aria-label="Ajouter un genre"><datalist id="gL">${allGenres().map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div>
    <span>⌂ Pays</span><div><input type="text" data-p="country" value="${esc(a.country||'')}" placeholder="Vide"></div>
    <span>◷ Formé en</span><div><input type="text" data-p="since" value="${esc(a.since||'')}" placeholder="Vide" inputmode="numeric"></div>
@@ -1080,11 +1459,12 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
   <div class="wk-h">Aller plus loin</div><div class="row" style="gap:8px">${[[okUrl(a.wurl)?a.wurl:'https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(name),'Wikipédia'],['https://www.metal-archives.com/search?searchString='+encodeURIComponent(name)+'&type=band_name','Metal Archives'],['https://www.metalorgie.com/groupe/'+name.trim().split(/\s+/).map(encodeURIComponent).join('-'),'Metalorgie'],['https://musicbrainz.org/search?type=artist&query='+encodeURIComponent(name),'MusicBrainz']].map(l=>`<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">${l[1]} ↗</a>`).join('')}</div>
   <div class="row sp" style="margin-top:22px"><div class="wk-h" style="margin:0">Morceaux · ${L.length}</div><button class="btn pri" id="avNew">+ Ajouter</button></div>
   <div class="slist anim" style="margin-top:10px">${L.map(songItem).join('')||'<div class="empty">Aucun morceau pour l\'instant.</div>'}</div>
-  <button class="btn ghost" id="avKill" style="margin-top:22px">Supprimer la fiche</button><p class="hint">Supprimer la fiche ne supprime pas les morceaux.</p>`;
+  <button class="btn ghost" id="avKill" style="margin-top:22px">${CATBY[k]?'Effacer mes modifications':'Supprimer la fiche'}</button><p class="hint">${CATBY[k]?'La fiche du catalogue reste disponible, et tes morceaux sont conservés.':'Supprimer la fiche ne supprime pas les morceaux.'}</p>`;
   const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};$$('#artistView .wk-t').forEach(t=>{grow(t);let tm;t.oninput=()=>{grow(t);clearTimeout(tm);tm=setTimeout(()=>{setA(k,{[t.dataset.f]:t.value});if(t.dataset.f==='disco')clearTimeout(t.r),t.r=setTimeout(()=>{const o=$('#artistView details').open;renderArtist();if(o)$('#artistView details').open=true},1200)},400)}});
   $('#artistView details').ontoggle=e=>{const t=e.target.querySelector('textarea');if(t)grow(t)};
   $$('#artistView .props input[data-p]').forEach(i=>i.onchange=()=>{setA(k,{[i.dataset.p]:i.value.trim()});if(i.dataset.p==='tuning')renderArtist()});
-  $('#pSt').onchange=e=>setA(k,{status:e.target.value});
+  $('#pSt').onchange=e=>{setA(k,e.target.value?{status:e.target.value,follow:true}:{status:''});renderArtist()};
+  $('#avFol').onclick=()=>{const f=!S.artists[k].follow;setA(k,{follow:f});toast(f?'Ajouté à ta biblio':'Retiré de ta biblio');renderArtist()};
   const tagIn=(inp,field)=>{const add=()=>{const v=$(inp).value.trim();if(!v)return;const g=(S.artists[k][field]||[]).slice();if(!g.some(x=>x.toLowerCase()===v.toLowerCase()))g.push(v);setA(k,{[field]:g});renderArtist();$(inp).focus()};$(inp).onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add()}};$(inp).onchange=add};
   tagIn('#pGi','genres');tagIn('#pKi','keys');
   $('#pG').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b){const t=e.target.closest('.tag');if(t){const g=genreOf(t.firstChild.textContent);if(g)openGenre(g.n)}return}setA(k,{genres:(S.artists[k].genres||[]).filter(x=>x!==b.dataset.rm)});renderArtist()};
@@ -1100,6 +1480,7 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
   $('#avImg').onchange=e=>{const f=e.target.files[0];if(!f)return;loadImg(f,url=>{setA(k,{img:url});renderArtist()},320)};
   if($('#avDel'))$('#avDel').onclick=()=>{const c=Object.assign({},S.artists[k]);delete c.img;S.artists[k]=c;saveArt();renderArtist()};
   $('#avNew').onclick=()=>editSong(null,name);
+  czFillArtist(k);
   $('#avKill').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){delete S.artists[k];saveArt();closeArtist();toast('Fiche supprimée')}else{b.dataset.c='1';b.textContent='Confirmer la suppression'}};
   $('#artistView .slist').onclick=e=>{const b=e.target.closest('.sitem');if(b){S.fromA=name;openSong(b.dataset.id)}}}
 /* ---- remplissage automatique ---- */
@@ -1116,19 +1497,20 @@ Réponds UNIQUEMENT avec un objet JSON valide, en français, de cette forme exac
 {"trouve":true,"pays":"","formation":"","genres":[""],"membres":"","presentation":"3 à 4 phrases","albums":[{"annee":"2006","titre":""}],"accordages":[{"nom":"Drop C","notes":"C G C F A D","usage":"période ou albums concernés"}],"tonalites":["Do mineur"],"son":"2 à 3 phrases sur le son, le matériel et les techniques de jeu","statut":"actif ou séparé","label":"","themes":"thèmes des paroles","matos":[{"type":"Guitare","marque":"","modele":"","musicien":""}],"fiabilite":"haute"}
 Pour "genres", choisis en priorité parmi cette liste : ${GENRES.map(g=>g.n).join(', ')}. Pour "matos" (10 éléments maximum), ne cite que du matériel réellement documenté (modèles signature, matériel vu en concert ou en interview) ; "type" parmi : ${GCATS.map(c=>c[0]).join(', ')}. Pour les groupes de metal, appuie-toi sur ce que recensent Encyclopaedia Metallum (Metal Archives) et le webzine Metalorgie. Règles : albums studio uniquement, 15 maximum, du plus ancien au plus récent. Accordages : ceux réellement utilisés par les guitaristes du groupe, notes en notation anglaise de la corde la plus grave à la plus aiguë. Tonalités : les plus fréquentes dans leurs morceaux connus, en notation française. "fiabilite" vaut "haute", "moyenne" ou "faible". Si tu n'es pas sûr d'une information, laisse le champ vide plutôt que d'inventer. Si tu ne connais pas cet artiste, réponds {"trouve":false}.`;
   let r;if(typeof C.json==='function')r=await C.json(prompt,{modelTier:'default'});else{const t=(await C(prompt,{modelTier:'default'})).text||'';r=JSON.parse((t.match(/\{[\s\S]*\}/)||['{}'])[0])}
-  if(!r||r.trouve===false)return null;const s=x=>String(x==null?'':x).trim(),arr=x=>Array.isArray(x)?x:[];
+  return normArtist(r)}
+function normArtist(r){if(!r||r.trouve===false)return null;const s=x=>String(x==null?'':x).trim(),arr=x=>Array.isArray(x)?x:[];
   return {country:s(r.pays),since:s(r.formation).slice(0,4),genres:arr(r.genres).map(s).filter(Boolean).slice(0,6),members:s(r.membres),bio:s(r.presentation),albums:arr(r.albums).map(x=>({y:s(x&&x.annee).slice(0,4),t:s(x&&x.titre)})).filter(x=>x.t&&/^\d{4}$/.test(x.y)).slice(0,15),
     tunings:arr(r.accordages).map(x=>({n:s(x&&x.nom),notes:s(x&&x.notes),u:s(x&&x.usage)})).filter(x=>x.n).slice(0,6),keys:arr(r.tonalites).map(s).filter(Boolean).slice(0,8),gear:s(r.son),matos:arr(r.matos).map(x=>({cat:s(x&&x.type),brand:s(x&&x.marque),model:s(x&&x.modele),who:s(x&&x.musicien)})).filter(x=>x.brand||x.model).slice(0,10),extra:[s(r.statut)?'Statut : '+s(r.statut):'',s(r.label)?'Label : '+s(r.label):'',s(r.themes)?'Thèmes des paroles : '+s(r.themes):''].filter(Boolean).join('\n'),fi:s(r.fiabilite)}}
 async function enrichArtist(k){const a=S.artists[k],name=a.name;
   openModal(`<div class="mhead"><h3>${esc(name)}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p class="small mute" id="enMsg">Recherche sur Wikipédia et MusicBrainz…</p><div class="ld"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:55%"></i></div>`);
   let web=null,cl=null,why='';try{web=await fromWeb(name)}catch(e){}
-  try{const C=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null;if(C){const m=$('#enMsg');if(m)m.textContent=web?'Claude complète avec les accordages, tonalités et le son…':'Claude cherche dans ses connaissances…';cl=await askClaude(C,name,web)}}catch(e){why=e&&e.code==='not_granted'?'Tu as refusé l\'accès à Claude.':e&&e.code==='rate_limited'?'Trop de demandes : réessaie dans un moment.':''}
+  try{const C=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null;if(C){const m=$('#enMsg');if(m)m.textContent=web?'Claude complète avec les accordages, tonalités et le son…':'Claude cherche dans ses connaissances…';cl=await askClaude(C,name,web)}else if(CZ.sb&&CZ.user){const m=$('#enMsg');if(m)m.textContent='Génération de la fiche (Claude)…';cl=normArtist(await czGen('artist',{name,facts:web?{pays:web.country,formation:web.since,albums:(web.albums||[]).map(x=>x.y+' '+x.t)}:null}))}else if(CZ.on&&!web){why='Connecte-toi (Réglages › Compte) pour générer les fiches avec Claude.'}}catch(e){why=e&&e.code==='not_granted'?'Tu as refusé l\'accès à Claude.':e&&e.code==='rate_limited'?'Trop de demandes : réessaie dans un moment.':(e&&e.message)||''}
   if($('#modal').hidden)return;
   if(!web&&!cl){$('#mBox').innerHTML=`<div class="mhead"><h3>Rien trouvé</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p>${esc(why||'Je n\'ai pas trouvé d\'infos sur cet artiste.')}</p><p class="small mute">Vérifie l'orthographe du nom. Dans l'aperçu Claude, c'est Claude qui remplit la fiche. Dans la version hébergée, ce sont Wikipédia et MusicBrainz (pochettes comprises).</p>`;return}
   const P={bio:web&&web.bio||cl&&cl.bio,country:cl&&cl.country||web&&web.country,since:web&&web.since||cl&&cl.since,genres:cl&&cl.genres.length?cl.genres:web&&web.genres,members:cl&&cl.members,albums:web&&web.albums&&web.albums.length?web.albums:cl&&cl.albums,tunings:cl&&cl.tunings,keys:cl&&cl.keys,gear:cl&&cl.gear,extra:cl&&cl.extra,matos:cl&&cl.matos};
   const rows=[['bio','Présentation',P.bio,a.bio],['country','Pays',P.country,a.country],['since','Formé en',P.since,a.since],['genres','Genres',(P.genres||[]).join(', '),(a.genres||[]).length],['members','Membres',P.members,a.members],['disco','Albums',(P.albums||[]).map(x=>x.y+' – '+x.t).join('\n'),a.disco],['tunings','Accordages',(P.tunings||[]).map(x=>x.n+(x.notes?' ('+x.notes+')':'')+(x.u?' · '+x.u:'')).join('\n'),(a.tunings||[]).length],['keys','Tonalités',(P.keys||[]).join(', '),(a.keys||[]).length],['gear','Son & matériel',P.gear,a.gear],['notes','Statut, label, thèmes',P.extra,a.notes],['matos','Matos ('+((P.matos||[]).length)+')',(P.matos||[]).map(x=>(x.cat?x.cat+' · ':'')+x.brand+' '+x.model+(x.who?' ('+x.who+')':'')).join('\n'),0]].filter(r=>r[2]);
-  const src=[web?'Wikipédia + MusicBrainz':'',cl?'Claude'+(cl.fi?' (fiabilité '+cl.fi+')':''):''].filter(Boolean).join(' · ');
-  $('#mBox').innerHTML=`<div class="mhead"><h3>${esc(name)}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p class="small mute" style="margin:0 0 6px">Sources : ${esc(src)}. Coche ce que tu veux ajouter à la fiche.${cl?' Les infos de Claude viennent de ses connaissances : vérifie-les, surtout les accordages.':''}</p>
+  const src=[web?'Wikipédia + MusicBrainz':'',cl?'Claude'+(cl.fi?' (fiabilité '+cl.fi+')':''):''].filter(Boolean).join(' · ');const note=!cl&&CZ.on&&!CZ.user?' Connecte-toi pour obtenir aussi les accordages, tonalités et le matos.':'';
+  $('#mBox').innerHTML=`<div class="mhead"><h3>${esc(name)}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p class="small mute" style="margin:0 0 6px">Sources : ${esc(src)}. Coche ce que tu veux ajouter à la fiche.${esc(note)}${cl?' Les infos de Claude viennent de ses connaissances : vérifie-les, surtout les accordages.':''}</p>
    <div id="enL">${rows.map(r=>`<label class="prop-l" style="margin:0;color:inherit;font-weight:400"><input type="checkbox" data-k="${r[0]}" ${r[3]?'':'checked'}><span><b>${r[1]}</b>${r[3]?' <span class="small mute">· remplacera le tien</span>':''}<div>${esc(r[2])}</div></span></label>`).join('')}</div>
    <button class="btn pri wide" id="enOk" style="margin-top:14px">Ajouter à la fiche</button>`;
   $('#enOk').onclick=()=>{const on=new Set($$('#enL input:checked').map(i=>i.dataset.k)),patch={};
@@ -1249,7 +1631,7 @@ function piano(m,when=0,vol=0.55){try{const c=ac(),t=c.currentTime+when+0.01,f=S
 function tone(m,when=0,vol=0.55){if(S.snd==='p')piano(m,when,vol);else if(S.snd==='s')synth(m,when);else pluck(m,when,vol)}
 function sndSegs(){$$('.sndSeg button').forEach(b=>b.classList.toggle('on',b.dataset.snd===S.snd))}
 document.addEventListener('click',e=>{const b=e.target.closest('.sndSeg button');if(!b)return;S.snd=b.dataset.snd;store.set('snd',S.snd);sndSegs();tone(60,0,.5)});
-function stShow(s){S.st=s;$$('#stSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));['kb','dic','met'].forEach(x=>$('#st-'+x).hidden=x!==s);if(s==='kb')renderKB();sndSegs()}
+function stShow(s){if(s!=='tun'&&tu.on)micStop();S.st=s;$$('#stSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));['tun','kb','dic','met'].forEach(x=>$('#st-'+x).hidden=x!==s);if(s==='kb')renderKB();sndSegs()}
 $('#stSeg').onclick=e=>{const b=e.target.closest('button');if(b)stShow(b.dataset.s)};
 const EAR={best:store.get('ear',{}),g:null};
 const rnd=a=>a[Math.floor(Math.random()*a.length)],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -1370,8 +1752,9 @@ function renderParcours(){const X=xpCalc(),V=lvl(X.xp),st=streak(),wk=weekMins()
    <div class="top"><label class="ringw" style="cursor:pointer" aria-label="Photo de profil"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${R}" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="ring-p" cx="52" cy="52" r="${R}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 52 52)"/></svg><span class="thumb" style="width:84px;height:84px;font-size:30px">${S.me.img?`<img alt="" src="${esc(S.me.img)}">`:esc((S.me.name||'?').trim().slice(0,1).toUpperCase()||'?')}</span><span class="lvl">Niv. ${V.L}</span><input type="file" accept="image/*" id="meImg" hidden></label>
    <div style="flex:1;min-width:0"><input class="nm" id="meN" value="${esc(S.me.name)}" placeholder="Ton nom ou pseudo" aria-label="Nom"><input class="tg" id="meT" value="${esc(S.me.tag)}" placeholder="ex. Guitariste metalcore" aria-label="Titre"><div class="small" style="margin-top:6px"><b>${TITLES[Math.min(V.L-1,7)]}</b> · ${X.xp} XP</div></div></div>
    <div class="xpbar"><i style="width:0%" id="xpI"></i></div><div class="row sp small mute" style="margin-top:4px;position:relative"><span>Niveau ${V.L}</span><span>${V.n-X.xp} XP avant le niveau ${V.L+1}</span></div>
-   <div class="stats"><div><b>${st}</b><span>jour${st>1?'s':''} d'affilée</span></div><div><b>${w7}</b><span>min / 7 jours</span></div><div><b>${S.songs.length}</b><span>morceaux</span></div><div><b>${S.goals.filter(g=>g.done).length}/${S.goals.length}</b><span>objectifs</span></div></div></div>`;
+   ${CZ.on?`<button class="chip" id="czChip" style="position:absolute;top:12px;right:12px;min-height:32px;font-size:12.5px">${CZ.user?'☁ '+esc(CZ.state||'Connecté'):'Se connecter'}</button>`:''}<div class="stats"><div><b>${st}</b><span>jour${st>1?'s':''} d'affilée</span></div><div><b>${w7}</b><span>min / 7 jours</span></div><div><b>${S.songs.length}</b><span>morceaux</span></div><div><b>${S.goals.filter(g=>g.done).length}/${S.goals.length}</b><span>objectifs</span></div></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$('#pcHero .ring-p');if(p)p.style.strokeDashoffset=C*(1-V.pct);const xi=$('#xpI');if(xi)xi.style.width=Math.round(V.pct*100)+'%'}));
+  if($('#czChip'))$('#czChip').onclick=()=>$('#setBtn').click();
   $('#meImg').onchange=e=>{const f=e.target.files[0];if(f)loadImg(f,u=>{S.me.img=u;saveMe();renderParcours()})};
   $('#meN').onchange=e=>{S.me.name=e.target.value.trim();saveMe()};$('#meT').onchange=e=>{S.me.tag=e.target.value.trim();saveMe()};
   const tabs=[['profil','Profil'],['obj','Objectifs'],['journal','Pratique'],['ear','Oreille (quiz)'],['port','Portfolio']];
@@ -1489,8 +1872,9 @@ S.gview=store.get('gview','map');S.gsel=null;
 const famBg=i=>tagBg(i%9);
 function gY(y){if(y==null)return 54;if(y<1900)return 54+(y-1600)/300*56;if(y<1950)return 110+(y-1900)*3.2;return 270+(y-1950)*31}
 function renderGenres(q){const ql=q.toLowerCase(),mine=new Set(S.me.styles);
-  const bar=`<div class="dbbar"><div class="seg sm" id="gView" style="flex:none"><button data-v="map" class="${S.gview==='map'?'on':''}">Carte</button><button data-v="list" class="${S.gview==='list'?'on':''}">Liste</button></div><span class="small mute">${GENRES.length} styles · ${FAMS.length} familles</span></div>`;
-  if(S.gview==='list'){$('#songList').innerHTML=bar+`<div class="glist">${FAMS.map((f,i)=>{const L=GENRES.filter(g=>g.f===i&&(!ql||g.n.toLowerCase().includes(ql)||g.d.toLowerCase().includes(ql)||g.ex.toLowerCase().includes(ql))).sort((a,b)=>(a.y||0)-(b.y||0));return L.length?`<div class="fam"><i style="background:${famBg(i)}"></i>${f}</div>${L.map(g=>`<button class="grow" data-gn="${esc(g.n)}"><b>${mine.has(g.n)?'✓ ':''}${esc(g.n)}</b><em>${g.y?'vers '+g.y:'Trad.'}</em><span>${esc(g.d)}</span></button>`).join('')}`:''}).join('')||'<div class="empty">Aucun style trouvé.</div>'}</div>`}
+  const bar=`<div class="dbbar"><div class="seg sm" id="gView" style="flex:none"><button data-v="map" class="${S.gview==='map'?'on':''}">Carte</button><button data-v="tree" class="${S.gview==='tree'?'on':''}">Arbre</button><button data-v="list" class="${S.gview==='list'?'on':''}">Liste</button></div><span class="small mute">${GENRES.length} styles · ${FAMS.length} familles</span></div>`;
+  if(S.gview==='tree'){renderTree(bar);return}
+  if(S.gview==='list'){$('#mapBody').innerHTML=bar+`<div class="glist">${FAMS.map((f,i)=>{const L=GENRES.filter(g=>g.f===i&&(!ql||g.n.toLowerCase().includes(ql)||g.d.toLowerCase().includes(ql)||g.ex.toLowerCase().includes(ql)||(GTXT[g.n]||'').toLowerCase().includes(ql))).sort((a,b)=>(a.y||0)-(b.y||0));return L.length?`<div class="fam"><i style="background:${famBg(i)}"></i>${f}</div>${L.map(g=>`<button class="grow" data-gn="${esc(g.n)}"><b>${mine.has(g.n)?'✓ ':''}${esc(g.n)}</b><em>${g.y?'vers '+g.y:'Trad.'}</em><span>${esc(g.d)}</span></button>`).join('')}`:''}).join('')||'<div class="empty">Aucun style trouvé.</div>'}</div>`}
   else{const CW=128,GUT=44,pos={};let H=0;
     const LN=FAMS.map(f=>f==='Metal'?2:1),CX=[];let acc=GUT;LN.forEach((l,i)=>{CX[i]=acc;acc+=l*CW});
     FAMS.forEach((f,i)=>{const bot=new Array(LN[i]).fill(-99);GENRES.filter(g=>g.f===i).sort((a,b)=>(a.y==null?-1:a.y)-(b.y==null?-1:b.y)).forEach(g=>{const t=gY(g.y);let l=0;bot.forEach((b,j)=>{if(Math.max(t,b)<Math.max(t,bot[l]))l=j});const y=Math.max(t,bot[l]);bot[l]=y+Math.ceil(g.n.length/13)*14+30;pos[g.n]={x:CX[i]+l*CW+8,y};H=Math.max(H,y+50)})});
@@ -1498,26 +1882,43 @@ function renderGenres(q){const ql=q.toLowerCase(),mine=new Set(S.me.styles);
     [1600,1700,1800,1900,1910,1920,1930,1940,1950,1960,1970,1980,1990,2000,2010,2020].forEach(y=>{const yy=gY(y);if(yy>H)return;svg+=`<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="${y%50?'2 6':'0'}" opacity=".7"/>`;for(let c=0;c<W/CW;c+=4)svg+=`<text class="gyr" x="${c*CW+4}" y="${yy-4}">${y}</text>`});
     GENRES.forEach(g=>g.p.forEach(pn=>{const a=pos[pn],b=pos[g.n];if(!a||!b)return;const x1=a.x+56,y1=a.y+30,x2=b.x+56,y2=b.y,my=(y1+y2)/2;svg+=`<path class="ln" data-a="${esc(pn)}" data-b="${esc(g.n)}" d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>`}));svg+='</svg>';
     const pills=GENRES.map((g,i)=>{const P=pos[g.n],hit=ql&&(g.n.toLowerCase().includes(ql));return `<button class="gp ${mine.has(g.n)?'mine':''} ${hit?'q':''}" data-gn="${esc(g.n)}" style="left:${P.x}px;top:${P.y}px;background:${famBg(g.f)};animation-delay:${Math.min(i*6,600)}ms">${esc(g.n)}<small>${g.y?g.y:'Trad.'}</small></button>`}).join('');
-    $('#songList').innerHTML=bar+`<p class="hint" style="margin:0 0 8px">Le temps descend du haut vers le bas, une colonne par famille. Les traits relient chaque style à ses influences. Touche un style pour voir sa filiation.</p><div class="gmw" id="gmw"><div class="gmh" style="width:${W}px"><span style="width:${GUT}px"></span>${FAMS.map((f,i)=>`<span style="width:${LN[i]*CW}px;border-bottom:3px solid ${famBg(i)}">${f}</span>`).join('')}</div><div class="gmap" id="gmap" style="width:${W}px;height:${H}px">${svg}${pills}</div></div>`;
+    $('#mapBody').innerHTML=bar+`<p class="hint" style="margin:0 0 8px">Le temps descend du haut vers le bas, une colonne par famille. Les traits relient chaque style à ses influences. Touche un style pour voir sa filiation.</p><div class="gmw" id="gmw"><div class="gmh" style="width:${W}px"><span style="width:${GUT}px"></span>${FAMS.map((f,i)=>`<span style="width:${LN[i]*CW}px;border-bottom:3px solid ${famBg(i)}">${f}</span>`).join('')}</div><div class="gmap" id="gmap" style="width:${W}px;height:${H}px">${svg}${pills}</div></div>`;
     const w=$('#gmw'),target=S.gsel&&pos[S.gsel]?pos[S.gsel]:(ql&&GENRES.find(g=>g.n.toLowerCase().includes(ql))?pos[GENRES.find(g=>g.n.toLowerCase().includes(ql)).n]:pos['Metalcore mélodique']);
     w.scrollLeft=Math.max(0,target.x-w.clientWidth/2+56);w.scrollTop=Math.max(0,target.y-w.clientHeight/2);if(S.gsel)hlGenre(S.gsel)}
-  $('#gView').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gview=b.dataset.v;store.set('gview',S.gview);renderList()};
-  $('#songList').querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{if(S.gview==='map'){S.gsel=b.dataset.gn;hlGenre(S.gsel)}openGenre(b.dataset.gn)})}
+  $('#gView').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gview=b.dataset.v;store.set('gview',S.gview);renderMap()};
+  $('#mapBody').querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{if(S.gview==='map'){S.gsel=b.dataset.gn;hlGenre(S.gsel)}openGenre(b.dataset.gn)})}
+function renderMap(){renderGenres(($('#mapQ').value||'').trim())}
+$('#mapQ').oninput=()=>renderMap();
+S.groot=store.get('groot','Blues');
+function renderTree(bar){const root=GBY[String(S.groot).toLowerCase()]||GBY['blues'],anc=[];let c=root;while(c&&c.p.length&&anc.length<12){c=GBY[c.p[0].toLowerCase()];if(c)anc.unshift(c)}
+  const kidsOf=n=>GENRES.filter(x=>x.p[0]===n).sort((a,b)=>(a.y||0)-(b.y||0));
+  const node=(g,d)=>`<li><button class="tnode ${g===root?'cur':''}" data-gn="${esc(g.n)}"><i style="background:${famBg(g.f)}"></i><span><b>${esc(g.n)}</b> <span>${g.y?g.y:'Trad.'}${g.p.length>1?' · aussi : '+esc(g.p.slice(1).join(', ')):''}</span></span></button>${d<8&&kidsOf(g.n).length?`<ul class="tree">${kidsOf(g.n).map(k=>node(k,d+1)).join('')}</ul>`:''}</li>`;
+  const roots=GENRES.filter(g=>!g.p.length).sort((a,b)=>(a.y||0)-(b.y||0));
+  $('#mapBody').innerHTML=bar+`<div class="row" style="flex-wrap:nowrap;margin:0 0 8px"><span class="small mute" style="white-space:nowrap">Arbre depuis</span><select id="tRoot" aria-label="Style de départ">${GENRES.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(g=>`<option ${g===root?'selected':''}>${esc(g.n)}</option>`).join('')}</select></div>
+  <div class="crumbs">${anc.length?'<span class="mute">Ancêtres :</span>'+anc.map(a=>`<button data-root="${esc(a.n)}">${esc(a.n)}</button>`).join('<span class="mute">›</span>'):'<span class="mute">Style racine (sans ancêtre).</span> Racines : '+roots.slice(0,8).map(a=>`<button data-root="${esc(a.n)}">${esc(a.n)}</button>`).join('')}</div>
+  <p class="hint" style="margin:0 0 10px">Chaque style descend de sa première influence. Touche un style pour lire sa présentation.</p>
+  <ul class="tree root">${node(root,0)}</ul>`;
+  $('#gView').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gview=b.dataset.v;store.set('gview',S.gview);renderMap()};
+  $('#tRoot').onchange=e=>{S.groot=e.target.value;store.set('groot',S.groot);renderMap()};
+  $('#mapBody').querySelectorAll('[data-root]').forEach(b=>b.onclick=()=>{S.groot=b.dataset.root;store.set('groot',S.groot);renderMap()});
+  $('#mapBody').querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>openGenre(b.dataset.gn))}
 function hlGenre(n){const m=$('#gmap');if(!m)return;const g=GBY[n.toLowerCase()];if(!g)return;const rel=new Set([g.n].concat(g.p,GENRES.filter(x=>x.p.includes(g.n)).map(x=>x.n)));
   m.classList.add('sel');m.querySelectorAll('.gp').forEach(b=>{b.classList.toggle('rel',rel.has(b.dataset.gn));b.classList.toggle('cur',b.dataset.gn===g.n)});m.querySelectorAll('.ln').forEach(l=>l.classList.toggle('hl',l.dataset.a===g.n||l.dataset.b===g.n))}
 function openGenre(n){const g=GBY[String(n).toLowerCase()];if(!g)return;const kids=GENRES.filter(x=>x.p.includes(g.n)),arts=artistsList().filter(a=>(a.a.genres||[]).some(x=>genreOf(x)===g)),mine=S.me.styles.includes(g.n);
   openModal(`<div class="mhead"><h3>${esc(g.n)}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
   <div class="tags"><span class="tag" style="background:${famBg(g.f)}">${esc(FAMS[g.f])}</span><span class="tag">${g.y?'Apparu vers '+g.y:'Musique traditionnelle'}</span></div>
-  <p style="font-size:17px;margin:12px 0">${esc(g.d)}</p>
+  <p style="font-size:15px;margin:10px 0 0;color:var(--mute)">${esc(g.d)}</p>${GTXT[g.n]?`<p class="gtx">${esc(GTXT[g.n])}</p>`:''}
   ${g.p.length?`<div class="small mute" style="font-weight:600">Influencé par</div><div class="tags" style="margin:6px 0 12px">${g.p.map(x=>`<button class="chip" data-og="${esc(x)}" style="min-height:34px">← ${esc(x)}</button>`).join('')}</div>`:''}
   ${kids.length?`<div class="small mute" style="font-weight:600">A donné naissance à</div><div class="tags" style="margin:6px 0 12px">${kids.map(x=>`<button class="chip" data-og="${esc(x.n)}" style="min-height:34px">${esc(x.n)} →</button>`).join('')}</div>`:''}
   ${g.ex?`<div class="small mute" style="font-weight:600">Artistes repères</div><p style="margin:4px 0 12px">${esc(g.ex)}</p>`:''}
   ${g.t?`<div class="small mute" style="font-weight:600">Accordages typiques (guitare)</div><p style="margin:4px 0 12px">${esc(g.t)}</p>`:''}
   ${arts.length?`<div class="small mute" style="font-weight:600">Dans ta biblio</div><div class="row" style="gap:12px;margin:8px 0 12px">${arts.map(a=>`<button class="row" data-oa="${esc(a.name)}" style="flex-direction:column;gap:4px;border:0;background:none;padding:0;width:70px">${thumb(a.name,52)}<span class="small" style="text-align:center;line-height:1.2">${esc(a.name)}</span></button>`).join('')}</div>`:''}
-  <div class="row" style="margin-top:8px"><button class="btn ${mine?'':'pri'}" id="gMine">${mine?'✓ Dans mes styles':'+ Ajouter à mes styles'}</button><button class="btn" id="gMap">Voir sur la carte</button></div>`);
+  <div class="row" style="margin-top:8px"><button class="btn ${mine?'':'pri'}" id="gMine">${mine?'✓ Dans mes styles':'+ Ajouter à mes styles'}</button><button class="btn" id="gMap">Voir sur la carte</button><button class="btn" id="gTree">Arbre</button></div>`);
   $('#mBox').onclick=e=>{const o=e.target.closest('[data-og]');if(o){openGenre(o.dataset.og);if(S.gview==='map'){S.gsel=o.dataset.og;hlGenre(S.gsel)}return}const a=e.target.closest('[data-oa]');if(a){closeModal();go('morceaux');openArtist(a.dataset.oa)}};
-  $('#gMine').onclick=()=>{const i=S.me.styles.indexOf(g.n);if(i>=0)S.me.styles.splice(i,1);else{S.me.styles.push(g.n);toast('Ajouté à tes styles')}saveMe();openGenre(g.n);if(!$('#v-morceaux').hidden&&S.mtab==='g'){const m=$('#gmap');if(m){const b=m.querySelector(`[data-gn="${CSS.escape(g.n)}"]`);if(b)b.classList.toggle('mine',S.me.styles.includes(g.n))}}};
-  $('#gMap').onclick=()=>{closeModal();S.mtab='g';S.gview='map';S.gsel=g.n;go('morceaux');closeSongViews()}}
+  if(S.gview==='tree'&&!$('#v-map').hidden){}
+  $('#gMine').onclick=()=>{const i=S.me.styles.indexOf(g.n);if(i>=0)S.me.styles.splice(i,1);else{S.me.styles.push(g.n);toast('Ajouté à tes styles')}saveMe();openGenre(g.n);if(!$('#v-map').hidden){const m=$('#gmap');if(m){const b=m.querySelector(`[data-gn="${CSS.escape(g.n)}"]`);if(b)b.classList.toggle('mine',S.me.styles.includes(g.n))}}};
+  $('#gMap').onclick=()=>{closeModal();S.gview='map';store.set('gview','map');S.gsel=g.n;go('map')};
+  $('#gTree').onclick=()=>{closeModal();S.gview='tree';store.set('gview','tree');S.groot=g.n;store.set('groot',g.n);go('map')}}
 
 /* =========================================================
    MATOS
@@ -1584,7 +1985,7 @@ async function enrichAlbum(k,t){const a=S.artists[k],name=a.name,id=(a.rg||{})[t
   openModal(`<div class="mhead"><h3>${esc(t)}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p class="small mute" id="enMsg">Recherche des titres…</p><div class="ld"><i style="width:85%"></i><i style="width:60%"></i><i style="width:75%"></i></div>`);
   let tracks=null,src=[],cl=null;
   if(okRG(id)){try{const r=await fetch('https://musicbrainz.org/ws/2/release?release-group='+id+'&fmt=json&inc=recordings&limit=5',{headers:{Accept:'application/json'}});if(r.ok){const j=await r.json();const rel=(j.releases||[]).find(x=>x.media&&x.media.length&&x.media[0].tracks);if(rel){tracks=[];rel.media.forEach(m=>(m.tracks||[]).forEach(tk=>tracks.push(String(tk.title))));src.push('MusicBrainz')}}}catch(e){}}
-  try{const C=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null;if(C){const m=$('#enMsg');if(m)m.textContent='Claude rédige la présentation…';
+  try{const C=window.claude&&typeof window.claude.use==='function'?await window.claude.use('sample'):null;if(!C&&CZ.sb&&CZ.user){const m=$('#enMsg');if(m)m.textContent='Rédaction de la présentation…';const r=await czGen('album',{name,album:t,year:yr,tracks:tracks||[]});if(r&&r.trouve!==false){cl={desc:String(r.presentation||'').trim(),tracks:Array.isArray(r.titres)?r.titres.map(x=>String(x).trim()).filter(Boolean).slice(0,30):[],fi:String(r.fiabilite||'')};src.push('Claude'+(cl.fi?' (fiabilité '+cl.fi+')':''))}}if(C){const m=$('#enMsg');if(m)m.textContent='Claude rédige la présentation…';
     const prompt=`Tu es un journaliste musical rigoureux. Album « ${t} »${yr?' ('+yr+')':''} de « ${name} ».${tracks?' Liste des titres déjà connue : '+tracks.join(' / ').slice(0,1200)+'.':''}
 Réponds UNIQUEMENT avec un objet JSON valide, en français : {"trouve":true,"presentation":"4 à 6 phrases : contexte de sortie, son et production, accordage utilisé si connu, accueil, morceaux phares à apprendre à la guitare","titres":["titre 1","titre 2"],"fiabilite":"haute|moyenne|faible"}
 Ne donne jamais de paroles. Si tu n'es pas sûr d'une info, ne l'invente pas. Si tu ne connais pas cet album, réponds {"trouve":false}.`;
@@ -1599,14 +2000,51 @@ Ne donne jamais de paroles. Si tu n'es pas sûr d'une info, ne l'invente pas. Si
   $('#enOk').onclick=()=>{const on=new Set($$('#enL input:checked').map(i=>i.dataset.k)),patch={src:src.join(' · ')};if(on.has('desc'))patch.desc=D;if(on.has('tracks'))patch.tracks=T;setAl(k,t,patch);closeModal();renderAlbum();toast('Album complété')}}
 
 /* =========================================================
+   COMPTES & SYNCHRO (Supabase) — actif seulement si config.js est rempli
+   ========================================================= */
+const CZ={cfg:window.CZ_CONFIG||{},sb:null,user:null,applying:false,pushT:null,state:'',filled:{}};
+CZ.on=!!(CZ.cfg.supabaseUrl&&CZ.cfg.supabaseKey);
+const SYNC=['songs','artists','me','goals','log','port','ear','gear','melody','notation','a4','inst','tun','custom','tagCol','snd','bpm','sig','scale','tonic','atab','gview','groot'];
+const SYNC_DATA=['songs','artists','me','goals','log','port','gear'];
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function czStatus(t){CZ.state=t;const el=$('#czState');if(el)el.textContent=t;const c=$('#czChip');if(c)c.textContent=CZ.user?'☁ '+t:'Se connecter'}
+window.czDirty=k=>{if(!CZ.user||CZ.applying||!SYNC.includes(k))return;try{localStorage.setItem('mtb__dirty','1')}catch(e){}clearTimeout(CZ.pushT);czStatus('Modifications en attente…');CZ.pushT=setTimeout(czPush,2500)};
+async function czPush(){if(!CZ.user)return;const data={};SYNC.forEach(k=>{const v=localStorage.getItem('mtb_'+k);if(v!=null){try{data[k]=JSON.parse(v)}catch(e){}}});const now=new Date().toISOString();
+  const {error}=await CZ.sb.from('user_state').upsert({user_id:CZ.user.id,data,updated_at:now});if(error){czStatus('Échec de synchro');return}
+  try{localStorage.setItem('mtb__dirty','0');localStorage.setItem('mtb__sync',now)}catch(e){}czStatus('Synchronisé')}
+function czApply(row){CZ.applying=true;SYNC.forEach(k=>{try{localStorage.removeItem('mtb_'+k)}catch(e){}});Object.keys(row.data||{}).forEach(k=>{if(SYNC.includes(k)){try{localStorage.setItem('mtb_'+k,JSON.stringify(row.data[k]))}catch(e){}}});try{localStorage.setItem('mtb__sync',row.updated_at);localStorage.setItem('mtb__dirty','0')}catch(e){}location.reload()}
+async function czPull(){czStatus('Synchronisation…');const {data:row,error}=await CZ.sb.from('user_state').select('data,updated_at').eq('user_id',CZ.user.id).maybeSingle();if(error){czStatus('Échec de synchro');return}
+  const hasLocal=SYNC_DATA.some(k=>localStorage.getItem('mtb_'+k)!=null),dirty=localStorage.getItem('mtb__dirty')==='1',last=localStorage.getItem('mtb__sync');
+  if(!row){await czPush();return}if(last===row.updated_at&&!dirty){czStatus('Synchronisé');return}
+  if(!hasLocal||(!dirty&&last)){czApply(row);return}if(dirty&&last===row.updated_at){await czPush();return}
+  openModal(`<div class="mhead"><h3>Deux versions de tes données</h3></div><p>Ton compte contient déjà des données (dernière synchro le ${esc(new Date(row.updated_at).toLocaleString('fr-FR'))}), et cet appareil aussi. Laquelle garder ?</p><div class="row" style="margin-top:14px"><button class="btn pri" id="czCloud" style="flex:1">Garder celles du compte</button><button class="btn" id="czLocal" style="flex:1">Garder cet appareil</button></div><p class="hint">L'autre version sera remplacée. Tu peux d'abord faire une copie avec Réglages › Copier la sauvegarde.</p>`);
+  $('#czCloud').onclick=()=>czApply(row);$('#czLocal').onclick=async()=>{closeModal();await czPush()}}
+async function czInit(){if(!CZ.on)return;try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');CZ.sb=window.supabase.createClient(CZ.cfg.supabaseUrl,CZ.cfg.supabaseKey);
+  const {data}=await CZ.sb.auth.getSession();CZ.user=data.session&&data.session.user||null;czStatus(CZ.user?'Connecté':'');if(CZ.user)czPull();
+  CZ.sb.auth.onAuthStateChange((ev,s)=>{const u=s&&s.user||null,was=CZ.user;CZ.user=u;czStatus(u?'Connecté':'');if(u&&(!was||was.id!==u.id))czPull()})}catch(e){CZ.sb=null;czStatus('Hors ligne')}}
+async function czGen(type,body){const {data,error}=await CZ.sb.functions.invoke('generate',{body:Object.assign({type},body)});if(error){let msg='La génération a échoué.';try{const j=await error.context.json();if(j&&j.error)msg=j.error}catch(e){}throw new Error(msg)}return data&&data.result}
+async function czFillArtist(k){if(!CZ.sb||CZ.filled[k])return;CZ.filled[k]=1;try{const {data:row}=await CZ.sb.from('catalog_artists').select('data').eq('key',k).maybeSingle();const r=row&&row.data&&row.data.claude;const n=normArtist(r);if(!n)return;const a=S.artists[k],patch={},empty=f=>a[f]==null||a[f]===''||(Array.isArray(a[f])&&!a[f].length);
+  if(empty('bio')&&n.bio)patch.bio=n.bio;if(empty('members')&&n.members)patch.members=n.members;if(empty('disco')&&n.albums.length)patch.disco=n.albums.map(x=>x.y+' – '+x.t).join('\n');if(empty('tunings')&&n.tunings.length)patch.tunings=n.tunings;if(empty('keys')&&n.keys.length)patch.keys=n.keys;if(empty('gear')&&n.gear)patch.gear=n.gear;
+  if(!Object.keys(patch).length)return;patch.src=a.src||'Catalogue COUTEAU ZIK (Claude, à vérifier)';setA(k,patch);if(S.curA&&akey(S.curA)===k&&!$('#artistView').hidden){renderArtist();toast('Fiche complétée depuis le catalogue')}}catch(e){}}
+function accountHTML(){if(!CZ.on)return '<p class="small" style="margin:0">Les comptes fonctionnent sur le site en ligne une fois la base configurée. Ici, tes données restent dans ce navigateur : pense à la sauvegarde.</p>';
+  if(!CZ.sb)return '<p class="small" style="margin:0">Connexion au serveur impossible pour le moment.</p>';
+  if(!CZ.user)return `<p class="small" style="margin:0 0 8px">Crée ton compte ou connecte-toi avec ton e-mail : tu recevras un lien de connexion, sans mot de passe. Tes données seront sauvegardées et retrouvées sur tous tes appareils.</p><form id="czF" class="row" style="flex-wrap:nowrap"><input type="email" id="czE" required placeholder="ton@email.fr" autocomplete="email"><button class="btn pri">Envoyer</button></form><p class="hint" id="czMsg"></p>`;
+  return `<p class="small" style="margin:0">Connecté : <b>${esc(CZ.user.email||'')}</b> · <span id="czState">${esc(CZ.state||'Connecté')}</span></p><div class="row" style="margin-top:8px"><button class="btn" id="czSync">Synchroniser maintenant</button><button class="btn ghost" id="czOut">Se déconnecter</button></div><button class="btn ghost small" id="czDel" style="margin-top:6px;min-height:36px">Supprimer mes données en ligne</button>`}
+function bindAccount(){const f=$('#czF');if(f)f.onsubmit=async e=>{e.preventDefault();const em=$('#czE').value.trim();$('#czMsg').textContent='Envoi…';const {error}=await CZ.sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});$('#czMsg').textContent=error?'Erreur : '+error.message:'C\'est envoyé ! Ouvre le lien reçu par e-mail sur cet appareil.'};
+  if($('#czSync'))$('#czSync').onclick=()=>czPush();if($('#czDel'))$('#czDel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c='1';b.textContent='Confirmer : effacer mes données du serveur';return}const {error}=await CZ.sb.from('user_state').delete().eq('user_id',CZ.user.id);try{localStorage.removeItem('mtb__sync')}catch(x){}await CZ.sb.auth.signOut();closeModal();toast(error?'Échec de la suppression':'Données en ligne supprimées')};if($('#czOut'))$('#czOut').onclick=async()=>{await CZ.sb.auth.signOut();closeModal();toast('Déconnecté : tes données restent sur cet appareil')}}
+
+/* =========================================================
    RÉGLAGES
    ========================================================= */
 $('#setBtn').onclick=()=>{openModal(`<div class="mhead"><h3>Réglages</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
   <label>Notation</label><div class="seg" id="stN"><button data-n="en" class="${S.notation==='en'?'on':''}">C D E F G A B</button><button data-n="fr" class="${S.notation==='fr'?'on':''}">Do Ré Mi Fa…</button></div>
   <label>Diapason (La 4)</label><div class="row" style="flex-wrap:nowrap"><button class="ib" id="a4M">−</button><output id="a4V" style="flex:1;text-align:center;font:600 22px Outfit,sans-serif">${S.a4} Hz</output><button class="ib" id="a4P">+</button></div>
+  <label>Compte</label><div id="czBox">${accountHTML()}</div>
   <label>Couleurs des étiquettes (genres, statuts)</label><div class="seg" id="stC"><button data-c="c" class="${S.tagCol==='c'?'on':''}">Couleurs douces</button><button data-c="m" class="${S.tagCol==='m'?'on':''}">Noir & blanc</button></div>
   <label>Sauvegarde complète (biblio, artistes, parcours)</label><div class="row"><button class="btn" id="bkC">Copier la sauvegarde</button><button class="btn" id="bkR">Restaurer…</button></div><div id="bkBox"></div>
+  <label>Confidentialité</label><p class="small" style="margin:0">Sans compte, tout reste dans ton navigateur. Avec un compte, tes données (morceaux, fiches, parcours, photos) sont stockées sur un serveur européen pour être synchronisées, et ne sont ni vendues ni partagées. <a href="confidentialite.html" target="_blank" rel="noopener" style="color:var(--ink)">Politique de confidentialité</a></p>
   <label>Accordeur, dictaphone et micro</label><p class="small" style="margin:0">Dans l'aperçu Claude, le micro est bloqué par sécurité. Pour l'accordeur et le dictaphone, ouvre le fichier HTML de l'app hébergé en HTTPS (Netlify Drop ou GitHub Pages, gratuits), ou directement dans Chrome sur ordinateur. Tout le reste fonctionne ici.</p>`);
+  bindAccount();
   $('#stC').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tagCol=b.dataset.c;store.set('tagCol',S.tagCol);$$('#stC button').forEach(x=>x.classList.toggle('on',x===b));refreshAll()};
   $('#stN').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.notation=b.dataset.n;store.set('notation',S.notation);$$('#stN button').forEach(x=>x.classList.toggle('on',x===b));refreshAll()};
   const a4=d=>{S.a4=Math.max(415,Math.min(466,S.a4+d));store.set('a4',S.a4);$('#a4V').textContent=S.a4+' Hz'};$('#a4M').onclick=()=>a4(-1);$('#a4P').onclick=()=>a4(1);
@@ -1624,8 +2062,9 @@ function restoreExtra(v){const str=x=>String(x==null?'':x),okImg=x=>/^data:image
 function refreshAll(){renderInst();renderTheory();renderList();if(S.curAl&&!$('#albumView').hidden)renderAlbum();if(S.cur)renderSong();if(S.curA&&!$('#artistView').hidden)renderArtist();if(!$('#v-parcours').hidden)renderParcours()}
 
 /* ---------- démarrage ---------- */
+czInit();
 renderInst();renderTip();renderList();renderBeats();setBpm(met.bpm);
-go(location.hash.slice(1)||'accorder');
+go(location.hash.slice(1)||'studio');
 }
 </script>
 </body>
