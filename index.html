@@ -2021,10 +2021,10 @@ function loadScript(src){return new Promise((ok,ko)=>{const s=document.createEle
 function czStatus(t){CZ.state=t;const el=$('#czState');if(el)el.textContent=t;const c=$('#czChip');if(c)c.textContent=CZ.user?'☁ '+t:'Se connecter'}
 window.czDirty=k=>{if(!CZ.user||CZ.applying||!SYNC.includes(k))return;try{localStorage.setItem('mtb__dirty','1')}catch(e){}clearTimeout(CZ.pushT);czStatus('Modifications en attente…');CZ.pushT=setTimeout(czPush,2500)};
 async function czPush(){if(!CZ.user)return;const data={};SYNC.forEach(k=>{const v=localStorage.getItem('mtb_'+k);if(v!=null){try{data[k]=JSON.parse(v)}catch(e){}}});const now=new Date().toISOString();
-  const {error}=await CZ.sb.from('user_state').upsert({user_id:CZ.user.id,data,updated_at:now});if(error){czStatus('Échec de synchro');return}
+  const {error}=await CZ.sb.from('user_state').upsert({user_id:CZ.user.id,data,updated_at:now});if(error){console.warn('Synchro',error);czStatus('Échec de synchro ('+(error.message||error.code||'?')+')');return}
   try{localStorage.setItem('mtb__dirty','0');localStorage.setItem('mtb__sync',now)}catch(e){}czStatus('Synchronisé')}
 function czApply(row){CZ.applying=true;SYNC.forEach(k=>{try{localStorage.removeItem('mtb_'+k)}catch(e){}});Object.keys(row.data||{}).forEach(k=>{if(SYNC.includes(k)){try{localStorage.setItem('mtb_'+k,JSON.stringify(row.data[k]))}catch(e){}}});try{localStorage.setItem('mtb__sync',row.updated_at);localStorage.setItem('mtb__dirty','0')}catch(e){}location.reload()}
-async function czPull(){czStatus('Synchronisation…');const {data:row,error}=await CZ.sb.from('user_state').select('data,updated_at').eq('user_id',CZ.user.id).maybeSingle();if(error){czStatus('Échec de synchro');return}
+async function czPull(){czStatus('Synchronisation…');const {data:row,error}=await CZ.sb.from('user_state').select('data,updated_at').eq('user_id',CZ.user.id).maybeSingle();if(error){console.warn('Synchro',error);czStatus('Échec de synchro ('+(error.message||error.code||'?')+')');return}
   const hasLocal=SYNC_DATA.some(k=>localStorage.getItem('mtb_'+k)!=null),dirty=localStorage.getItem('mtb__dirty')==='1',last=localStorage.getItem('mtb__sync');
   if(!row){await czPush();return}if(last===row.updated_at&&!dirty){czStatus('Synchronisé');return}
   if(!hasLocal||(!dirty&&last)){czApply(row);return}if(dirty&&last===row.updated_at){await czPush();return}

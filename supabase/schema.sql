@@ -52,3 +52,8 @@ create table if not exists public.gen_log (
 );
 alter table public.gen_log enable row level security;
 create index if not exists gen_log_user_date on public.gen_log (user_id, created_at);
+
+-- 4. Droits d'accès du site (les règles RLS ci-dessus restent appliquées)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.user_state to authenticated;
+grant select on public.catalog_artists, public.catalog_albums to anon, authenticated;
