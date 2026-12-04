@@ -43,6 +43,12 @@ button{cursor:pointer}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){
+ .chips{flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+ .scroll,.fb,.gmw,.kbw,.chd{scrollbar-width:thin}
+ .drag{cursor:grab}.drag.grabbing{cursor:grabbing;user-select:none}
+ main{max-width:960px}
+}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.sep{border:0;background:none;color:var(--mute);font-size:13px;padding:0 4px;pointer-events:none}
@@ -174,7 +180,7 @@ table.dt td:first-child{font:600 16px Outfit,sans-serif;color:var(--acc);width:6
     <div class="notes" id="scNotes"></div>
     <div class="seg" id="lblSeg"><button data-l="n" class="on">Notes</button><button data-l="d">Degrés</button><button data-l="i">Intervalles</button></div>
     <div id="boxWrap" hidden><label>Apprendre la penta : les 5 positions</label><div class="seg" id="boxSeg"></div><div class="row" style="margin-top:8px;flex-wrap:nowrap;align-items:flex-start"><p class="hint" id="boxHint" style="margin:0;flex:1"></p><button class="btn" id="boxPlay" hidden>▶ Position</button></div></div>
-    <div class="scroll fb" id="fb"></div>
+    <div class="scroll fb drag" id="fb"></div>
     <p class="cap" id="fbCap"></p>
     <div id="diaBox"></div>
     <div id="progBox"></div>
@@ -388,7 +394,7 @@ audio{width:100%;margin-top:10px}
     <div class="card">
       <div class="row sp"><b style="font:600 18px Outfit,sans-serif">Clavier</b><div class="row" style="gap:6px"><button class="ib" id="kbDown" aria-label="Octave plus grave">−</button><span id="kbOct" class="small mute" style="min-width:64px;text-align:center"></span><button class="ib" id="kbUp" aria-label="Octave plus aiguë">+</button></div></div>
       <div class="seg sndSeg" style="margin:12px 0"><button data-snd="p">Piano</button><button data-snd="g">Guitare</button><button data-snd="s">Doux (chant)</button></div>
-      <div class="kbw"><div class="kb" id="kb"></div></div>
+      <div class="kbw drag"><div class="kb" id="kb"></div></div>
       <div class="row" style="margin-top:12px"><button class="btn pri" id="recBtn">● Enregistrer</button><button class="btn" id="recPlay" disabled>▶ Rejouer</button><button class="btn ghost" id="recClr">Effacer</button></div>
       <div id="recOut"></div>
     </div>
@@ -1376,7 +1382,7 @@ const saveSongs=()=>store.set('songs',S.songs);
 S.artists=store.get('artists',{});S.mtab='a';S.lyr=true;S.curA=null;S.aview=store.get('aview','gal');S.afilt='';S.asort='name';S.tagCol=store.get('tagCol','c');
 const saveArt=()=>store.set('artists',S.artists);
 const akey=n=>String(n||'').trim().toLowerCase();
-const STATUS=[['Favori',8],['En écoute',5],['À apprendre',2],['En cours',3],['Maîtrisé',4],['Découverte',6]];
+const STATUS=[['En écoute',5],['À apprendre',2],['En cours',3],['Maîtrisé',4],['Découverte',6]];
 const hashI=t=>{let x=0;for(const c of String(t).toLowerCase())x=(x*31+c.charCodeAt(0))%997;return x%9};
 const tagBg=i=>S.tagCol==='c'?`var(--c${i})`:'var(--accs)';
 const tagH=(t,rm)=>`<span class="tag" style="background:${tagBg(hashI(t))}">${esc(t)}${rm?`<button data-rm="${esc(t)}" aria-label="Retirer">×</button>`:''}</span>`;
@@ -1390,9 +1396,9 @@ function artistsList(scope){const m=new Map();
   if(scope==='all')CAT.forEach(c=>{const k=akey(c.name);m.set(k,{k,name:c.name,n:0,a:Object.assign(catBase(c),S.artists[k]||{})})});
   Object.keys(S.artists).forEach(k=>{const a=S.artists[k];if(a&&a.name&&!m.has(k))m.set(k,{k,name:a.name,n:0,a:Object.assign(CATBY[k]?catBase(CATBY[k]):{},a)})});
   S.songs.forEach(s=>{const k=akey(s.artist);if(!k)return;if(!m.has(k))m.set(k,{k,name:s.artist.trim(),n:0,a:Object.assign(CATBY[k]?catBase(CATBY[k]):{},S.artists[k]||{})});m.get(k).n++});
-  const L=[...m.values()];return scope==='all'?L:L.filter(x=>x.a.follow===true||(x.a.follow===undefined&&x.n>0))}
+  const L=[...m.values()];return scope==='all'?L:L.filter(x=>x.a.follow===true)}
 function ensureA(name){const k=akey(name);if(!S.artists[k])S.artists[k]={follow:false};const a=S.artists[k],c=CATBY[k];if(!a.name)a.name=c?c.name:String(name).trim();if(c&&!a._cat){const b=catBase(c);Object.keys(b).forEach(f=>{if(a[f]==null||(Array.isArray(a[f])&&!a[f].length)||a[f]==='')a[f]=b[f]});a._cat=1}return k}
-Object.keys(S.artists).forEach(k=>{if(S.artists[k]&&S.artists[k].follow===undefined)S.artists[k].follow=true});
+Object.keys(S.artists).forEach(k=>{const a=S.artists[k];if(!a)return;if(a.follow===undefined)a.follow=true;if(a.status==='Favori'){a.follow=true;a.status=''}});
 function setA(k,patch){S.artists[k]=Object.assign({},S.artists[k],patch);saveArt();const s=$('#wkSaved');if(s){s.textContent='Enregistré ✓';s.style.opacity=1;clearTimeout(setA.t);setA.t=setTimeout(()=>s.style.opacity=0,1200)}}
 function allGenres(){const g=new Set();Object.values(S.artists).forEach(a=>(a.genres||[]).forEach(x=>g.add(x)));return [...g].sort()}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
@@ -1403,13 +1409,13 @@ function renderArtistDB(q){const mineN=artistsList().length;if(!S.atab)S.atab=mi
   if(isCat&&S.afam!=='')A=A.filter(a=>(a.a.genres||[]).some(g=>{const x=genreOf(g);return x&&String(x.f)===S.afam}));
   const counts={};A.forEach(a=>{const s=a.a.status||'';counts[s]=(counts[s]||0)+1});if(S.afilt)A=A.filter(a=>(a.a.status||'')===S.afilt);
   const so={name:(x,y)=>x.name.localeCompare(y.name),rate:(x,y)=>(y.a.rating||0)-(x.a.rating||0)||x.name.localeCompare(y.name),songs:(x,y)=>y.n-x.n||x.name.localeCompare(y.name),stat:(x,y)=>STATUS.findIndex(s=>s[0]===x.a.status)-STATUS.findIndex(s=>s[0]===y.a.status)};A.sort(so[S.asort]);
-  const tabs=`<div class="seg" id="aTab" style="margin-bottom:8px"><button data-t="mine" class="${isCat?'':'on'}">Ma biblio · ${mineN}</button><button data-t="cat" class="${isCat?'on':''}">Catalogue · ${artistsList('all').length}</button></div>`;
+  const tabs=`<div class="seg" id="aTab" style="margin-bottom:8px"><button data-t="mine" class="${isCat?'':'on'}">★ Mes favoris · ${mineN}</button><button data-t="cat" class="${isCat?'on':''}">Catalogue · ${artistsList('all').length}</button></div>`;
   const bar=tabs+`<div class="dbbar"><div class="seg sm" id="aView" style="flex:none"><button data-v="gal" class="${S.aview==='gal'?'on':''}">Galerie</button><button data-v="tab" class="${S.aview==='tab'?'on':''}">Tableau</button></div><select id="aSort" aria-label="Trier"><option value="name">Nom A→Z</option><option value="rate">Note</option><option value="songs">Nb de morceaux</option><option value="stat">Statut</option></select><button class="btn" id="aNew" style="padding:0 12px">+ Artiste</button></div>
   ${isCat?`<div class="chips" id="aFam"><button class="chip ${S.afam===''?'on':''}" data-f="">Toutes familles</button>${FAMS.map((f,i)=>`<button class="chip ${S.afam===String(i)?'on':''}" data-f="${i}">${f}</button>`).join('')}</div>`:`<div class="chips" id="aFilt"><button class="chip ${S.afilt?'':'on'}" data-f="">Tous</button>${STATUS.map(s=>`<button class="chip ${S.afilt===s[0]?'on':''}" data-f="${s[0]}">${s[0]}${counts[s[0]]?' · '+counts[s[0]]:''}</button>`).join('')}</div>`}`;
   const total=A.length;if(A.length>S.alim)A=A.slice(0,S.alim);
-  let body;if(!A.length)body=isCat?'<div class="empty">Aucun artiste trouvé. Crée sa fiche avec « + Artiste ».</div>':'<div class="empty">Ta biblio est vide. Ouvre le Catalogue et ajoute tes groupes : leurs fiches sont déjà pré-remplies.</div>';
-  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv">${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${a.a.follow===true||a.n?'✓ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}<div class="row sp small"><span class="mute">${a.n} morceau${a.n>1?'x':''}</span>${a.a.rating?starsH(a.a.rating):''}</div></div></button>`).join('')}</div>`;
-  else body=`<div class="scroll" style="margin:0 -16px;padding:0 16px"><table class="db"><thead><tr><th>Artiste</th><th>Statut</th><th>Genres</th><th>Pays</th><th>Formé en</th><th>Accordage</th><th>Note</th><th>Morceaux</th></tr></thead><tbody>${A.map(a=>`<tr data-a="${esc(a.name)}"><td><span class="nmc">${thumb(a.name,28)}${esc(a.name)}</span></td><td>${statH(a.a.status)}</td><td><div class="tags" style="flex-wrap:nowrap">${(a.a.genres||[]).map(g=>tagH(g)).join('')}</div></td><td>${esc(a.a.country||'')}</td><td>${esc(a.a.since||'')}</td><td>${esc(a.a.tuning||'')}</td><td>${starsH(a.a.rating)}</td><td>${a.n}</td></tr>`).join('')}</tbody></table></div>`;
+  let body;if(!A.length)body=isCat?'<div class="empty">Aucun artiste trouvé. Crée sa fiche avec « + Artiste ».</div>':'<div class="empty">Aucun favori pour le moment. Ouvre le Catalogue et touche ☆ sur les groupes que tu aimes.</div>';
+  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv">${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${a.a.follow===true?'★ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}<div class="row sp small"><span class="mute">${a.n} morceau${a.n>1?'x':''}</span>${a.a.rating?starsH(a.a.rating):''}</div></div></button>`).join('')}</div>`;
+  else body=`<div class="scroll drag" style="margin:0 -16px;padding:0 16px"><table class="db"><thead><tr><th>Artiste</th><th>Statut</th><th>Genres</th><th>Pays</th><th>Formé en</th><th>Accordage</th><th>Note</th><th>Morceaux</th></tr></thead><tbody>${A.map(a=>`<tr data-a="${esc(a.name)}"><td><span class="nmc">${thumb(a.name,28)}${esc(a.name)}</span></td><td>${statH(a.a.status)}</td><td><div class="tags" style="flex-wrap:nowrap">${(a.a.genres||[]).map(g=>tagH(g)).join('')}</div></td><td>${esc(a.a.country||'')}</td><td>${esc(a.a.since||'')}</td><td>${esc(a.a.tuning||'')}</td><td>${starsH(a.a.rating)}</td><td>${a.n}</td></tr>`).join('')}</tbody></table></div>`;
   if(total>A.length)body+=`<button class="btn wide" id="aMore" style="margin-top:12px">Afficher plus (${total-A.length})</button>`;
   $('#songList').innerHTML=bar+body;$('#aSort').value=S.asort;
   $('#aTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.atab=b.dataset.t;S.afilt='';S.afam='';store.set('atab',S.atab);S.alim=60;renderList()};
@@ -1445,7 +1451,7 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
   $('#artistView').innerHTML=`<div class="row sp"><button class="btn ghost" id="avBack">← Artistes</button><span class="saved" id="wkSaved" style="opacity:0"></span></div>
   <div class="banner">${banner}</div>
   <div class="wk-head">${thumb(name,92)}<input class="wk-title" id="wkN" value="${esc(a.name||name)}" aria-label="Nom"></div>
-  <div class="enr"><button class="btn ${a.follow?'':'pri'}" id="avFol">${a.follow?'✓ Dans ma biblio':'+ Ajouter à ma biblio'}</button><button class="btn ${a.follow?'pri':''}" id="avEnr">✦ Remplir automatiquement</button><span class="src">${a.src?esc('Infos : '+a.src+(a.srcd?' · '+frDate(a.srcd):'')):'Wikipédia, MusicBrainz et Claude complètent la fiche'}</span></div>
+  <div class="enr"><button class="btn ${a.follow?'':'pri'}" id="avFol">${a.follow?'★ Dans mes favoris':'☆ Ajouter aux favoris'}</button><button class="btn ${a.follow?'pri':''}" id="avEnr">✦ Remplir automatiquement</button><span class="src">${a.src?esc('Infos : '+a.src+(a.srcd?' · '+frDate(a.srcd):'')):'Wikipédia, MusicBrainz et Claude complètent la fiche'}</span></div>
   <div class="props">
    ${a.band?`<span>◎ Groupe</span><div style="padding-left:8px">${esc(a.band)}</div>`:''}
    <span>◉ Mon statut</span><div><select id="pSt"><option value="">—</option>${STATUS.map(s=>`<option ${a.status===s[0]?'selected':''}>${s[0]}</option>`).join('')}</select></div>
@@ -1472,7 +1478,7 @@ function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.son
   $('#artistView details').ontoggle=e=>{const t=e.target.querySelector('textarea');if(t)grow(t)};
   $$('#artistView .props input[data-p]').forEach(i=>i.onchange=()=>{setA(k,{[i.dataset.p]:i.value.trim()});if(i.dataset.p==='tuning')renderArtist()});
   $('#pSt').onchange=e=>{setA(k,e.target.value?{status:e.target.value,follow:true}:{status:''});renderArtist()};
-  $('#avFol').onclick=()=>{const f=!S.artists[k].follow;setA(k,{follow:f});toast(f?'Ajouté à ta biblio':'Retiré de ta biblio');renderArtist()};
+  $('#avFol').onclick=()=>{const f=!S.artists[k].follow;setA(k,{follow:f});toast(f?'Ajouté à tes favoris':'Retiré de tes favoris');renderArtist()};
   const tagIn=(inp,field)=>{const add=()=>{const v=$(inp).value.trim();if(!v)return;const g=(S.artists[k][field]||[]).slice();if(!g.some(x=>x.toLowerCase()===v.toLowerCase()))g.push(v);setA(k,{[field]:g});renderArtist();$(inp).focus()};$(inp).onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add()}};$(inp).onchange=add};
   tagIn('#pGi','genres');tagIn('#pKi','keys');
   $('#pG').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b){const t=e.target.closest('.tag');if(t){const g=genreOf(t.firstChild.textContent);if(g)openGenre(g.n)}return}setA(k,{genres:(S.artists[k].genres||[]).filter(x=>x!==b.dataset.rm)});renderArtist()};
@@ -1757,7 +1763,7 @@ function lvl(xp){let L=1;while(50*(L+1)*L<=xp)L++;const c=50*L*(L-1),n=50*(L+1)*
 const BADGES=[['Premier pas','Note ta 1re séance',c=>S.log.length>0],['Régulier','7 jours d\'affilée',c=>c.st>=7],['10 heures','600 min de pratique',c=>c.mins>=600],['Cap franchi','Atteins un objectif',c=>c.gd>=1],['Oreille d\'or','10/10 à un jeu',c=>Object.values(EAR.best).some(v=>v===10)],['Oreille complète','Joue aux 6 jeux',c=>GAMES.every(g=>g.lv.some((_,i)=>EAR.best[g.id+i]!=null))],['Répertoire','10 morceaux',c=>S.songs.length>=10],['Encyclopédiste','5 fiches artistes',c=>artistsList().length>=5],['Sur scène','1re entrée portfolio',c=>S.port.length>0],['Confirmé','Atteins le niveau 5',c=>c.L>=5]];
 const STAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
 let pTick=null;
-function renderParcours(){const X=xpCalc(),V=lvl(X.xp),st=streak(),wk=weekMins(),w7=wk.reduce((a,x)=>a+x.m,0),fav=artistsList().filter(a=>a.a.status==='Favori').length;
+function renderParcours(){const X=xpCalc(),V=lvl(X.xp),st=streak(),wk=weekMins(),w7=wk.reduce((a,x)=>a+x.m,0),fav=artistsList().filter(a=>a.a.follow===true).length;
   const R=46,C=2*Math.PI*R;
   $('#pcHero').innerHTML=`<div class="card hero"><svg class="bgl" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${[0,1,2,3,4].map(i=>`<path d="M0 ${40+i*30} C120 ${10+i*30} 260 ${80+i*30} 400 ${30+i*30}" fill="none" stroke="var(--line)" stroke-width="1.2" style="--len:520;stroke-dasharray:520;animation:draw 1.6s ${i*0.12}s ease both"/>`).join('')}</svg>
    <div class="top"><label class="ringw" style="cursor:pointer" aria-label="Photo de profil"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${R}" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="ring-p" cx="52" cy="52" r="${R}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 52 52)"/></svg><span class="thumb" style="width:84px;height:84px;font-size:30px">${S.me.img?`<img alt="" src="${esc(S.me.img)}">`:esc((S.me.name||'?').trim().slice(0,1).toUpperCase()||'?')}</span><span class="lvl">Niv. ${V.L}</span><input type="file" accept="image/*" id="meImg" hidden></label>
@@ -1807,7 +1813,7 @@ function wzRender(){const W=WZ,steps=['Instruments','Niveau','Styles','Objectif'
     const m=MAINS.find(x=>x[0]===W.main);if(m&&W.main!==prevMain){const t=m[3]>=0?GTPL[m[3]]:['Préparer un premier concert','Scène',['Choisir 5 morceaux pour la setlist','Les jouer au métronome sans erreur','Faire une répétition filmée','Jouer devant des amis','Trouver une date (bar, scène ouverte)']];
       if(!S.goals.some(g=>g.title===t[0])){S.goals.push({id:'g'+Date.now().toString(36),title:t[0],cat:t[1],due:'',steps:t[2].map(x=>({t:x,done:false})),done:false,created:today()});saveGoals()}}
     closeModal();toast(first?'Profil créé · premier objectif ajouté':'Profil mis à jour');renderParcours()}}
-function pcProfil(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L},favs=artistsList().filter(a=>a.a.status==='Favori'),yr=new Date().getFullYear(),empty=!S.me.inst.length&&!S.me.styles.length,MM=MAINS.find(m=>m[0]===S.me.main);
+function pcProfil(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L},favs=artistsList().filter(a=>a.a.follow===true),yr=new Date().getFullYear(),empty=!S.me.inst.length&&!S.me.styles.length,MM=MAINS.find(m=>m[0]===S.me.main);
   $('#pcBody').innerHTML=`${empty?`<div class="card cta" style="margin-top:12px"><b style="font:600 19px Outfit,sans-serif">Crée ton profil de musicien</b><span class="small mute">Instruments, niveau, styles, objectif : 4 étapes, une minute.</span><button class="btn pri" id="wzGo" style="justify-self:center">Commencer</button></div>`:''}
   <div class="pc-h"><h2>Badges</h2><span class="small mute">${BADGES.filter(b=>b[2](ctx)).length}/${BADGES.length}</span></div>
   <div class="badges anim">${BADGES.map(b=>{const on=b[2](ctx);return `<div class="bdg ${on?'on':''}"><div class="ic">${STAR}</div><b>${b[0]}</b><span>${b[1]}</span></div>`}).join('')}</div>
@@ -1818,13 +1824,13 @@ function pcProfil(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L},favs=ar
   <div class="pc-h"><h2>Ma priorité</h2><button class="btn" data-wz="3">Changer</button></div>
   <div class="card">${MM?`<b style="font:600 17px Outfit,sans-serif">${MM[1]}</b><div class="small mute">${MM[2]}</div>`:'<span class="mute small">Pas encore choisie.</span>'}</div>
   <div class="pc-h"><h2>Groupes que j'aime</h2><button class="btn" id="favGo">Gérer</button></div>
-  <div class="card">${favs.length?`<div class="row" style="gap:14px">${favs.map(a=>`<button class="row" data-fa="${esc(a.name)}" style="flex-direction:column;gap:6px;border:0;background:none;padding:0;width:76px">${thumb(a.name,60)}<span class="small" style="text-align:center;line-height:1.2">${esc(a.name)}</span></button>`).join('')}</div>`:'<p class="mute small" style="margin:0">Mets le statut « Favori » sur tes groupes dans Biblio › Artistes : ils apparaîtront ici.</p>'}</div>
+  <div class="card">${favs.length?`<div class="row" style="gap:14px">${favs.map(a=>`<button class="row" data-fa="${esc(a.name)}" style="flex-direction:column;gap:6px;border:0;background:none;padding:0;width:76px">${thumb(a.name,60)}<span class="small" style="text-align:center;line-height:1.2">${esc(a.name)}</span></button>`).join('')}</div>`:'<p class="mute small" style="margin:0">Ajoute des groupes à tes favoris (☆ sur leur fiche, dans Biblio › Catalogue) : ils apparaîtront ici.</p>'}</div>
   <div class="pc-h"><h2>Mon matos</h2><button class="btn" id="myGear">Gérer</button></div>${S.gear.filter(x=>x.own==='own').length?`<div class="glst anim" id="myGL" style="margin-bottom:10px">${S.gear.filter(x=>x.own==='own').map(gearCard).join('')}</div>`:'<p class="small mute" style="margin:0 0 10px">Dans Biblio › Matos, marque ton matériel « Je l\'ai » pour le voir ici.</p>'}<textarea class="wk-t card" id="meG" rows="3" placeholder="Guitare, ampli, pédales, cordes, accordage…" style="width:100%">${esc(S.me.gear)}</textarea>
   <div class="pc-h"><h2>Mon histoire musicale</h2></div><textarea class="wk-t card" id="meB" rows="3" placeholder="Comment tu as commencé, tes groupes, tes envies…" style="width:100%">${esc(S.me.bio)}</textarea>`;
   const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};['#meG','#meB'].forEach(id=>{const t=$(id);grow(t);t.oninput=()=>{grow(t);S.me[id==='#meG'?'gear':'bio']=t.value;saveMe()}});
   if($('#wzGo'))$('#wzGo').onclick=()=>openWizard(0);
   $('#myGear').onclick=()=>{S.mtab='m';S.gf='own';go('morceaux');closeSongViews()};if($('#myGL'))$('#myGL').onclick=e=>{const b=e.target.closest('[data-gid]');if(b)gearForm(b.dataset.gid)};
-  $('#favGo').onclick=()=>{S.mtab='a';S.afilt='Favori';go('morceaux');closeSongViews()};
+  $('#favGo').onclick=()=>{S.mtab='a';S.atab='mine';S.afilt='';go('morceaux');closeSongViews()};
   $('#pcBody').onclick=e=>{const w=e.target.closest('[data-wz]');if(w){openWizard(+w.dataset.wz);return}const b=e.target.closest('[data-fa]');if(b){go('morceaux');openArtist(b.dataset.fa)}}}
 function closeSongViews(){$('#songView').hidden=true;$('#artistView').hidden=true;$('#albumView').hidden=true;$('#songHome').hidden=false;renderList()}
 const GTPL=[['Maîtriser les 5 positions de la penta','Technique',['Position 1','Position 2','Position 3','Position 4','Position 5','Relier les 5 positions sur tout le manche']],
@@ -1893,7 +1899,7 @@ function renderGenres(q){const ql=q.toLowerCase(),mine=new Set(S.me.styles);
     [1600,1700,1800,1900,1910,1920,1930,1940,1950,1960,1970,1980,1990,2000,2010,2020].forEach(y=>{const yy=gY(y);if(yy>H)return;svg+=`<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="${y%50?'2 6':'0'}" opacity=".7"/>`;for(let c=0;c<W/CW;c+=4)svg+=`<text class="gyr" x="${c*CW+4}" y="${yy-4}">${y}</text>`});
     GENRES.forEach(g=>g.p.forEach(pn=>{const a=pos[pn],b=pos[g.n];if(!a||!b)return;const x1=a.x+56,y1=a.y+30,x2=b.x+56,y2=b.y,my=(y1+y2)/2;svg+=`<path class="ln" data-a="${esc(pn)}" data-b="${esc(g.n)}" d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>`}));svg+='</svg>';
     const pills=GENRES.map((g,i)=>{const P=pos[g.n],hit=ql&&(g.n.toLowerCase().includes(ql));return `<button class="gp ${mine.has(g.n)?'mine':''} ${hit?'q':''}" data-gn="${esc(g.n)}" style="left:${P.x}px;top:${P.y}px;background:${famBg(g.f)};animation-delay:${Math.min(i*6,600)}ms">${esc(g.n)}<small>${g.y?g.y:'Trad.'}</small></button>`}).join('');
-    $('#mapBody').innerHTML=bar+`<p class="hint" style="margin:0 0 8px">Le temps descend du haut vers le bas, une colonne par famille. Les traits relient chaque style à ses influences. Touche un style pour voir sa filiation.</p><div class="gmw" id="gmw"><div class="gmh" style="width:${W}px"><span style="width:${GUT}px"></span>${FAMS.map((f,i)=>`<span style="width:${LN[i]*CW}px;border-bottom:3px solid ${famBg(i)}">${f}</span>`).join('')}</div><div class="gmap" id="gmap" style="width:${W}px;height:${H}px">${svg}${pills}</div></div>`;
+    $('#mapBody').innerHTML=bar+`<p class="hint" style="margin:0 0 8px">Le temps descend du haut vers le bas, une colonne par famille. Les traits relient chaque style à ses influences. Touche un style pour voir sa filiation.</p><div class="gmw drag" id="gmw"><div class="gmh" style="width:${W}px"><span style="width:${GUT}px"></span>${FAMS.map((f,i)=>`<span style="width:${LN[i]*CW}px;border-bottom:3px solid ${famBg(i)}">${f}</span>`).join('')}</div><div class="gmap" id="gmap" style="width:${W}px;height:${H}px">${svg}${pills}</div></div>`;
     const w=$('#gmw'),target=S.gsel&&pos[S.gsel]?pos[S.gsel]:(ql&&GENRES.find(g=>g.n.toLowerCase().includes(ql))?pos[GENRES.find(g=>g.n.toLowerCase().includes(ql)).n]:pos['Metalcore mélodique']);
     w.scrollLeft=Math.max(0,target.x-w.clientWidth/2+56);w.scrollTop=Math.max(0,target.y-w.clientHeight/2);if(S.gsel)hlGenre(S.gsel)}
   $('#gView').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gview=b.dataset.v;store.set('gview',S.gview);renderMap()};
@@ -2078,6 +2084,13 @@ function restoreExtra(v){const str=x=>String(x==null?'':x),okImg=x=>/^data:image
   if(Array.isArray(v.gear)){S.gear=v.gear.filter(x=>x&&typeof x==='object').map(x=>({id:str(x.id)||'m'+Math.random().toString(36).slice(2),cat:GCATS.some(c=>c[0]===x.cat)?x.cat:'Autre',brand:str(x.brand),model:str(x.model),artists:Array.isArray(x.artists)?x.artists.map(str):[],own:x.own==='own'||x.own==='wish'?x.own:'',notes:str(x.notes)}));saveGear()}
   if(v.ear&&typeof v.ear==='object'){EAR.best={};Object.keys(v.ear).forEach(k=>{const n=+v.ear[k];if(n>=0&&n<=10)EAR.best[str(k)]=n});store.set('ear',EAR.best)}}
 function refreshAll(){renderInst();renderTheory();renderList();if(S.curAl&&!$('#albumView').hidden)renderAlbum();if(S.cur)renderSong();if(S.curA&&!$('#artistView').hidden)renderArtist();if(!$('#v-parcours').hidden)renderParcours()}
+
+/* ---------- PC : glisser à la souris pour faire défiler + molette horizontale ---------- */
+(function(){let el=null,sx=0,sy=0,sl=0,st=0,moved=false;
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const d=e.target.closest('.drag');if(!d||e.target.closest('input,select,textarea,.kb'))return;el=d;sx=e.clientX;sy=e.clientY;sl=d.scrollLeft;st=d.scrollTop;moved=false});
+  document.addEventListener('pointermove',e=>{if(!el)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;moved=true;el.classList.add('grabbing');el.scrollLeft=sl-dx;el.scrollTop=st-dy});
+  document.addEventListener('pointerup',()=>{if(el){el.classList.remove('grabbing');if(moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};window.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>window.removeEventListener('click',stop,{capture:true}),50)}}el=null});
+  document.addEventListener('wheel',e=>{const d=e.target.closest('.fb,.kbw,.scroll');if(!d||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(d.scrollHeight>d.clientHeight+2)return;if(d.scrollWidth<=d.clientWidth+2)return;const max=d.scrollWidth-d.clientWidth;if((e.deltaY<0&&d.scrollLeft<=0)||(e.deltaY>0&&d.scrollLeft>=max))return;e.preventDefault();d.scrollLeft+=e.deltaY},{passive:false})})();
 
 /* ---------- démarrage ---------- */
 czInit();
