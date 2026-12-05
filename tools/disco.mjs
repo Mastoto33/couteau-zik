@@ -76,7 +76,7 @@ async function albums(id) {
   if (!A.length) A = rows.filter(r => ok(r) && r['primary-type'] === 'EP'); // jeunes groupes : les EP faute d'albums
   const seen = new Set();
   return A.sort((x, y) => x['first-release-date'].localeCompare(y['first-release-date']))
-    .filter(r => { const t = norm(r.title); if (seen.has(t)) return false; seen.add(t); return true; })
+    .filter(r => { const t = norm(r.title) + String(r['first-release-date']).slice(0, 4); if (seen.has(t)) return false; seen.add(t); return true; })
     .slice(0, 30)
     .map(r => [String(r['first-release-date']).slice(0, 4), String(r.title).slice(0, 120), r.id]);
 }
