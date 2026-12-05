@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const DAY = 864e5, NOW = Date.now();
 const LIMIT = +(process.env.DISCO_LIMIT || 1000);
 const FORCE = process.env.DISCO_FORCE === '1';
+const BUDGET = +(process.env.DISCO_MINUTES || 45) * 60e3;            // on s'arrête à temps pour que le job publie ce qui est fait
 const UA = 'CouteauZik/1.0 (https://mastoto33.github.io/couteau-zik/)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -85,7 +86,7 @@ let done = 0, found = 0;
 for (const [k, b] of bands) {
   const c = out.a[k];
   if (!FORCE && c && NOW - (c.ts || 0) < (c.d && c.d.length ? 30 : 14) * DAY) continue;
-  if (done >= LIMIT) break;
+  if (done >= LIMIT || Date.now() - NOW > BUDGET) { console.log('Temps écoulé : la suite au prochain passage'); break; }
   done++;
   const e = { ts: NOW };
   const ar = await findArtist(b);
