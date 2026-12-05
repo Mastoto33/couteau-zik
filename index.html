@@ -660,10 +660,14 @@ audio{width:100%;margin-top:10px}
 .pt7{display:flex;justify-content:space-between;align-items:center;gap:4px}.pt7 button{border:2px solid var(--mute);border-radius:50%;background:none;padding:0;flex:none;cursor:pointer;transition:background .15s,transform .15s}
 .pt7 .s3{width:40px;height:40px}.pt7 .s2{width:34px;height:34px}.pt7 .s1{width:28px;height:28px}.pt7 .s0{width:22px;height:22px}
 .pt7 button:hover{transform:scale(1.08)}.pt7 button.on{background:var(--ink);border-color:var(--ink)}
+#pcNav,#pcSub{flex-wrap:nowrap;overflow-x:auto}#pcNav .chip{padding:0 12px;font-size:14px}#pcSub .chip{padding:0 11px}.pp-share>.btn{flex:none;white-space:nowrap}
+.pc-sub{margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}.pc-sub[hidden]{display:none}.pc-sub .chip{min-height:34px;font-size:13px}
+#pcHero.compact .stats,#pcHero.compact .xpbar,#pcHero.compact .xpbar+.row{display:none}
 </style>
 <section class="view" id="v-parcours" hidden>
   <div id="pcHero"></div>
   <div class="chips" id="pcNav" style="margin:14px 0 4px"></div>
+  <div class="chips pc-sub" id="pcSub" hidden></div>
   <div id="pcBody"></div>
   <div id="ear-g" hidden></div>
 </section>
@@ -676,7 +680,7 @@ audio{width:100%;margin-top:10px}
   <button data-v="theorie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg>Théorie</button>
   <button data-v="map"><svg viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/></svg>Map</button>
   <button data-v="morceaux"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 4.8l3.8-1 3.2 15.4-3.8 1z" transform="translate(-2 .4)"/></svg>Biblio</button>
-  <button data-v="parcours"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/><path d="M17.5 3.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></svg>Parcours</button>
+  <button data-v="parcours"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/><path d="M17.5 3.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></svg>Moi</button>
 </div></nav>
 
 <!-- ============ MODALE & SCÈNE ============ -->
@@ -1739,6 +1743,14 @@ function mediaRepaint(){$$('.thumb[data-wn]').forEach(el=>{const nm=el.dataset.w
   if(location.hash==='#morceaux'&&$('#songList .agrid')&&!$('#artistView:not([hidden])'))renderList()}
 async function mediaLoad(){try{const r=await fetch(MEDIA_URL,{cache:'no-cache'});if(!r.ok)return;const M=await r.json();const old=store.get('media',null);if(old&&old.v===M.v)return;
   try{localStorage.setItem('mtb_media',JSON.stringify(M))}catch(e){}if(mediaApply(M))mediaRepaint()}catch(e){}}
+/* discographies pré-collectées chaque semaine sur MusicBrainz par une GitHub Action (tools/disco.mjs → disco.json) */
+const DISCO_URL=MEDIA_URL.replace('media.json','disco.json');let DISCO=(store.get('disco',null)||{}).a||{};
+const okRG0=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x||'');
+function discoFill(k){const a=S.artists[k],D=DISCO[k];if(!a||!D||!Array.isArray(D.d)||!D.d.length||String(a.disco||'').trim())return false;
+  const L=D.d.filter(x=>Array.isArray(x)&&/^\d{4}$/.test(x[0])&&x[1]).map(x=>[String(x[0]),String(x[1]).replace(/[\n\r]/g,' ').slice(0,120),x[2]]);if(!L.length)return false;
+  a.disco=L.map(x=>x[0]+' – '+x[1]).join('\n');a.rg=a.rg&&typeof a.rg==='object'?a.rg:{};L.forEach(x=>{if(okRG0(x[2])&&!a.rg[x[1]])a.rg[x[1]]=x[2]});return true}
+async function discoLoad(){try{const r=await fetch(DISCO_URL,{cache:'no-cache'});if(!r.ok)return;const M=await r.json();if(!M||!M.a)return;const old=store.get('disco',null);if(old&&old.v===M.v)return;
+  DISCO=M.a;try{localStorage.setItem('mtb_disco',JSON.stringify(M))}catch(e){}if(S.curA&&$('#artistView')&&!$('#artistView').hidden&&discoFill(akey(S.curA)))renderArtist()}catch(e){}}
 async function adbFetch(k,name){const c=ADB[k];if(c&&c.m)return false;if(c&&(c.l||c.t||Date.now()-c.ts<(c.e?864e5:7*864e5)))return false;if(!/^https:/.test(location.protocol))return false;
   try{const r=await fetch('https://www.theaudiodb.com/api/v1/json/123/search.php?s='+encodeURIComponent(name));if(!r.ok)throw 0;const j=await r.json(),n=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''),L=j&&j.artists||[],h=L.find(x=>n(x.strArtist)===n(name))||null;
     ADB[k]={l:h?ADBOK(h.strArtistLogo):'',t:h?ADBOK(h.strArtistThumb):'',ts:Date.now()}}catch(e){ADB[k]={l:'',t:'',e:1,ts:Date.now()}}
@@ -1891,7 +1903,7 @@ function secNav(root,navSel,map){const nav=$(navSel);if(!nav)return;const hs=$$(
   nav.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const h=$(root+' [data-sec="'+b.dataset.go+'"]');if(h)window.scrollTo({top:h.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:60)-nav.offsetHeight-8,behavior:'smooth'})};
   const mark=()=>{if(nav.offsetParent===null){removeEventListener('scroll',mark);return}const lim=(hd?hd.offsetHeight:60)+nav.offsetHeight+90;let cur=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<lim)cur=i});$$(navSel+' [data-go]').forEach(b=>{const on=+b.dataset.go===cur;if(on!==b.classList.contains('on')){b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})}})};
   if(window._secMark)removeEventListener('scroll',window._secMark);window._secMark=mark;addEventListener('scroll',mark,{passive:true});mark()}
-function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.songs.filter(s=>akey(s.artist)===k);
+function renderArtist(){const name=S.curA,k=ensureA(name);discoFill(k);const a=S.artists[k],L=S.songs.filter(s=>akey(s.artist)===k);
   const albs=parseDisco(a.disco),rg=a.rg||{},tuns=(a.tunings&&a.tunings.length)?a.tunings:(a.tuning&&tunNotes(a.tuning)?[{n:a.tuning,notes:tunNotes(a.tuning),u:''}]:[]);
   const libKeys={};L.forEach(s=>{const kl=songKeyLabel(s);if(kl!=='—')libKeys[kl]=(libKeys[kl]||0)+1});const libTun={};L.forEach(s=>{const t=(INST.g6.s.find(x=>x[0]===s.tun)||INST.g6.s[0])[1];libTun[t]=(libTun[t]||0)+1});
   const MD=ADB[akey(name)]||{},mImg=MD.f||MD.t||(MD.d?MD.d.replace('/250x250-','/1000x1000-'):'');const banner=a.img?`<img alt="" src="${esc(a.img)}">`:(okUrl(a.wimg)?bannerArt(name)+`<img alt="" data-fb src="${esc(a.wimg)}" style="position:absolute;inset:0">`:mImg?bannerArt(name)+`<img alt="" data-fb src="${esc(mImg)}" style="position:absolute;inset:0">`:bannerArt(name)),bWn=a.img||okUrl(a.wimg)||mImg?'':` data-wn="${esc(name)}"`;
@@ -2248,12 +2260,19 @@ function renderParcours(){const X=xpCalc(),V=lvl(X.xp),st=streak(),wk=weekMins()
   if($('#czChip'))$('#czChip').onclick=()=>$('#setBtn').click();
   $('#meImg').onchange=e=>{const f=e.target.files[0];if(f)loadImg(f,u=>{S.me.img=u;saveMe();renderParcours()})};
   $('#meN').onchange=e=>{S.me.name=e.target.value.trim();saveMe()};$('#meT').onchange=e=>{S.me.tag=e.target.value.trim();saveMe()};
-  const tabs=[['profil','Profil'],['portrait','Portrait'],['obj','Objectifs'],['journal','Pratique'],['ear','Oreille (quiz)'],['port','Portfolio']];
-  $('#pcNav').innerHTML=tabs.map(t=>`<button class="chip ${S.pc===t[0]?'on':''}" data-p="${t[0]}">${t[1]}</button>`).join('');
+  if(PCSUB.some(t=>t[0]===S.pc))S.pcLast=S.pc;const grp=PCSUB.some(t=>t[0]===S.pc)?'prog':S.pc;
+  $('#pcHero').classList.toggle('compact',grp!=='prog');
+  $('#pcNav').innerHTML=PCTABS.map(t=>`<button class="chip ${grp===t[0]?'on':''}" data-p="${t[0]}">${t[1]}</button>`).join('');$('#pcSub').hidden=grp!=='prog';$('#pcSub').innerHTML=grp==='prog'?PCSUB.map(t=>`<button class="chip ${S.pc===t[0]?'on':''}" data-p="${t[0]}">${t[1]}</button>`).join(''):'';
   $('#ear-g').hidden=S.pc!=='ear';$('#pcBody').hidden=S.pc==='ear';clearInterval(pTick);
   if(S.pc==='ear'){if(!EAR.g)earMenu();return}
-  ({profil:pcProfil,portrait:pcPortrait,obj:pcGoals,journal:pcJournal,port:pcPort})[S.pc]({X,V,st,wk})}
-$('#pcNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pc=b.dataset.p;renderParcours()};
+  ({profil:pcProfil,portrait:pcPortrait,niv:pcNiv,obj:pcGoals,journal:pcJournal,port:pcPort})[S.pc]({X,V,st,wk})}
+$('#pcSub').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pc=b.dataset.p;renderParcours()};
+$('#pcNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pc=b.dataset.p==='prog'?(S.pcLast||'niv'):b.dataset.p;renderParcours()};
+const PCTABS=[['profil','Profil'],['portrait','Portrait'],['prog','Progression'],['port','Portfolio']],PCSUB=[['niv','Niveau & badges'],['obj','Objectifs'],['journal','Pratique'],['ear','Oreille']];
+function pcNiv(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L};
+  $('#pcBody').innerHTML=`<div class="pc-h"><h2>Badges</h2><span class="small mute">${BADGES.filter(b=>b[2](ctx)).length}/${BADGES.length}</span></div>
+  <div class="badges anim">${BADGES.map(b=>{const on=b[2](ctx);return `<div class="bdg ${on?'on':''}"><div class="ic">${STAR}</div><b>${b[0]}</b><span>${b[1]}</span></div>`}).join('')}</div>
+  <div class="pc-h"><h2>Gagner de l’XP</h2></div><div class="card small"><div class="row sp"><span>1 minute de pratique notée</span><b>1 XP</b></div><div class="row sp"><span>1 bonne réponse aux jeux d’oreille</span><b>3 XP</b></div><div class="row sp"><span>Un morceau ou une fiche d’artiste ajoutés</span><b>5 XP</b></div><div class="row sp"><span>Une étape d’objectif validée</span><b>10 XP</b></div><div class="row sp"><span>Une entrée de portfolio</span><b>20 XP</b></div><div class="row sp"><span>Un objectif atteint</span><b>50 XP</b></div></div>`}
 const IC={guit:'<path d="M14 4l6 6M17 7l-6.5 6.5"/><circle cx="8" cy="16" r="4.5"/><circle cx="8" cy="16" r="1"/>',key:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v9M12 5v14M16 5v9"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',drum:'<ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9M6 3l4 5M18 3l-4 5"/>',bow:'<path d="M12 2v6M9 8h6l1 4-1 3 1 4-4 3-4-3 1-4-1-3z"/>',wind:'<path d="M8 3v11a4 4 0 0 0 8 0v-2M6 3h4M15 12h3"/>',prod:'<path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="12" width="4" height="3"/><rect x="10" y="6" width="4" height="3"/><rect x="16" y="14" width="4" height="3"/>',note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'};
 const ICATS=[['Guitares & basses','guit',['Guitare électrique','Guitare acoustique','Guitare classique','Guitare 7 cordes','Basse électrique','Contrebasse','Ukulélé','Banjo','Mandoline']],['Claviers','key',['Piano','Synthétiseur','Orgue','Clavier MIDI','Accordéon']],['Voix','mic',['Chant lead','Chœurs','Chant saturé (scream, growl)','Rap / flow','Beatbox']],['Batterie & percussions','drum',['Batterie','Batterie électronique','Cajón','Djembé','Percussions']],['Cordes frottées','bow',['Violon','Alto','Violoncelle']],['Vents','wind',['Saxophone','Trompette','Trombone','Flûte','Clarinette','Harmonica']],['Production','prod',['MAO / home studio','Beatmaking','DJ','Mixage']]];
 const SCATS=FAMS.map((f,i)=>[f,GENRES.filter(g=>g.f===i).map(g=>g.n)]).sort((a,b)=>a[0]==='Metal'?-1:b[0]==='Metal'?1:0);
@@ -2323,8 +2342,6 @@ async function shareProfile(){const P=profPayload();if(S.me.img)P.p=await thumbD
   $('#shP').onclick=()=>{closeModal();openPubProfile(P)}}
 function pcProfil(c){const ctx={st:c.st,mins:c.X.mins,gd:c.X.gd,L:c.V.L},favs=artistsList().filter(a=>a.a.follow===true),yr=new Date().getFullYear(),empty=!S.me.inst.length&&!S.me.styles.length,MM=MAINS.find(m=>m[0]===S.me.main);
   $('#pcBody').innerHTML=`<div class="card pp-share"><div style="min-width:0"><b>Mon profil public</b><span class="small mute">Un lien à envoyer, façon Spotify : niveau, instruments, styles, top artistes.</span></div><button class="btn pri" id="ppShare">↗ Partager</button></div><div class="pc-h"><h2>Mon portrait musical</h2>${ptValid(S.ptr)?'<button class="btn" id="ptSee">Voir</button>':''}</div>${ptValid(S.ptr)?`<button class="card" id="ptSee2" style="width:100%;text-align:left">${ptMini(S.ptr)}</button>`:'<div class="card pp-share"><div style="min-width:0"><b>Quel musicien es-tu ?</b><span class="small mute">32 affirmations pour découvrir ta famille musicale et les groupes qui te ressemblent.</span></div><button class="btn pri" id="ptSee">Faire le test</button></div>'}${empty?`<div class="card cta" style="margin-top:12px"><b style="font:600 19px Outfit,sans-serif">Crée ton profil de musicien</b><span class="small mute">Instruments, niveau, styles, objectif : 4 étapes, une minute.</span><button class="btn pri" id="wzGo" style="justify-self:center">Commencer</button></div>`:''}
-  <div class="pc-h"><h2>Badges</h2><span class="small mute">${BADGES.filter(b=>b[2](ctx)).length}/${BADGES.length}</span></div>
-  <div class="badges anim">${BADGES.map(b=>{const on=b[2](ctx);return `<div class="bdg ${on?'on':''}"><div class="ic">${STAR}</div><b>${b[0]}</b><span>${b[1]}</span></div>`}).join('')}</div>
   <div class="pc-h"><h2>Mes instruments</h2><button class="btn" data-wz="0">${S.me.inst.length?'Modifier':'+ Ajouter'}</button></div>
   ${S.me.inst.length?`<div class="icards anim">${S.me.inst.map(x=>{const li=Math.max(0,LEVELS.indexOf(x.l)),ys=x.y?yr-(+x.y):null;return `<div class="icard"><b>${esc(x.n)}</b><div class="lbar">${[0,1,2,3].map(i=>`<i class="${i<=li?'on':''}"></i>`).join('')}</div><span class="small mute">${esc(LEVELS[li])}${ys!=null&&!isNaN(ys)?' · '+(ys<1?'moins d\'un an':ys+' an'+(ys>1?'s':'')):''}</span></div>`}).join('')}</div>`:'<p class="mute small">Aucun instrument pour l\'instant.</p>'}
   <div class="pc-h"><h2>Mes styles</h2><button class="btn" data-wz="2">${S.me.styles.length?'Modifier':'+ Ajouter'}</button></div>
@@ -2704,7 +2721,7 @@ const DTILES=[
  ['goal','Objectifs',c=>c.G?c.G.title:'Aucun en cours',()=>{S.pc='obj';go('parcours')}],
  ['jr','Pratique',c=>c.st?c.st+' jour'+(c.st>1?'s':'')+' d’affilée':'Ton journal de pratique',()=>{S.pc='journal';go('parcours')}],
  ['pt','Portrait musical',()=>ptValid(S.ptr)?PTP[ptCode(S.ptr.s)][0]:'Quel musicien es-tu ?',()=>{S.pc='portrait';go('parcours')}],
- ['me','Parcours',c=>'Niveau '+c.V.L+' · '+c.X.xp+' XP',()=>{S.pc='profil';go('parcours')}]];
+ ['me','Mon espace',c=>'Niveau '+c.V.L+' · '+c.X.xp+' XP',()=>{S.pc='profil';go('parcours')}]];
 const DT_DEF=['tun','met','ent','sc','ch','wo','cat','song'];
 function dtList(){const v=store.get('htiles',null);return (Array.isArray(v)?v:DT_DEF).filter(id=>DTILES.some(t=>t[0]===id))}
 function dtCustom(){let L=dtList();const draw=()=>{const all=L.concat(DTILES.map(t=>t[0]).filter(id=>!L.includes(id)));
@@ -2983,7 +3000,7 @@ const PUBH=/^#u=/.test(location.hash)?profDecode(location.hash.slice(3)):null;
 renderInst();renderTip();renderList();renderBeats();setBpm(met.bpm);
 if(PUBH){window.PUBH_SHOWN=1;go('studio');openPubProfile(PUBH)}else go(AUTHH?'parcours':(location.hash.slice(1)||'accueil'));
 window.CZ_READY=true;
-setTimeout(mediaLoad,400);
+setTimeout(mediaLoad,400);setTimeout(discoLoad,900);
 }
 </script>
 </body>
