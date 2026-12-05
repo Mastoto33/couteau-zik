@@ -108,6 +108,24 @@ pre.tab{margin:10px 0 0;padding:12px;border-radius:12px;background:var(--bg);bor
 .hhi{font:700 28px/1.15 Outfit,sans-serif;margin:0}
 .hme{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font:700 20px Outfit,sans-serif;overflow:hidden;display:grid;place-items:center;padding:0}.hme img{width:100%;height:100%;object-fit:cover}
 .hsec{font:600 18px Outfit,sans-serif;margin:24px 0 10px}
+main:has(#v-accueil:not([hidden])){max-width:1180px}
+@media (min-width:1000px){body:has(#v-accueil:not([hidden])) header .in{max-width:1180px}}
+.hrow>span.hgo.hgo{flex:none}
+.dash{display:block}.dmain,.dside{min-width:0}
+.dtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dt{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.dt:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}.dt:active{transform:none}
+.dt .di{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
+.dt .di svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dt .dl{display:grid;gap:1px;min-width:0}.dt b{font-size:14px;line-height:1.2}.dt .dl span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt.add{border-style:dashed;color:var(--mute);justify-content:center}
+.hcust{min-height:32px;font-size:13px}
+.tcust{display:grid;gap:6px}.tcust label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tcust label input{width:20px;height:20px;accent-color:var(--ink);flex:none}.tcust label .dl{flex:1;min-width:0;display:grid}.tcust label .dl span{font-size:12px;color:var(--mute)}
+.tcust .mv{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;width:32px;height:32px;padding:0;flex:none}
+@media (min-width:560px){.dtiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){.dtiles{grid-template-columns:repeat(4,minmax(0,1fr))}.dt{flex-direction:column;align-items:flex-start;min-height:112px;padding:14px}.dt .di{width:42px;height:42px}.dt b{font-size:15px}}
+@media (min-width:1000px){.dash{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 28px;align-items:start}.dside>.hsec:first-child{margin-top:24px}.hhero,.hsearch{max-width:none}}
 .hrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);cursor:pointer;margin-top:10px}.hrow>span:nth-child(2),.hrow>span:first-child:not(.hl-ic){display:grid;gap:2px;flex:1;min-width:0}.hgo{font-size:20px;color:var(--mute)}.hl-ic{flex:none}
 .htools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .htools button{display:grid;justify-items:center;gap:6px;padding:14px 4px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;transition:transform .15s,border-color .15s}
@@ -184,7 +202,7 @@ header h1{font-size:21px;flex:none;font-weight:700;letter-spacing:.03em;white-sp
 .badge{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
 main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom))}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-nav.tabs .in{display:flex;width:100%;max-width:520px}
+nav.tabs .in{display:flex;width:100%;max-width:600px}
 nav.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;font-size:11.5px;padding:0;font-weight:600;color:var(--mute);border-radius:12px}
 nav.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button.on{color:var(--acc)}
@@ -644,6 +662,7 @@ audio{width:100%;margin-top:10px}
 </main>
 
 <nav class="tabs" aria-label="Sections"><div class="in">
+  <button data-v="accueil"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Accueil</button>
   <button data-v="studio"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v10M12 4v16M16 4v10"/><path d="M7 4h2v10H7zM15 4h2v10h-2z" fill="currentColor"/></svg>Studio</button>
   <button data-v="theorie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg>Théorie</button>
   <button data-v="map"><svg viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/></svg>Map</button>
@@ -1258,7 +1277,202 @@ John Williams|Musique de film|États-Unis|||a
 Hans Zimmer|Musique de film|Allemagne|||a
 Nobuo Uematsu|Musique de jeux vidéo|Japon|||a
 Koji Kondo|Musique de jeux vidéo|Japon|||a
-Steve Reich|Minimalisme|États-Unis|||a`;
+Steve Reich|Minimalisme|États-Unis|||a
+Immortal|Black metal|Norvège|1990||a
+Enslaved|Black metal;Metal progressif|Norvège|1991||a
+Satyricon|Black metal|Norvège|1991||a
+Gorgoroth|Black metal|Norvège|1992||a
+Ulver|Black metal;Musique électronique|Norvège|1993||a
+Kvelertak|Black metal;Punk rock|Norvège|2007||a
+Entombed|Death metal|Suède|1987||
+Dismember|Death metal|Suède|1988||a
+Unleashed|Death metal|Suède|1989||a
+Grave|Death metal|Suède|1986||a
+Hypocrisy|Mélodeath;Death metal|Suède|1990||a
+Bloodbath|Death metal|Suède|1998||a
+Marduk|Black metal|Suède|1990||a
+Watain|Black metal|Suède|1998||a
+Dissection|Black metal;Mélodeath|Suède|1989||s
+Necrophobic|Black metal;Death metal|Suède|1989||a
+Soilwork|Mélodeath|Suède|1995||a
+Katatonia|Doom metal;Metal progressif|Suède|1991||a
+HammerFall|Power metal|Suède|1993||a
+Avatar|Groove metal;Mélodeath|Suède|2001||a
+Imminence|Metalcore|Suède|2009||a
+Deicide|Death metal|États-Unis|1987||a
+Suffocation|Death metal|États-Unis|1988||a
+Nile|Death metal|États-Unis|1993||a
+Dying Fetus|Death metal;Grindcore|États-Unis|1991||a
+Possessed|Death metal;Thrash metal|États-Unis|1983||a
+Cattle Decapitation|Death metal;Grindcore|États-Unis|1996||a
+Pig Destroyer|Grindcore|États-Unis|1997||a
+Full of Hell|Grindcore|États-Unis|2009||a
+Nails|Grindcore;Hardcore punk|États-Unis|2007||a
+Carnifex|Deathcore|États-Unis|2005||a
+Shadow of Intent|Deathcore|États-Unis|2013||a
+Overkill|Thrash metal|États-Unis|1980||a
+Municipal Waste|Crossover thrash|États-Unis|2001||a
+Power Trip|Thrash metal;Crossover thrash|États-Unis|2008||a
+Havok|Thrash metal|États-Unis|2004||a
+Manowar|Heavy metal;Power metal|États-Unis|1980||a
+Queensrÿche|Heavy metal;Metal progressif|États-Unis|1982||a
+Savatage|Heavy metal;Metal progressif|États-Unis|1979||a
+Symphony X|Metal progressif;Power metal|États-Unis|1994||a
+Kamelot|Power metal;Metal symphonique|États-Unis|1991||a
+Static-X|Metal industriel;Nu metal|États-Unis|1994||a
+Alter Bridge|Hard rock;Heavy metal|États-Unis|2004||a
+DevilDriver|Groove metal;Mélodeath|États-Unis|2002||a
+Soulfly|Groove metal;Nu metal|États-Unis|1997||a
+Chimaira|Groove metal;Metalcore|États-Unis|1998||
+Down|Sludge metal;Groove metal|États-Unis|1991||a
+Clutch|Stoner rock;Hard rock|États-Unis|1991||a
+High on Fire|Sludge metal;Stoner rock|États-Unis|1998||a
+Baroness|Sludge metal;Metal progressif|États-Unis|2003||a
+Torche|Sludge metal;Stoner rock|États-Unis|2004||a
+Pallbearer|Doom metal|États-Unis|2008||a
+Yob|Doom metal|États-Unis|1996||a
+Sunn O)))|Doom metal;Post-metal|États-Unis|1998||a
+Russian Circles|Post-metal;Post-rock|États-Unis|2004||a
+Deafheaven|Black metal;Shoegaze|États-Unis|2010||a
+Agalloch|Black metal;Folk metal|États-Unis|1995||s
+Wolves in the Throne Room|Black metal|États-Unis|2003||a
+Veil of Maya|Djent;Deathcore|États-Unis|2004||a
+After the Burial|Djent;Metal progressif|États-Unis|2004||a
+The Contortionist|Metal progressif;Djent|États-Unis|2007||a
+Norma Jean|Metalcore;Mathcore|États-Unis|1997||a
+Botch|Mathcore|États-Unis|1993||a
+Zao|Metalcore|États-Unis|1993||a
+Shai Hulud|Metalcore;Hardcore punk|États-Unis|1995||a
+Poison the Well|Metalcore|États-Unis|1997||a
+Darkest Hour|Metalcore mélodique;Mélodeath|États-Unis|1995||a
+God Forbid|Metalcore mélodique;Thrash metal|États-Unis|1996||a
+Throwdown|Metalcore;Groove metal|États-Unis|1997||
+Hopesfall|Metalcore;Post-hardcore|États-Unis|1998||
+Haste the Day|Metalcore|États-Unis|2001||
+Demon Hunter|Metalcore|États-Unis|2000||a
+Living Sacrifice|Metalcore;Thrash metal|États-Unis|1989||a
+Terror|Hardcore punk|États-Unis|2002||a
+Agnostic Front|Hardcore punk;Crossover thrash|États-Unis|1980||a
+Stick to Your Guns|Hardcore punk;Metalcore|États-Unis|2003||a
+Kublai Khan TX|Metalcore;Hardcore punk|États-Unis|2009||a
+Silent Planet|Metalcore|États-Unis|2009||a
+Invent Animate|Metalcore|États-Unis|2011||a
+Fit for a King|Metalcore|États-Unis|2007||a
+Memphis May Fire|Metalcore|États-Unis|2006||a
+Crown the Empire|Metalcore|États-Unis|2010||a
+We Came as Romans|Metalcore|États-Unis|2005||a
+Blessthefall|Metalcore|États-Unis|2004||a
+Dayseeker|Post-hardcore;Metalcore|États-Unis|2012||a
+Carcass|Grindcore;Death metal;Mélodeath|Royaume-Uni|1985||a
+Bolt Thrower|Death metal|Royaume-Uni|1986||s
+Cradle of Filth|Black metal;Gothic metal|Royaume-Uni|1991||a
+My Dying Bride|Doom metal;Gothic metal|Royaume-Uni|1990||a
+Anathema|Doom metal;Rock progressif|Royaume-Uni|1990||
+Godflesh|Metal industriel|Royaume-Uni|1988||a
+Diamond Head|NWOBHM|Royaume-Uni|1976||a
+DragonForce|Power metal|Royaume-Uni|1999||a
+Alestorm|Folk metal;Power metal|Royaume-Uni|2004||a
+Monuments|Djent;Metal progressif|Royaume-Uni|2007||a
+Ingested|Deathcore;Death metal|Royaume-Uni|2006||a
+Bleed from Within|Metalcore;Groove metal|Royaume-Uni|2005||a
+Sylosis|Thrash metal;Metalcore|Royaume-Uni|2000||a
+Malevolence|Metalcore;Groove metal|Royaume-Uni|2010||a
+Employed to Serve|Metalcore;Groove metal|Royaume-Uni|2012||a
+Loathe|Metalcore;Shoegaze|Royaume-Uni|2014||a
+Bury Tomorrow|Metalcore|Royaume-Uni|2006||a
+Sodom|Thrash metal|Allemagne|1981||a
+Destruction|Thrash metal|Allemagne|1982||a
+Tankard|Thrash metal|Allemagne|1982||a
+Accept|Heavy metal|Allemagne|1976||a
+Gamma Ray|Power metal|Allemagne|1988||a
+Powerwolf|Power metal|Allemagne|2003||a
+Necrophagist|Death metal|Allemagne|1992||
+Obscura|Death metal;Metal progressif|Allemagne|2002||a
+Heaven Shall Burn|Metalcore;Mélodeath|Allemagne|1996||a
+Caliban|Metalcore|Allemagne|1997||a
+Neaera|Metalcore;Mélodeath|Allemagne|2003||a
+Amorphis|Mélodeath;Metal progressif|Finlande|1990||a
+Impaled Nazarene|Black metal|Finlande|1990||a
+Wintersun|Mélodeath;Metal symphonique|Finlande|2003||a
+Ensiferum|Folk metal;Mélodeath|Finlande|1995||a
+Moonsorrow|Folk metal;Black metal|Finlande|1995||a
+Stratovarius|Power metal|Finlande|1984||a
+Sonata Arctica|Power metal|Finlande|1995||a
+Vader|Death metal|Pologne|1983||a
+Decapitated|Death metal|Pologne|1996||a
+Hate|Death metal|Pologne|1990||a
+Mgła|Black metal|Pologne|2000||a
+Sarcófago|Black metal;Thrash metal|Brésil|1985||s
+Krisiun|Death metal|Brésil|1990||a
+Vulcano|Thrash metal;Black metal|Brésil|1981||a
+Angra|Power metal;Metal progressif|Brésil|1991||a
+Nervosa|Thrash metal|Brésil|2010||a
+Rotting Christ|Black metal|Grèce|1987||a
+Septicflesh|Death metal;Metal symphonique|Grèce|1990||a
+Varathron|Black metal|Grèce|1988||a
+Necromantia|Black metal|Grèce|1989||a
+Deathspell Omega|Black metal|France|1998||a
+Blut Aus Nord|Black metal|France|1994||a
+Les Discrets|Post-metal;Shoegaze|France|2003||a
+Igorrr|Metal progressif;Musique électronique|France|2005||a
+Hypno5e|Metal progressif;Post-metal|France|2003||a
+Klone|Metal progressif;Post-metal|France|1995||a
+Benighted|Death metal;Grindcore|France|1998||a
+Gorod|Death metal|France|1997||a
+Lofofora|Nu metal|France|1989||a
+Cryptopsy|Death metal|Canada|1988||a
+Gorguts|Death metal|Canada|1989||a
+Kataklysm|Death metal|Canada|1991||a
+Voivod|Thrash metal;Metal progressif|Canada|1982||a
+Beneath the Massacre|Deathcore;Death metal|Canada|2004||a
+Despised Icon|Deathcore|Canada|2002||a
+Archspire|Death metal|Canada|2009||a
+Annihilator|Thrash metal|Canada|1984||a
+Protest the Hero|Metal progressif;Mathcore|Canada|1999||a
+Counterparts|Metalcore;Hardcore punk|Canada|2007||a
+Comeback Kid|Hardcore punk|Canada|2000||a
+Pestilence|Death metal|Pays-Bas|1986||a
+Asphyx|Death metal|Pays-Bas|1987||a
+Gorefest|Death metal|Pays-Bas|1989||s
+Sinister|Death metal|Pays-Bas|1988||a
+Sigh|Black metal;Metal progressif|Japon|1990||a
+Sabbat|Black metal;Thrash metal|Japon|1983||a
+Boris|Sludge metal;Doom metal|Japon|1992||a
+Crossfaith|Metalcore;Metal industriel|Japon|2006||a
+Coldrain|Metalcore|Japon|2007||a
+Sadistik Exekution|Black metal;Death metal|Australie|1985||
+Destroyer 666|Black metal;Thrash metal|Australie|1994||a
+Portal|Death metal|Australie|1994||a
+Ne Obliviscaris|Metal progressif;Black metal|Australie|2003||a
+Make Them Suffer|Metalcore|Australie|2008||a
+Alpha Wolf|Metalcore;Nu metal|Australie|2013||a
+Thornhill|Metalcore|Australie|2016||a
+Misþyrming|Black metal|Islande|2013||a
+Svartidauði|Black metal|Islande|2002||a
+Sólstafir|Post-metal;Black metal|Islande|1995||a
+Zhrine|Black metal;Death metal|Islande|2014||a
+Mercyful Fate|Heavy metal|Danemark|1981||a
+King Diamond|Heavy metal|Danemark|1985||a
+Celtic Frost|Thrash metal;Black metal|Suisse|1984||s
+Aborted|Death metal;Grindcore|Belgique|1995||a
+Amenra|Post-metal;Sludge metal|Belgique|1999||a
+Primordial|Black metal;Folk metal|Irlande|1987||a
+Rhapsody of Fire|Power metal;Metal symphonique|Italie|1993||a
+Fleshgod Apocalypse|Death metal;Metal symphonique|Italie|2007||a
+Lacuna Coil|Gothic metal|Italie|1994||a
+Moonspell|Gothic metal|Portugal|1992||a
+Belphegor|Black metal;Death metal|Autriche|1993||a
+Slaughter to Prevail|Deathcore|Russie|2014||a
+Orphaned Land|Folk metal;Metal progressif|Israël|1991||a
+Myrath|Metal progressif;Folk metal|Tunisie|2001||a
+Bloodywood|Nu metal;Folk metal|Inde|2016||a
+The Hu|Folk metal;Hard rock|Mongolie|2016||a
+Burgerkill|Metalcore;Groove metal|Indonésie|1995||a
+Voice of Baceprot|Nu metal;Heavy metal|Indonésie|2014||a
+Seringai|Stoner rock;Heavy metal|Indonésie|2002||a
+Criminal|Thrash metal;Death metal|Chili|1991||a
+Alien Weaponry|Groove metal;Thrash metal|Nouvelle-Zélande|2010||a
+The Warning|Hard rock|Mexique|2013||a`;
 var CAT=CATRAW.split('\n').map(function(l){var f=l.split('|');return {name:f[0],genres:f[1]?f[1].split(';'):[],country:f[2]||'',since:f[3]||'',tuning:f[4]||'',st:f[5]||''}});
 var CATBY={};CAT.forEach(function(a){CATBY[a.name.toLowerCase()]=a});
 var CATFULL={"bring me the horizon": {"bio": "Formé à Sheffield en 2004, Bring Me the Horizon démarre dans un deathcore brut (Count Your Blessings, 2006) avant de se réinventer album après album. Sempiternal (2013) impose un metalcore mélodique et atmosphérique, That's the Spirit (2015) bascule vers le rock alternatif de stade, puis amo (2019) et la série Post Human mêlent métal, électro et pop. Le groupe est aujourd'hui l'un des noms les plus influents de la musique alternative, avec plusieurs albums numéro 1 au Royaume-Uni.", "members": "Oli Sykes (chant), Lee Malia (guitare), Matt Kean (basse), Matt Nicholls (batterie). Jordan Fish (claviers, 2012-2023) a quitté le groupe en 2023.", "genres": ["Metalcore", "Rock alternatif", "Deathcore"], "tuning": "Drop A♯", "tunings": [{"n": "Drop A♯", "notes": "A# F A# D# G C", "u": "Accordage principal de Lee Malia sur une grande partie du répertoire (There Is a Hell…, Sempiternal)"}, {"n": "C standard", "notes": "C F A# D# G C", "u": "Seconde guitare de scène de Lee Malia"}, {"n": "Drop C", "notes": "C G C F A D", "u": "Certains titres, comme Happy Song"}], "keys": ["La♯ / Si♭ mineur", "Do mineur"], "gear": "Son massif et moderne, très produit, qui mélange riffs graves, nappes électroniques et refrains taillés pour les stades. Lee Malia joue surtout des Gibson Les Paul (une Traditional en C standard, une Standard équipée d'un micro Bare Knuckle Warpig en Drop A♯) sur des amplis Marshall. Jackson a sorti son modèle signature, la LM-87.", "matos": [{"cat": "Guitare", "brand": "Gibson", "model": "Les Paul Standard", "who": "Lee Malia"}, {"cat": "Guitare", "brand": "Gibson", "model": "Les Paul Traditional", "who": "Lee Malia"}, {"cat": "Guitare", "brand": "Jackson", "model": "Pro Series LM-87 (signature)", "who": "Lee Malia"}, {"cat": "Micros guitare", "brand": "Bare Knuckle", "model": "Warpig", "who": "Lee Malia"}, {"cat": "Ampli", "brand": "Marshall", "model": "Têtes Marshall", "who": "Lee Malia"}], "notes": "Statut : en activité\nThèmes des paroles : santé mentale, dépendance, deuil, religion, société et technologie.\nAnecdote : le nom du groupe vient d'une réplique du capitaine Jack Sparrow dans Pirates des Caraïbes (« Now… bring me that horizon »).", "disco": "2006 – Count Your Blessings\n2008 – Suicide Season\n2010 – There Is a Hell Believe Me I've Seen It. There Is a Heaven Let's Keep It a Secret.\n2013 – Sempiternal\n2015 – That's the Spirit\n2019 – amo\n2024 – Post Human: Nex Gen", "ad": {"Sempiternal": {"desc": "Quatrième album, produit par Terry Date et sorti en 2013. C'est le disque du virage : le groupe garde la puissance du metalcore mais ajoute des claviers et des ambiances électroniques (arrivée de Jordan Fish), et Oli Sykes chante davantage. Shadow Moses, avec son riff et son refrain « This is Sempiternal », devient un hymne. À apprendre en priorité à la guitare : Shadow Moses, Can You Feel My Heart et Sleepwalking.", "tracks": ["Can You Feel My Heart", "The House of Wolves", "Empire (Let Them Sing)", "Sleepwalking", "Go to Hell, for Heaven's Sake", "Shadow Moses", "And the Snakes Start to Sing", "Seen It All Before", "Antivist", "Crooked Young", "Hospital for Souls"]}, "That's the Spirit": {"desc": "Cinquième album (2015), le plus grand succès commercial du groupe à sa sortie. Le chant hurlé disparaît presque, au profit d'un rock alternatif sombre et très produit, avec de gros refrains. Throne, Drown et True Friends en sont les titres phares. Les riffs restent simples et efficaces : idéal pour travailler la précision rythmique dans les accordages graves.", "tracks": ["Doomed", "Happy Song", "Throne", "True Friends", "Follow You", "What You Need", "Avalanche", "Run", "Drown", "Blasphemy", "Oh No"]}}, "news": [{"d": "2026-07-10", "k": "Album", "t": "Sortie de Count Your Blessings | Repented, réenregistrement du premier album pour ses 20 ans, avec un inédit : Dehumanized.", "s": "Blabbermouth, NME"}, {"d": "2026-07-10", "k": "Concert", "t": "Count Your Blessings joué en intégralité au B.E.C. Arena de Manchester (festival Outbreak), date doublée le 11 juillet.", "s": "Blabbermouth, Metal Injection"}, {"d": "2026-04-10", "k": "Album", "t": "Sortie de L.I.V.E. in São Paulo, album live enregistré devant environ 50 000 personnes.", "s": "Orkus"}]}, "in flames": {"bio": "Fondé en 1990 à Göteborg par le guitariste Jesper Strömblad, In Flames est l'un des inventeurs du « son de Göteborg » : du death metal joué avec des harmonies de guitares héritées d'Iron Maiden. The Jester Race (1996), Whoracle (1997), Colony (1999) et Clayman (2000) sont des références du mélodeath et ont directement inspiré le metalcore américain des années 2000. Le groupe a ensuite évolué vers un metal plus alternatif, avant de renouer avec la rage de ses débuts sur Foregone (2023).", "members": "Anders Fridén (chant), Björn Gelotte (guitare), Chris Broderick (guitare, ex-Megadeth), Liam Wilson (basse), Jon Rice (batterie, depuis 2025). Jesper Strömblad, fondateur, a quitté le groupe en 2010.", "genres": ["Mélodeath", "Metalcore mélodique"], "tuning": "Drop A♯", "tunings": [{"n": "C standard", "notes": "C F A# D# G C", "u": "Tous les albums jusqu'à Whoracle (1997)"}, {"n": "Drop A♯", "notes": "A# F A# D# G C", "u": "Une partie des titres de Colony à Reroute to Remain, puis exclusivement depuis Soundtrack to Your Escape (2004)"}], "keys": ["Do mineur", "La♯ / Si♭ mineur"], "gear": "Guitares jumelles en harmonies de tierces, riffs mélodiques joués en aller-retour, mélange de growls et de chant clair. Björn Gelotte joue des Gibson Les Paul Custom équipées de micros actifs EMG 81 et 85 ; Epiphone a sorti sa Les Paul Custom signature en 2015. Chris Broderick joue une Jackson 7 cordes signature.", "matos": [{"cat": "Guitare", "brand": "Gibson", "model": "Les Paul Custom", "who": "Björn Gelotte"}, {"cat": "Guitare", "brand": "Epiphone", "model": "Les Paul Custom Björn Gelotte (signature)", "who": "Björn Gelotte"}, {"cat": "Micros guitare", "brand": "EMG", "model": "81 / 85", "who": "Björn Gelotte"}, {"cat": "Guitare", "brand": "Jackson", "model": "Soloist 7 cordes Chris Broderick (signature)", "who": "Chris Broderick"}], "notes": "Statut : en activité (15e album enregistré en 2026)\nLabel : Nuclear Blast\nAnecdote : Björn Gelotte était à l'origine le batteur du groupe, sur The Jester Race et Whoracle, avant de passer à la guitare.", "disco": "1994 – Lunar Strain\n1996 – The Jester Race\n1997 – Whoracle\n1999 – Colony\n2000 – Clayman\n2002 – Reroute to Remain\n2004 – Soundtrack to Your Escape\n2006 – Come Clarity\n2008 – A Sense of Purpose\n2011 – Sounds of a Playground Fading\n2014 – Siren Charms\n2016 – Battles\n2019 – I, the Mask\n2023 – Foregone", "ad": {"The Jester Race": {"desc": "Deuxième album (1996), le premier avec Anders Fridén au chant. C'est l'un des disques fondateurs du death mélodique suédois : mélodies de guitares jumelles omniprésentes, passages acoustiques, ambiance mélancolique. Enregistré en C standard. Artifacts of the Black Rain et Moonshield sont des classiques, et une excellente école de l'harmonisation à deux guitares.", "tracks": ["Moonshield", "The Jester's Dance", "Artifacts of the Black Rain", "Graveland", "Lord Hypnos", "Dead Eternity", "The Jester Race", "December Flower", "Wayfaerer", "Dead God in Me"]}, "Clayman": {"desc": "Cinquième album (2000), souvent considéré comme le sommet du groupe. Les refrains deviennent plus accrocheurs, la production plus moderne, sans perdre l'agressivité. Only for the Weak, avec son riff sautillant, est devenu le titre emblématique des concerts. Pinball Map et Bullet Ride sont parfaits pour travailler les riffs mélodiques en aller-retour.", "tracks": ["Bullet Ride", "Pinball Map", "Only for the Weak", "...As the Future Repeats Today", "Square Nothing", "Clayman", "Satellites and Astronauts", "Brush the Dust Away", "Swim", "Suburban Me", "Another Day in Quicksilver"]}}, "news": [{"d": "2026-03-18", "k": "Album", "t": "Enregistrement du 15e album terminé, successeur de Foregone, le premier avec le batteur Jon Rice.", "s": "Blabbermouth"}, {"d": "2026-06-01", "k": "Tournée", "t": "Tournée européenne de l'été 2026, conclue par leur festival Göteborg Brinner (avec Avatar et Dark Tranquillity).", "s": "Blabbermouth"}]}, "bullet for my valentine": {"bio": "Formé en 1998 à Bridgend, au pays de Galles, sous le nom de Jeff Killed John, le groupe devient Bullet for My Valentine en 2003. Son premier album, The Poison (2005), mélange riffs metalcore, solos héritiers de Metallica et refrains émo, et en fait l'un des groupes les plus populaires de la vague metalcore. Scream Aim Fire (2008) durcit le ton vers le thrash. Après des albums plus accessibles, le groupe revient à la violence avec son album éponyme de 2021.", "members": "Matt Tuck (chant, guitare), Michael « Padge » Paget (guitare), Jamie Mathias (basse, chant, depuis 2015), Jason Bowld (batterie).", "genres": ["Metalcore mélodique", "Thrash metal"], "tuning": "Drop C", "tunings": [{"n": "Drop C", "notes": "C G C F A D", "u": "Une grande partie de The Poison (Tears Don't Fall, The Poison) et Hearts Burst into Fire"}, {"n": "D standard", "notes": "D G C F A D", "u": "Scream Aim Fire et des titres comme Hand of Blood"}, {"n": "Drop D", "notes": "D A D G B E", "u": "Quelques titres, selon les versions"}], "keys": ["Do mineur", "Ré mineur"], "gear": "Riffs thrash en aller-retour, harmonies de guitares, solos mélodiques, alternance de cris et de refrains chantés par Matt Tuck. Pour Social Apocalypse (2027), le groupe annonce l'accordage le plus grave de sa carrière.", "matos": [], "notes": "Statut : en activité\nLabel : Spinefarm (Social Apocalypse)\nAnecdote : le groupe a fêté en 2025 les 20 ans de The Poison avec Trivium, qui célébrait les 20 ans d'Ascendancy, lors d'une tournée commune.", "disco": "2005 – The Poison\n2008 – Scream Aim Fire\n2010 – Fever\n2013 – Temper Temper\n2015 – Venom\n2018 – Gravity\n2021 – Bullet for My Valentine", "ad": {"The Poison": {"desc": "Premier album (2005), devenu un classique du metalcore des années 2000. Les riffs mêlent thrash et metalcore, les refrains sont très mélodiques, et Matt Tuck et Padge enchaînent les solos harmonisés. Tears Don't Fall et All These Things I Hate (Revolve Around Me) en sont les tubes. Majoritairement en Drop C : un album idéal pour travailler riffs, palm mutes et solos dans cet accordage.", "tracks": ["Intro", "Her Voice Resides", "4 Words (to Choke Upon)", "Tears Don't Fall", "Suffocating Under Words of Sorrow (What Can I Do)", "Hit the Floor", "All These Things I Hate (Revolve Around Me)", "Hand of Blood", "Room 409", "The Poison", "10 Years Today", "Cries in Vain", "The End"]}, "Scream Aim Fire": {"desc": "Deuxième album (2008), plus thrash et plus direct que The Poison, sous l'influence de Metallica. Le morceau-titre et Waking the Demon sont devenus des incontournables des concerts. Un bon exercice pour la vitesse en aller-retour au médiator.", "tracks": ["Scream Aim Fire", "Eye of the Storm", "Hearts Burst into Fire", "Waking the Demon", "Disappear", "Deliver Us from Evil", "Take It Out on Me", "Say Goodnight", "End of Days", "Last to Know", "Forever and Always"]}}, "news": [{"d": "2027-03-19", "k": "Album", "t": "Sortie de Social Apocalypse (Spinefarm), avec Will Ramos (Lorna Shore) et Chrissy Costanza (Against The Current) en invités.", "s": "Blabbermouth, Louder"}, {"d": "2027-01-21", "k": "Tournée", "t": "Tournée européenne Social Apocalypse 2027, de Lisbonne (21 janvier) à Manchester (27 février), avec Pendulum en invité spécial.", "s": "Blabbermouth, Metal Injection"}]}, "metallica": {"bio": "Formé à Los Angeles en 1981 par James Hetfield et Lars Ulrich, puis installé à San Francisco, Metallica est le groupe phare du thrash metal et l'un des plus grands groupes de l'histoire du rock. Kill 'Em All, Ride the Lightning et Master of Puppets définissent le thrash ; l'album noir de 1991 en fait un phénomène mondial. Le groupe a traversé des périodes plus rock (Load, ReLoad), une crise (St. Anger), puis un retour aux racines avec Death Magnetic, Hardwired… to Self-Destruct et 72 Seasons.", "members": "James Hetfield (chant, guitare rythmique), Lars Ulrich (batterie), Kirk Hammett (guitare solo), Robert Trujillo (basse, depuis 2003). Anciens membres marquants : Cliff Burton (basse, mort en 1986), Jason Newsted (basse, 1986-2001), Dave Mustaine (guitare, 1982-1983).", "genres": ["Thrash metal", "Heavy metal"], "tuning": "Standard (E)", "tunings": [{"n": "Standard (E)", "notes": "E A D G B E", "u": "La plupart des albums, de Kill 'Em All à l'album noir, puis Death Magnetic, Hardwired… et 72 Seasons"}, {"n": "E♭ standard", "notes": "D# G# C# F# A# D#", "u": "Load et ReLoad"}, {"n": "Drop C", "notes": "C G C F A D", "u": "St. Anger"}], "keys": ["Mi mineur", "Si mineur"], "gear": "La main droite de James Hetfield est une référence : aller-retour serré, palm mutes, downpicking à grande vitesse (Master of Puppets, Battery). Kirk Hammett signe des solos très wah-wah. Hetfield joue des ESP signatures avec des micros EMG ; Hammett, des ESP KH et la Gibson Les Paul « Greeny » de Peter Green. Le son de Master of Puppets doit beaucoup aux amplis Mesa/Boogie Mark IIC+.", "matos": [{"cat": "Guitare", "brand": "ESP", "model": "Modèles signature James Hetfield (Snakebyte, Iron Cross)", "who": "James Hetfield"}, {"cat": "Micros guitare", "brand": "EMG", "model": "Het Set", "who": "James Hetfield"}, {"cat": "Guitare", "brand": "ESP", "model": "KH-2 (signature)", "who": "Kirk Hammett"}, {"cat": "Guitare", "brand": "Gibson", "model": "Les Paul 1959 « Greeny »", "who": "Kirk Hammett"}, {"cat": "Ampli", "brand": "Mesa/Boogie", "model": "Mark IIC+", "who": "James Hetfield, Kirk Hammett"}, {"cat": "Basse", "brand": "Fender", "model": "Jazz Bass Robert Trujillo (signature)", "who": "Robert Trujillo"}, {"cat": "Batterie", "brand": "Tama", "model": "Batterie Tama", "who": "Lars Ulrich"}, {"cat": "Cymbales", "brand": "Zildjian", "model": "Cymbales Zildjian", "who": "Lars Ulrich"}], "notes": "Statut : en activité\nLabel : Blackened Recordings (leur propre label)\nThèmes des paroles : guerre, addictions, folie, manipulation, introspection.\nAnecdote : la tournée M72 se joue sur une scène circulaire au milieu du stade, avec des setlists différentes chaque soir d'un même week-end.", "disco": "1983 – Kill 'Em All\n1984 – Ride the Lightning\n1986 – Master of Puppets\n1988 – ...And Justice for All\n1991 – Metallica\n1996 – Load\n1997 – ReLoad\n2003 – St. Anger\n2008 – Death Magnetic\n2016 – Hardwired... to Self-Destruct\n2023 – 72 Seasons", "ad": {"Master of Puppets": {"desc": "Troisième album (1986), considéré comme l'un des plus grands albums de metal de tous les temps et le dernier avec Cliff Burton. Morceaux longs et ambitieux, riffs thrash d'une précision chirurgicale, passages mélodiques et l'instrumental Orion. Enregistré en standard E. Battery et Master of Puppets sont des tests ultimes pour le downpicking ; Welcome Home (Sanitarium) travaille les arpèges.", "tracks": ["Battery", "Master of Puppets", "The Thing That Should Not Be", "Welcome Home (Sanitarium)", "Disposable Heroes", "Leper Messiah", "Orion", "Damage, Inc."]}, "Metallica": {"desc": "Cinquième album (1991), surnommé « l'album noir », produit par Bob Rock. Tempos ralentis, son énorme, morceaux plus courts et plus directs : c'est le plus grand succès commercial du groupe. Enter Sandman et Nothing Else Matters sont incontournables. Sad but True est le titre à travailler pour le groove lourd ; The Unforgiven pour l'alternance acoustique et saturé.", "tracks": ["Enter Sandman", "Sad but True", "Holier Than Thou", "The Unforgiven", "Wherever I May Roam", "Don't Tread on Me", "Through the Never", "Nothing Else Matters", "Of Wolf and Man", "The God That Failed", "My Friend of Misery", "The Struggle Within"]}}, "news": [{"d": "2026-10-01", "k": "Concert", "t": "Résidence « Life Burns Faster » à la Sphere de Las Vegas, du 1er octobre 2026 au 13 mars 2027.", "s": "Blabbermouth"}, {"d": "2027-05-08", "k": "Tournée", "t": "Reprise de la tournée M72 en Amérique du Nord à partir du 8 mai 2027 (Vancouver), avec Limp Bizkit et Avatar.", "s": "Blabbermouth, JamBase"}]}, "iron maiden": {"bio": "Fondé à Londres en 1975 par le bassiste Steve Harris, Iron Maiden est le chef de file de la New Wave of British Heavy Metal. Avec Bruce Dickinson au chant à partir de 1982, le groupe enchaîne des classiques (The Number of the Beast, Piece of Mind, Powerslave, Seventh Son of a Seventh Son) et devient une institution mondiale, portée par sa mascotte Eddie. Les guitares jumelles en harmonie, le galop de basse de Steve Harris et les morceaux épiques sont sa signature.", "members": "Bruce Dickinson (chant), Steve Harris (basse), Dave Murray (guitare), Adrian Smith (guitare), Janick Gers (guitare), Simon Dawson (batterie depuis décembre 2024, après la retraite scénique de Nicko McBrain).", "genres": ["NWOBHM", "Heavy metal"], "tuning": "Standard (E)", "tunings": [{"n": "Standard (E)", "notes": "E A D G B E", "u": "L'ensemble de la discographie"}], "keys": ["Mi mineur", "Ré mineur"], "gear": "Trois guitares à partir de 1999 (Murray, Smith, Gers), harmonies de tierces, « galop » rythmique (croche + deux doubles) joué à la basse aux doigts par Steve Harris. Dave Murray et Janick Gers jouent des Fender Stratocaster, Adrian Smith des Jackson signature, Steve Harris une Fender Precision Bass. Amplis Marshall.", "matos": [{"cat": "Guitare", "brand": "Fender", "model": "Stratocaster Dave Murray (signature)", "who": "Dave Murray"}, {"cat": "Guitare", "brand": "Fender", "model": "Stratocaster", "who": "Janick Gers"}, {"cat": "Guitare", "brand": "Jackson", "model": "Modèle signature Adrian Smith", "who": "Adrian Smith"}, {"cat": "Basse", "brand": "Fender", "model": "Precision Bass Steve Harris (signature)", "who": "Steve Harris"}, {"cat": "Ampli", "brand": "Marshall", "model": "Têtes Marshall", "who": "Dave Murray, Adrian Smith, Janick Gers"}], "notes": "Statut : en activité (pause scénique en 2027)\nThèmes des paroles : histoire, guerres, littérature, mythologie, cinéma.\nAnecdote : intronisé au Rock and Roll Hall of Fame en 2026.", "disco": "1980 – Iron Maiden\n1981 – Killers\n1982 – The Number of the Beast\n1983 – Piece of Mind\n1984 – Powerslave\n1986 – Somewhere in Time\n1988 – Seventh Son of a Seventh Son\n1990 – No Prayer for the Dying\n1992 – Fear of the Dark\n1995 – The X Factor\n1998 – Virtual XI\n2000 – Brave New World\n2003 – Dance of Death\n2006 – A Matter of Life and Death\n2010 – The Final Frontier\n2015 – The Book of Souls\n2021 – Senjutsu", "ad": {"The Number of the Beast": {"desc": "Troisième album (1982), le premier avec Bruce Dickinson. Il propulse le groupe au sommet des classements britanniques. Run to the Hills et son galop, le morceau-titre et l'épique Hallowed Be Thy Name sont des piliers du heavy metal. Un album parfait pour apprendre les harmonies à deux guitares et le galop rythmique.", "tracks": ["Invaders", "Children of the Damned", "The Prisoner", "22 Acacia Avenue", "The Number of the Beast", "Run to the Hills", "Gangland", "Hallowed Be Thy Name"]}, "Powerslave": {"desc": "Cinquième album (1984), à l'imagerie égyptienne. Aces High et 2 Minutes to Midnight sont des classiques, et le disque se termine par Rime of the Ancient Mariner, une fresque de près de 14 minutes inspirée du poème de Coleridge. Aces High est un excellent exercice de vitesse et de précision rythmique.", "tracks": ["Aces High", "2 Minutes to Midnight", "Losfer Words (Big 'Orra)", "Flash of the Blade", "The Duellists", "Back in the Village", "Powerslave", "Rime of the Ancient Mariner"]}}, "news": [{"d": "2026-06-22", "k": "Concert", "t": "Concert filmé à Paris La Défense Arena pendant la tournée Run For Your Lives (50 ans du groupe).", "s": "Ultimate Classic Rock, Metal Injection"}, {"d": "2027-01-01", "k": "Info", "t": "Aucun concert prévu en 2027 : le groupe ne reprendra pas la route avant 2028 au plus tôt.", "s": "Blabbermouth, Planet Rock"}]}, "as i lay dying": {"bio": "Fondé en 2000 à San Diego par le chanteur Tim Lambesis, As I Lay Dying devient l'un des piliers du metalcore mélodique avec Shadows Are Security (2005) et An Ocean Between Us (2007) : riffs inspirés du death mélodique suédois, breakdowns, refrains chantés. Le groupe s'arrête en 2013 après l'arrestation de Tim Lambesis, condamné en 2014. Reformé en 2018 avec le line-up classique, il sort Shaped by Fire (2019), puis traverse de nouveaux départs. En 2024, tous les musiciens quittent le groupe autour de la sortie de Through Storms Ahead, et Lambesis présente un nouveau line-up en 2025.", "members": "Tim Lambesis (chant), Bill Hudson (guitare), Don Vedda (guitare), Chris Clancy (basse, chant clair), depuis 2025. Membres historiques : Phil Sgrosso et Nick Hipa (guitares), Josh Gilbert (basse, chant clair), Jordan Mancino (batterie).", "genres": ["Metalcore mélodique", "Metalcore"], "tuning": "Drop C", "tunings": [{"n": "Drop C", "notes": "C G C F A D", "u": "Accordage principal (Confined, Forced to Die, Through Struggle)"}], "keys": ["Do mineur"], "gear": "Riffs mélodiques à deux guitares hérités du death mélodique suédois, double pédale omniprésente, breakdowns, alternance du chant hurlé de Lambesis et du chant clair (Josh Gilbert, puis Chris Clancy).", "matos": [], "notes": "Statut : en activité, avec un line-up renouvelé en 2025\nThèmes des paroles : foi, lutte intérieure, perte, résilience.\nÀ savoir : le parcours du groupe est marqué par les controverses autour de son chanteur, et plusieurs festivals l'ont retiré de leur affiche en 2025.", "disco": "2001 – Beneath the Encasing of Ashes\n2003 – Frail Words Collapse\n2005 – Shadows Are Security\n2007 – An Ocean Between Us\n2010 – The Powerless Rise\n2012 – Awakened\n2019 – Shaped by Fire\n2024 – Through Storms Ahead", "ad": {"Shadows Are Security": {"desc": "Troisième album (2005), celui qui installe le groupe parmi les leaders du metalcore. Riffs mélodiques en Drop C, breakdowns, refrains plus présents que sur Frail Words Collapse. Confined, Through Struggle et Meaning in Tragedy sont des classiques, et le groupe a célébré les 20 ans du disque par une tournée européenne fin 2025.", "tracks": []}, "An Ocean Between Us": {"desc": "Quatrième album (2007), produit par Adam Dutkiewicz (Killswitch Engage). Production plus massive, chant clair plus présent, solos plus nombreux. Nothing Left et The Sound of Truth sont des incontournables, et un bon terrain pour travailler les riffs rapides en Drop C.", "tracks": []}}, "news": [{"d": "2025-10-08", "k": "Single", "t": "Nouveau line-up dévoilé avec le single Echoes, suivi de If I Fall en novembre 2025.", "s": "Blabbermouth, Loudwire"}, {"d": "2025-10-30", "k": "Tournée", "t": "Tournée européenne pour les 20 ans de Shadows Are Security (automne 2025).", "s": "Blabbermouth, Sonic Perspectives"}]}, "all that remains": {"bio": "Formé en 1998 à Springfield (Massachusetts) par le chanteur Philip Labonte, alors chanteur de Shadows Fall, et le guitariste Oli Herbert, All That Remains mêle metalcore, death mélodique et refrains très accrocheurs. The Fall of Ideals (2006), avec This Calling, et Overcome (2008), avec Two Weeks, en font l'un des groupes majeurs de la scène. Oli Herbert, guitariste fondateur et principal compositeur, est mort en 2018. Après sept ans sans album, le groupe revient en 2025 avec Antifragile.", "members": "Philip Labonte (chant), Mike Martin (guitare), Ken Susi (guitare, depuis janvier 2026, ex-Unearth et As I Lay Dying), Matt Deis (basse), Anthony Barone (batterie). Oli Herbert (guitare, 1998-2018) est le guitariste fondateur.", "genres": ["Metalcore mélodique", "Mélodeath"], "tuning": "Drop C", "tunings": [{"n": "Drop C", "notes": "C G C F A D", "u": "Accordage le plus associé au son du groupe"}], "keys": ["Do mineur"], "gear": "Le style d'Oli Herbert, entre shred néoclassique et death mélodique, a marqué le groupe : solos rapides, harmonies, riffs en aller-retour. Philip Labonte alterne cris et chant clair très mélodique.", "matos": [], "notes": "Statut : en activité\nLabel : indépendant (Antifragile, 2025)\nÀ savoir : Two Weeks (2008) a été certifié disque de platine aux États-Unis en 2022.", "disco": "2002 – Behind Silence and Solitude\n2004 – This Darkened Heart\n2006 – The Fall of Ideals\n2008 – Overcome\n2010 – For We Are Many\n2012 – A War You Cannot Win\n2015 – The Order of Things\n2017 – Madness\n2018 – Victim of the New Disease\n2025 – Antifragile", "ad": {"The Fall of Ideals": {"desc": "Troisième album (2006), produit par Adam Dutkiewicz et premier gros succès du groupe. This Calling, rendu célèbre par le jeu vidéo Guitar Hero III, en est le titre emblématique : riff d'ouverture rapide, refrain chanté, solo d'Oli Herbert. Le groupe a fêté ses 15 ans par une tournée en 2022.", "tracks": []}, "Antifragile": {"desc": "Dixième album, sorti en indépendant le 31 janvier 2025 après sept ans d'attente, et le seul avec le guitariste Jason Richardson, parti en 2025. Il a été précédé des singles Divine, Let You Go, No Tomorrow et Forever Cold.", "tracks": []}}, "news": [{"d": "2026-01-12", "k": "Line-up", "t": "Ken Susi (ex-Unearth, As I Lay Dying) rejoint le groupe à la guitare, en remplacement de Jason Richardson.", "s": "Blabbermouth"}, {"d": "2026-04-29", "k": "Tournée", "t": "Tournée américaine de printemps 2026 avec Born of Osiris et Dead Eyes, puis Vans Warped Tour 2026.", "s": "Blabbermouth, Lambgoat"}]}};
@@ -1502,11 +1716,21 @@ const tagBg=i=>S.tagCol==='c'?`var(--c${i})`:'var(--accs)';
 const tagH=(t,rm)=>`<span class="tag" style="background:${tagBg(hashI(t))}">${esc(t)}${rm?`<button data-rm="${esc(t)}" aria-label="Retirer">×</button>`:''}</span>`;
 const statH=s=>{const f=STATUS.find(x=>x[0]===s);return s?`<span class="tag" style="background:${tagBg(f?f[1]:0)}"><i></i>${esc(s)}</span>`:'<span class="mute small">—</span>'};
 const starsH=n=>n?`<span class="stars">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(5-n)}</span></span>`:'<span class="mute small">—</span>';
-const FLAGS={'états-unis':'us','usa':'us','royaume-uni':'gb','angleterre':'gb','écosse':'gb-sct','pays de galles':'gb-wls','irlande du nord':'gb-nir','france':'fr','suède':'se','canada':'ca','allemagne':'de','australie':'au','norvège':'no','finlande':'fi','japon':'jp','jamaïque':'jm','pologne':'pl','pays-bas':'nl','irlande':'ie','corée du sud':'kr','brésil':'br','belgique':'be','ukraine':'ua','suisse':'ch','porto rico':'pr','nigeria':'ng','italie':'it','islande':'is','espagne':'es','danemark':'dk','cuba':'cu','autriche':'at','portugal':'pt','mexique':'mx','argentine':'ar','grèce':'gr','russie':'ru','nouvelle-zélande':'nz','afrique du sud':'za','israël':'il','inde':'in','chine':'cn','colombie':'co','chili':'cl','tchéquie':'cz','hongrie':'hu','turquie':'tr','luxembourg':'lu','sénégal':'sn','mali':'ml','maroc':'ma','algérie':'dz','tunisie':'tn','indonésie':'id'};
+const FLAGS={'états-unis':'us','usa':'us','royaume-uni':'gb','angleterre':'gb','écosse':'gb-sct','pays de galles':'gb-wls','irlande du nord':'gb-nir','france':'fr','suède':'se','canada':'ca','allemagne':'de','australie':'au','norvège':'no','finlande':'fi','japon':'jp','jamaïque':'jm','pologne':'pl','pays-bas':'nl','irlande':'ie','corée du sud':'kr','brésil':'br','belgique':'be','ukraine':'ua','suisse':'ch','porto rico':'pr','nigeria':'ng','italie':'it','islande':'is','espagne':'es','danemark':'dk','cuba':'cu','autriche':'at','portugal':'pt','mexique':'mx','argentine':'ar','grèce':'gr','russie':'ru','nouvelle-zélande':'nz','afrique du sud':'za','israël':'il','inde':'in','chine':'cn','colombie':'co','chili':'cl','tchéquie':'cz','hongrie':'hu','turquie':'tr','luxembourg':'lu','sénégal':'sn','mali':'ml','maroc':'ma','algérie':'dz','tunisie':'tn','indonésie':'id','mongolie':'mn'};
 function flagH(country,h){const c=FLAGS[String(country||'').toLowerCase().trim()];return c?`<img class="flag" data-fb alt="" src="https://flagcdn.com/w40/${c}.png" style="height:${h||14}px">`:''}
 /* logos et photos d'artistes : TheAudioDB (clé publique de test, 30 req/min) */
 let ADB=store.get('adb',{});const ADBOK=u=>typeof u==='string'&&/^https:\/\/(www|r2)\.theaudiodb\.com\/[\w\/.\-]+$/.test(u)?u:'';
-async function adbFetch(k,name){const c=ADB[k];if(c&&(c.l||c.t||Date.now()-c.ts<(c.e?864e5:7*864e5)))return false;if(!/^https:/.test(location.protocol))return false;
+/* logos et photos pré-collectés chaque semaine par une GitHub Action (tools/media.mjs → media.json) */
+const DZOK=u=>typeof u==='string'&&/^https:\/\/[\w.-]*dzcdn\.net\/images\/artist\/[0-9a-f]{20,}\/[\w.\-]+$/.test(u)?u:'';
+const MEDIA_URL=/github\.io$/.test(location.hostname)||location.protocol==='file:'?'media.json':'https://mastoto33.github.io/couteau-zik/media.json';
+function mediaApply(M){if(!M||!M.a)return 0;let n=0;for(const k in M.a){const x=M.a[k],c=ADB[k],e={l:ADBOK(x.l),t:ADBOK(x.t),f:ADBOK(x.f),d:DZOK(x.d),m:1,ts:x.ts||Date.now()};if(!(e.l||e.t||e.d)){if(!c)ADB[k]=e;continue}
+  if(!c||c.m||c.e||!(c.l||c.t)){const same=c&&c.l===e.l&&c.t===e.t&&c.d===e.d;ADB[k]=e;if(!same)n++}}return n}
+mediaApply(store.get('media',null));
+function mediaRepaint(){$$('.thumb[data-wn]').forEach(el=>{const nm=el.dataset.wn,d=ADB[akey(nm)];if(!d||!(d.l||d.t||d.d))return;const s=parseInt(el.style.width)||44,t=document.createElement('div');t.innerHTML=thumb(nm,s);const nw=t.firstElementChild;if(!nw)return;if(el.classList.contains('sq'))nw.classList.add('sq');el.replaceWith(nw)});
+  if(location.hash==='#morceaux'&&$('#songList .agrid')&&!$('#artistView:not([hidden])'))renderList()}
+async function mediaLoad(){try{const r=await fetch(MEDIA_URL,{cache:'no-cache'});if(!r.ok)return;const M=await r.json();const old=store.get('media',null);if(old&&old.v===M.v)return;
+  try{localStorage.setItem('mtb_media',JSON.stringify(M))}catch(e){}if(mediaApply(M))mediaRepaint()}catch(e){}}
+async function adbFetch(k,name){const c=ADB[k];if(c&&c.m)return false;if(c&&(c.l||c.t||Date.now()-c.ts<(c.e?864e5:7*864e5)))return false;if(!/^https:/.test(location.protocol))return false;
   try{const r=await fetch('https://www.theaudiodb.com/api/v1/json/123/search.php?s='+encodeURIComponent(name));if(!r.ok)throw 0;const j=await r.json(),n=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''),L=j&&j.artists||[],h=L.find(x=>n(x.strArtist)===n(name))||null;
     ADB[k]={l:h?ADBOK(h.strArtistLogo):'',t:h?ADBOK(h.strArtistThumb):'',ts:Date.now()}}catch(e){ADB[k]={l:'',t:'',e:1,ts:Date.now()}}
   store.set('adb',ADB);return !!(ADB[k].l||ADB[k].t)}
@@ -1525,9 +1749,9 @@ async function wikiOne({k,name}){let u='',pg='';const tries=[['en',name+' (band)
 function wikiPaint(el,u){if(el.querySelector('img.wk'))return;const im=document.createElement('img');im.alt='';im.className='wk';im.setAttribute('data-fb','');im.src=u;if(el.classList.contains('banner')){im.style.cssText='position:absolute;inset:0';el.appendChild(im);const w=WIKI[akey(el.dataset.wn)];if(w&&w.p&&!el.querySelector('.bcred')){const a=document.createElement('a');a.className='bcred';a.href=w.p;a.target='_blank';a.rel='noopener';a.textContent='Photo : Wikipédia';el.appendChild(a)}}else if(el.classList.contains('cv')){el.appendChild(im)}else{const t=el.textContent;el.innerHTML='';el.appendChild(im);const i=document.createElement('i');i.textContent=t;el.appendChild(i)}}
 const WIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){WIO.unobserve(e.target);const n=e.target.dataset.wn,u=wikiImg(akey(n));if(u)wikiPaint(e.target,u);else wikiWant(n)}}),{rootMargin:'200px'}):null;
 let WMT=0;new MutationObserver(()=>{if(WMT)return;WMT=requestAnimationFrame(()=>{WMT=0;$$('[data-wn]:not([data-wo])').forEach(el=>{el.setAttribute('data-wo','');const u=wikiImg(akey(el.dataset.wn));if(u)wikiPaint(el,u);else if(WIO)WIO.observe(el)})})}).observe(document.body,{childList:true,subtree:true});
-function thumbP(name,size){const d=ADB[akey(name)]||{},a=S.artists[akey(name)],ini=String(name||'?').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();const src=a&&a.img?a.img:d.t||wikiImg(akey(name))||'';if(src)return `<span class="thumb sq" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.32)}px"><img alt="" data-fb src="${esc(src)}"><i>${esc(ini)}</i></span>`;return thumb(name,size).replace('class="thumb','class="thumb sq')}
+function thumbP(name,size){const d=ADB[akey(name)]||{},a=S.artists[akey(name)],ini=String(name||'?').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();const src=a&&a.img?a.img:d.d||d.t||wikiImg(akey(name))||'';if(src)return `<span class="thumb sq" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.32)}px"><img alt="" data-fb src="${esc(src)}"><i>${esc(ini)}</i></span>`;return thumb(name,size).replace('class="thumb','class="thumb sq')}
 async function adbMany(names,done){for(const n of names){const ok=await adbFetch(akey(n),n);if(ok)done(n)}}
-function thumb(name,size){const a=S.artists[akey(name)],ini=String(name||'?').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'?';const d=ADB[akey(name)]||{};if(!(a&&a.img)&&d.l)return `<span class="thumb lg" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.36)}px"><img alt="" data-fb src="${esc(d.l)}"><i>${esc(ini)}</i></span>`;return `<span class="thumb" ${a&&a.img||d.t?'':`data-wn="${esc(name)}"`} style="width:${size}px;height:${size}px;font-size:${Math.round(size*.36)}px">${a&&a.img?`<img alt="" src="${esc(a.img)}">`:d.t?`<img alt="" data-fb class="ph" src="${esc(d.t)}"><i>${esc(ini)}</i>`:esc(ini)}</span>`}
+function thumb(name,size){const a=S.artists[akey(name)],ini=String(name||'?').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'?';const d0=ADB[akey(name)]||{},d=Object.assign({},d0,{t:d0.d||d0.t});if(!(a&&a.img)&&d.l)return `<span class="thumb lg" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.36)}px"><img alt="" data-fb src="${esc(d.l)}"><i>${esc(ini)}</i></span>`;return `<span class="thumb" ${a&&a.img||d.t?'':`data-wn="${esc(name)}"`} style="width:${size}px;height:${size}px;font-size:${Math.round(size*.36)}px">${a&&a.img?`<img alt="" src="${esc(a.img)}">`:d.t?`<img alt="" data-fb class="ph" src="${esc(d.t)}"><i>${esc(ini)}</i>`:esc(ini)}</span>`}
 function songKeyLabel(s){const a=analyse(s),k=a.key?{t:(a.key.t+(s.tr||0)+12)%12,mode:a.key.mode}:null;return k?disp(nname(bestSpell(k.t,scaleById(k.mode==='maj'?'maj':'min'))[0]))+(k.mode==='min'?'m':''):'—'}
 function songItem(s){return `<button class="sitem" data-id="${esc(s.id)}">${thumb(s.artist,44)}<span class="st">${esc(s.title||'Sans titre')}</span><span class="sk">${esc(songKeyLabel(s))}</span><span class="sa">${esc(s.artist||'Artiste inconnu')}</span></button>`}
 const catBase=c=>({name:c.name,genres:c.genres.slice(),country:c.country,since:c.since,tuning:c.tuning,band:c.st==='a'?'En activité':c.st==='s'?'Séparé':''});
@@ -1556,7 +1780,7 @@ function renderArtistDB(q){const mineN=artistsList().length;if(!S.atab)S.atab=mi
   ${isCat?`<div class="chips" id="aFam"><button class="chip ${S.afam===''?'on':''}" data-f="">Toutes familles</button>${FAMS.map((f,i)=>`<button class="chip ${S.afam===String(i)?'on':''}" data-f="${i}">${f}</button>`).join('')}</div>`:`<div class="chips" id="aFilt"><button class="chip ${S.afilt?'':'on'}" data-f="">Tous</button>${STATUS.map(s=>`<button class="chip ${S.afilt===s[0]?'on':''}" data-f="${s[0]}">${s[0]}${counts[s[0]]?' · '+counts[s[0]]:''}</button>`).join('')}</div>`}`;
   const total=A.length;if(A.length>S.alim)A=A.slice(0,S.alim);
   let body;if(!A.length)body=isCat?'<div class="empty">Aucun artiste trouvé. Crée sa fiche avec « + Artiste ».</div>':'<div class="empty">Aucun favori pour le moment. Ouvre le Catalogue et touche ☆ sur les groupes que tu aimes.</div>';
-  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv" ${a.a.img||okUrl(a.a.wimg)?'':`data-wn="${esc(a.name)}"`}>${(ADB[a.k]||{}).l?`<span class="cvl"><img alt="" data-fb src="${esc(ADB[a.k].l)}"></span>`:''}${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`}</div><div class="bd"><b>${a.a.follow===true?'★ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}${a.n||a.a.rating||CATFULL[a.k]?`<div class="row sp small">${CATFULL[a.k]?'<span class="full">✓ Fiche complète</span>':a.n?`<span class="mute">${a.n} morceau${a.n>1?'x':''}</span>`:'<span></span>'}${a.a.rating?starsH(a.a.rating):''}</div>`:''}</div></button>`).join('')}</div>`;
+  else if(S.aview==='gal')body=`<div class="agrid anim">${A.map(a=>`<button class="gcard" data-a="${esc(a.name)}"><div class="cv" ${a.a.img||okUrl(a.a.wimg)||(ADB[a.k]||{}).d||(ADB[a.k]||{}).t?'':`data-wn="${esc(a.name)}"`}>${(ADB[a.k]||{}).l?`<span class="cvl"><img alt="" data-fb src="${esc(ADB[a.k].l)}"></span>`:''}${a.a.img?`<img alt="" src="${esc(a.a.img)}">`:okUrl(a.a.wimg)?`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><img alt="" data-fb src="${esc(a.a.wimg)}">`:`<span class="ini">${esc(a.name.trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>${(ADB[a.k]||{}).d||(ADB[a.k]||{}).t?`<img alt="" data-fb src="${esc((ADB[a.k]||{}).d||(ADB[a.k]||{}).t)}">`:''}`}</div><div class="bd"><b>${a.a.follow===true?'★ ':''}${esc(a.name)}</b>${a.a.status?statH(a.a.status):''}<div class="tags">${(a.a.genres||[]).slice(0,3).map(g=>tagH(g)).join('')}</div>${a.a.tuning?`<span class="small mute">♯ ${esc(a.a.tuning)}</span>`:''}${a.n||a.a.rating||CATFULL[a.k]?`<div class="row sp small">${CATFULL[a.k]?'<span class="full">✓ Fiche complète</span>':a.n?`<span class="mute">${a.n} morceau${a.n>1?'x':''}</span>`:'<span></span>'}${a.a.rating?starsH(a.a.rating):''}</div>`:''}</div></button>`).join('')}</div>`;
   else body=`<div class="scroll drag" style="margin:0 -16px;padding:0 16px"><table class="db"><thead><tr><th>Artiste</th><th>Statut</th><th>Genres</th><th>Pays</th><th>Formé en</th><th>Accordage</th><th>Note</th><th>Morceaux</th></tr></thead><tbody>${A.map(a=>`<tr data-a="${esc(a.name)}"><td><span class="nmc">${thumb(a.name,28)}${esc(a.name)}</span></td><td>${statH(a.a.status)}</td><td><div class="tags" style="flex-wrap:nowrap">${(a.a.genres||[]).map(g=>tagH(g)).join('')}</div></td><td style="white-space:nowrap">${a.a.country?flagH(a.a.country,12)+esc(a.a.country):''}</td><td>${esc(a.a.since||'')}</td><td>${esc(a.a.tuning||'')}</td><td>${starsH(a.a.rating)}</td><td>${a.n}</td></tr>`).join('')}</tbody></table></div>`;
   if(total>A.length)body+=`<button class="btn wide" id="aMore" style="margin-top:12px">Afficher plus (${total-A.length})</button>`;
   $('#songList').innerHTML=bar+body;$('#aSort').value=S.asort;$('#aCty').onchange=e=>{S.acty=e.target.value;S.alim=60;renderList()};if($('#aCtyX'))$('#aCtyX').onclick=()=>{S.acty='';renderList()};
@@ -1661,7 +1885,7 @@ function secNav(root,navSel,map){const nav=$(navSel);if(!nav)return;const hs=$$(
 function renderArtist(){const name=S.curA,k=ensureA(name),a=S.artists[k],L=S.songs.filter(s=>akey(s.artist)===k);
   const albs=parseDisco(a.disco),rg=a.rg||{},tuns=(a.tunings&&a.tunings.length)?a.tunings:(a.tuning&&tunNotes(a.tuning)?[{n:a.tuning,notes:tunNotes(a.tuning),u:''}]:[]);
   const libKeys={};L.forEach(s=>{const kl=songKeyLabel(s);if(kl!=='—')libKeys[kl]=(libKeys[kl]||0)+1});const libTun={};L.forEach(s=>{const t=(INST.g6.s.find(x=>x[0]===s.tun)||INST.g6.s[0])[1];libTun[t]=(libTun[t]||0)+1});
-  const banner=a.img?`<img alt="" src="${esc(a.img)}">`:(okUrl(a.wimg)?bannerArt(name)+`<img alt="" data-fb src="${esc(a.wimg)}" style="position:absolute;inset:0">`:bannerArt(name)),bWn=a.img||okUrl(a.wimg)?'':` data-wn="${esc(name)}"`;
+  const MD=ADB[akey(name)]||{},mImg=MD.f||MD.t||(MD.d?MD.d.replace('/250x250-','/1000x1000-'):'');const banner=a.img?`<img alt="" src="${esc(a.img)}">`:(okUrl(a.wimg)?bannerArt(name)+`<img alt="" data-fb src="${esc(a.wimg)}" style="position:absolute;inset:0">`:mImg?bannerArt(name)+`<img alt="" data-fb src="${esc(mImg)}" style="position:absolute;inset:0">`:bannerArt(name)),bWn=a.img||okUrl(a.wimg)||mImg?'':` data-wn="${esc(name)}"`;
   const sec=(t,body)=>`<div class="wk-h">${t}</div>${body}`;
   const ta=w=>`<textarea class="wk-t" data-f="${w[0]}" rows="2" placeholder="${esc(w[2])}">${esc(a[w[0]]||'')}</textarea>`;
   const facts=[a.country?'\u0000'+a.country:'',a.since?'Formé en '+a.since:'',a.band,a.tuning?'♯ '+a.tuning:''].filter(Boolean),para=x=>esc(x||'').replace(/\n/g,'<br>'),edOpen=S.aEdit?'open':'';
@@ -2298,7 +2522,7 @@ Ne donne jamais de paroles. Si tu n'es pas sûr d'une info, ne l'invente pas. Si
    ========================================================= */
 const CZ={cfg:window.CZ_CONFIG||{},sb:null,user:null,applying:false,pushT:null,state:'',filled:{}};
 CZ.on=!!(CZ.cfg.supabaseUrl&&CZ.cfg.supabaseKey);
-const SYNC=['songs','artists','me','goals','log','port','ear','gear','melody','notation','a4','inst','tun','custom','tagCol','snd','bpm','sig','scale','tonic','atab','gview','groot'];
+const SYNC=['songs','artists','me','goals','log','port','ear','gear','melody','notation','a4','inst','tun','custom','tagCol','snd','bpm','sig','scale','tonic','atab','gview','groot','htiles'];
 const SYNC_DATA=['songs','artists','me','goals','log','port','gear'];
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function czStatus(t){CZ.state=t;const el=$('#czState');if(el)el.textContent=t;const c=$('#czChip');if(c)c.textContent=CZ.user?'☁ '+t:'Se connecter';const b=$('#setBtn');if(b){b.dataset.sync=!CZ.user?'':/chec|Hors/.test(t)?'err':/attente|Synchronisation/.test(t)?'wait':'ok';b.title=CZ.user?'Compte : '+t:'Réglages'}}
@@ -2382,6 +2606,34 @@ function refreshAll(){renderInst();renderTheory();renderList();if(S.curAl&&!$('#
 
 /* ---------- ACCUEIL ---------- */
 const HICO={ent:'<path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/>',cor:'<path d="M6 3v18M10 3v18M14 3v18M18 3v18"/><path d="M4 7h16" stroke-dasharray="1 2"/>',wo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',tun:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/>',met:'<path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/>',kb:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v9M12 5v14M16 5v9"/>',dic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',sc:'<path d="M4 18c3-8 5-12 8-12s5 4 8 12"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="6" r="1.3" fill="currentColor"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/>',ch:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M13 3v18M5 9h14M5 15h14"/><circle cx="11" cy="12" r="1.4" fill="currentColor"/>',ci:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/>',ear:'<path d="M7 10a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 10a2 2 0 1 1 4 0"/>'};
+Object.assign(HICO,{st:'<circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/>',cat:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3.2 15.4-3.8 1z"/>',song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',jr:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'});
+/* tableau de bord de l'accueil : tuiles vivantes, personnalisables */
+const DTILES=[
+ ['tun','Accordeur',c=>c.T.n,()=>{S.st='tun';go('studio')}],
+ ['met','Métronome',()=>met.bpm+' BPM · '+met.sig,()=>{S.st='met';go('studio')}],
+ ['ent','Entraînement',c=>c.E.t,()=>{S.st='ent';go('studio')}],
+ ['sc','Gammes',c=>c.scale,()=>{S.thTab='g';go('theorie')}],
+ ['ch','Accords',()=>'Diagrammes et recherche',()=>{S.thTab='a';go('theorie')}],
+ ['wo','Carte du monde',c=>c.ncty+' pays sur la carte',()=>{S.mapTab='scenes';S.scView='map';go('map')}],
+ ['cat','Catalogue',()=>CAT.length+' groupes',()=>{S.mtab='a';S.atab='cat';go('morceaux');closeSongViews()}],
+ ['song','Mes morceaux',()=>S.songs.length?S.songs.length+' morceau'+(S.songs.length>1?'x':''):'Ajoute ton premier',()=>{S.mtab='m';go('morceaux');closeSongViews()}],
+ ['cor','Cordes',()=>store.get('myset_'+S.inst,'')||'Tirants et tensions',()=>{S.st='cor';go('studio')}],
+ ['ci','Cercle des quintes',()=>'Tonalités voisines',()=>{S.thTab='c';go('theorie')}],
+ ['st','Styles',()=>'L’arbre des genres',()=>{S.mapTab='styles';go('map')}],
+ ['ear','Oreille',()=>'Quiz d’intervalles et d’accords',()=>{S.pc='ear';go('parcours')}],
+ ['kb','Clavier',()=>'Piano virtuel',()=>{S.st='kb';go('studio')}],
+ ['dic','Dictaphone',()=>'Garde une idée de riff',()=>{S.st='dic';go('studio')}],
+ ['goal','Objectifs',c=>c.G?c.G.title:'Aucun en cours',()=>{S.pc='obj';go('parcours')}],
+ ['jr','Pratique',c=>c.st?c.st+' jour'+(c.st>1?'s':'')+' d’affilée':'Ton journal de pratique',()=>{S.pc='journal';go('parcours')}],
+ ['me','Parcours',c=>'Niveau '+c.V.L+' · '+c.X.xp+' XP',()=>{S.pc='profil';go('parcours')}]];
+const DT_DEF=['tun','met','ent','sc','ch','wo','cat','song'];
+function dtList(){const v=store.get('htiles',null);return (Array.isArray(v)?v:DT_DEF).filter(id=>DTILES.some(t=>t[0]===id))}
+function dtCustom(){let L=dtList();const draw=()=>{const all=L.concat(DTILES.map(t=>t[0]).filter(id=>!L.includes(id)));
+  $('#tcL').innerHTML=all.map(id=>{const t=DTILES.find(x=>x[0]===id),on=L.includes(id),i=L.indexOf(id);return `<label><input type="checkbox" data-id="${id}" ${on?'checked':''}><span class="dl"><b>${esc(t[1])}</b></span>${on?`<button class="mv" data-up="${id}" ${i===0?'disabled':''} aria-label="Monter">↑</button><button class="mv" data-dn="${id}" ${i===L.length-1?'disabled':''} aria-label="Descendre">↓</button>`:''}</label>`}).join('')};
+  openModal(`<div class="mhead"><h3>Mon tableau de bord</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p class="small mute" style="margin-top:0">Coche les outils à afficher sur l’accueil et range-les dans l’ordre qui te va.</p><div class="tcust" id="tcL"></div><div class="row" style="justify-content:space-between;margin-top:14px;gap:8px"><button class="btn" id="tcR">Par défaut</button><button class="btn pri" id="tcOk">Terminé</button></div>`);
+  draw();$('#tcL').onclick=e=>{const u=e.target.closest('[data-up],[data-dn]');if(!u)return;e.preventDefault();const id=u.dataset.up||u.dataset.dn,i=L.indexOf(id),j=i+(u.dataset.up?-1:1);[L[i],L[j]]=[L[j],L[i]];draw()};
+  $('#tcL').onchange=e=>{const c=e.target.closest('[data-id]');if(!c)return;const id=c.dataset.id;L=c.checked?L.concat(id):L.filter(x=>x!==id);draw()};
+  $('#tcR').onclick=()=>{L=DT_DEF.slice();draw()};$('#tcOk').onclick=()=>{store.set('htiles',L);closeModal();renderHome()}}
 const HTOOLS=[['tun','Accordeur',()=>{S.st='tun';go('studio')}],['met','Métronome',()=>{S.st='met';go('studio')}],['ent','Entraîner',()=>{S.st='ent';go('studio')}],['cor','Cordes',()=>{S.st='cor';go('studio')}],['sc','Gammes',()=>{S.thTab='g';go('theorie')}],['ch','Accords',()=>{S.thTab='a';go('theorie')}],['ear','Oreille',()=>{S.pc='ear';go('parcours')}],['wo','Scènes',()=>{S.mapTab='scenes';go('map')}]];
 function openArtistAt(name,sec){go('morceaux');openArtist(name);if(!sec)return;setTimeout(()=>{const h=$$('#artistView .wk-h').find(x=>!x.closest('details')&&x.textContent.trim().startsWith(sec));const hd=document.querySelector('header'),nav=$('#aNav');if(h)window.scrollTo({top:h.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:60)-(nav?nav.offsetHeight:0)-8,behavior:'smooth'})},80)}
 function renderHome(){if(!store.get('onb',0)&&!window.PUBH_SHOWN&&!czMeaningful()&&$('#modal').hidden)setTimeout(onbOpen,350);const X=xpCalc(),V=lvl(X.xp),st=streak(),T=curTun(),favs=artistsList().filter(a=>a.a.follow===true),last=store.get('last',null),hr=new Date().getHours();
@@ -2392,20 +2644,26 @@ function renderHome(){if(!store.get('onb',0)&&!window.PUBH_SHOWN&&!czMeaningful(
   const pool=favs.map(a=>a.k).filter(k=>PLAY[k]).concat(Object.keys(PLAY)).filter((x,i,arr)=>arr.indexOf(x)===i),dk=pool[doy%pool.length],dA=CATBY[dk]?CATBY[dk].name:(S.artists[dk]||{}).name||dk,dP=PLAY[dk],dSc=dP.sc[doy%dP.sc.length],dKn=disp(nname(bestSpell(dP.tonic,scaleById(dSc[0]))[0])),dT=(INST.g6.s.find(x=>x[0]===dP.tun)||[])[1];
   const G=S.goals.filter(g=>!g.done).sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9')))[0],gDone=G?G.steps.filter(x=>x.done).length:0,gNext=G?G.steps.find(x=>!x.done):null;
   const src=favs.length?favs.map(a=>a.k):Object.keys(CATFULL),t=today(),news=[];src.forEach(k=>{const F=CATFULL[k];if(F&&F.news)F.news.filter(n=>n.d>=t).forEach(n=>news.push(Object.assign({k,a:F.name||(CATBY[k]||{}).name||k},n)))});news.sort((x,y)=>x.d.localeCompare(y.d));
+  const DC={T,X,V,st,G,E:EXOS[doy%EXOS.length],scale:dKn+' '+scaleById(dSc[0]).n,ncty:Object.keys(wmCounts()).length};
   $('#homeBody').innerHTML=`<div class="hhero"><div style="min-width:0"><h2 class="hhi">${esc(hi)}</h2><p class="small mute" style="margin:4px 0 0">Niveau ${V.L} · ${X.xp} XP${st?' · '+st+' jour'+(st>1?'s':'')+' d’affilée':''}</p></div><button class="hme" id="hMe" aria-label="Mon parcours">${S.me.img?`<img alt="" src="${esc(S.me.img)}">`:esc((S.me.name||'?').trim().slice(0,1).toUpperCase()||'?')}</button></div>
   <button class="hsearch" id="hSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Un groupe, un style, un accord, une gamme…</span></button>
   ${installH()}
+  <div class="dash"><div class="dmain">
   ${lastH}
+  <div class="hsec row sp"><span>Tableau de bord</span><button class="btn ghost hcust" id="hCust">Personnaliser</button></div>
+  <div class="dtiles">${dtList().map(id=>{const t=DTILES.find(x=>x[0]===id);let s='';try{s=t[2](DC)}catch(e){}return `<button class="dt" data-dt="${id}"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true">${HICO[id]||''}</svg></span><span class="dl"><b>${esc(t[1])}</b><span>${esc(s||'')}</span></span></button>`}).join('')}${dtList().length<4?`<button class="dt add" id="hCust2">+ Ajouter un outil</button>`:''}</div>
   ${(()=>{const E=EXOS[doy%EXOS.length];return `<div class="hsec">Session du jour</div><button class="card hrow" id="hSes"><span class="hl-ic"><span class="thumb" style="width:44px;height:44px;font-size:13px;background:var(--ink);color:var(--bg);border-color:var(--ink)">${E.b}</span></span><span><span class="small mute">${esc(E.k)} · ${E.b} BPM</span><b>${esc(E.t)}</b><span class="small mute">+ une progression d’accords et un morceau au hasard</span></span><span class="hgo">→</span></button>`})()}
-  <div class="hsec">Outils</div><div class="htools">${HTOOLS.map((x,i)=>`<button data-tool="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${HICO[x[0]]}</svg><span>${x[1]}</span></button>`).join('')}</div>
-  <p class="small mute" style="margin:8px 2px 0">Accordage actif : <b style="color:var(--ink)">${esc(T.n)}</b> · touche le badge en haut pour changer.</p>
   <div class="hsec">Défi du jour</div><button class="card hdefi" id="hDefi"><span class="small mute">Joue à la manière de</span><b>${esc(dA)}</b><span>${esc(dKn+' · '+scaleById(dSc[0]).n)}${dT?' · '+esc(dT):''}</span><span class="small mute">${esc(dSc[1])}</span><span class="hbtn">Lancer le défi →</span></button>
-  ${(()=>{const wk=Math.floor((Date.now()/864e5+3)/7),F=FEAT[(wk+(S.featOff||0))%FEAT.length];return `<div class="hsec row sp"><span>Groupe à découvrir</span><button class="btn ghost" id="hFeatN" style="min-height:32px;font-size:13px">↻ Un autre</button></div><div class="card hfeat"><div class="row" style="gap:14px;flex-wrap:nowrap;align-items:flex-start">${thumb(F.n,64)}<div style="min-width:0"><div class="small mute">${flagH(F.c,12)}${esc(F.c)} · ${esc(F.g)}</div><b style="font:700 21px Outfit,sans-serif">${esc(F.n)}</b><p style="margin:6px 0 0">${esc(F.w)}</p><p class="small" style="margin:8px 0 0"><span class="mute">Album pour commencer : </span><b>${esc(F.a)}</b></p></div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" id="hFeat" data-n="${esc(F.n)}">Voir la fiche</button><a class="btn" href="${esc('https://www.youtube.com/results?search_query='+encodeURIComponent(F.n+' '+F.a.replace(/\s*\(\d{4}\)$/,'')))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">▶ Écouter l’album</a></div></div>`})()}
   ${G?`<div class="hsec">Objectif en cours</div><div class="card hgoal"><div class="row sp" style="flex-wrap:nowrap;gap:10px"><b>${esc(G.title)}</b><span class="small mute">${gDone}/${G.steps.length}</span></div><div class="xpbar" style="margin:10px 0"><i style="width:${G.steps.length?Math.round(gDone/G.steps.length*100):0}%"></i></div>${gNext?`<label class="row" style="gap:10px;flex-wrap:nowrap"><input type="checkbox" id="hStep" style="width:20px;height:20px;accent-color:var(--ink)"><span>Prochaine étape : ${esc(gNext.t)}</span></label>`:''}</div>`:`<div class="hsec">Objectif</div><button class="card hrow" id="hGoal"><span><b>Fixe-toi un objectif</b><span class="small mute">Un album à apprendre, une technique, un morceau…</span></span><span class="hgo">→</span></button>`}
+  </div><div class="dside">
+  ${(()=>{const wk=Math.floor((Date.now()/864e5+3)/7),F=FEAT[(wk+(S.featOff||0))%FEAT.length];return `<div class="hsec row sp"><span>Groupe à découvrir</span><button class="btn ghost" id="hFeatN" style="min-height:32px;font-size:13px">↻ Un autre</button></div><div class="card hfeat"><div class="row" style="gap:14px;flex-wrap:nowrap;align-items:flex-start">${thumb(F.n,64)}<div style="min-width:0"><div class="small mute">${flagH(F.c,12)}${esc(F.c)} · ${esc(F.g)}</div><b style="font:700 21px Outfit,sans-serif">${esc(F.n)}</b><p style="margin:6px 0 0">${esc(F.w)}</p><p class="small" style="margin:8px 0 0"><span class="mute">Album pour commencer : </span><b>${esc(F.a)}</b></p></div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" id="hFeat" data-n="${esc(F.n)}">Voir la fiche</button><a class="btn" href="${esc('https://www.youtube.com/results?search_query='+encodeURIComponent(F.n+' '+F.a.replace(/\s*\(\d{4}\)$/,'')))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">▶ Écouter l’album</a></div></div>`})()}
   <div class="hsec">${favs.length?'Mes groupes':'Découvrir'}</div>${favs.length?`<div class="hfav drag">${favs.slice(0,16).map(a=>`<button data-fa="${esc(a.name)}">${thumb(a.name,72)}<span>${esc(a.name)}</span></button>`).join('')}<button data-fa=""><span class="thumb" style="width:72px;height:72px;font-size:26px">+</span><span>Catalogue</span></button></div>`:`<button class="card hrow" id="hCat"><span><b>Explore le catalogue</b><span class="small mute">${CAT.length} artistes, dont ${Object.keys(CATFULL).length} fiches complètes. Ajoute tes groupes en favoris.</span></span><span class="hgo">→</span></button>`}
   ${news.length?`<div class="hsec">${favs.length?'Actu de mes groupes':'Actu'}</div><div class="card"><div class="tl">${news.slice(0,4).map(n=>`<div><div class="row sp"><b style="font-size:14px">${esc(n.a)}</b><span class="small mute">${esc(frDate(n.d))}</span></div><p style="margin:4px 0 0">${esc(n.t)}</p></div>`).join('')}</div></div>`:''}
-  <div class="hsec">Conseil du jour</div><div class="card"><p style="margin:0">${esc(TIPS[doy%TIPS.length])}</p></div>`;
+  <div class="hsec">Conseil du jour</div><div class="card"><p style="margin:0">${esc(TIPS[doy%TIPS.length])}</p></div>
+  </div></div>`;
   $('#homeBody').onclick=e=>{const t=e.target.closest('[data-tool]');if(t){HTOOLS[+t.dataset.tool][2]();return}
+    const dt=e.target.closest('[data-dt]');if(dt){const x=DTILES.find(y=>y[0]===dt.dataset.dt);if(x)x[3]();return}
+    if(e.target.closest('#hCust,#hCust2')){dtCustom();return}
     if(e.target.closest('[data-last]')&&last){if(last.t==='a')openArtistAt(last.n);else if(last.t==='s'){go('morceaux');openSong(last.id)}else{go('morceaux');openAlbum(last.k,last.n)}return}
     const f=e.target.closest('[data-fa]');if(f){if(f.dataset.fa)openArtistAt(f.dataset.fa);else{S.mtab='a';S.atab='cat';go('morceaux');closeSongViews()}return}
     if(e.target.closest('#hDefi')){openArtistAt(dA,'Jouer');return}
@@ -2646,6 +2904,7 @@ const PUBH=/^#u=/.test(location.hash)?profDecode(location.hash.slice(3)):null;
 renderInst();renderTip();renderList();renderBeats();setBpm(met.bpm);
 if(PUBH){window.PUBH_SHOWN=1;go('studio');openPubProfile(PUBH)}else go(AUTHH?'parcours':(location.hash.slice(1)||'accueil'));
 window.CZ_READY=true;
+setTimeout(mediaLoad,400);
 }
 </script>
 </body>
