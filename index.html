@@ -207,6 +207,51 @@ nav.tabs .in{display:flex;width:100%;max-width:600px}
 nav.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;font-size:11.5px;padding:0;font-weight:600;color:var(--mute);border-radius:12px}
 nav.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button.on{color:var(--acc)}
+/* ---------- Sorties & événements ---------- */
+.so-banner .btn{flex:none}
+.so-rep{border:0;background:none;color:var(--mute);font-size:16px;min-height:36px;padding:0 6px;margin-left:auto}
+.so-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--mute);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.so-day{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.so-ev{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.so-d{flex:none;width:56px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:6px 0;background:var(--bg)}
+.so-d b{display:block;font:700 24px/1 Outfit,sans-serif}.so-d span{display:block;font-size:12px;font-weight:600;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.so-d.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}.so-d.now span{color:inherit;opacity:.75}
+.so-b{flex:1;min-width:0}.so-b h3{margin:2px 0 4px;font:700 18px/1.25 Outfit,sans-serif}
+.so-meta{font-size:14px;color:var(--mute)}.so-meta button{border:0;background:none;padding:0;font:inherit;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.so-bands{font-size:15px;margin:2px 0 6px}.so-bands button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.so-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.so-tag-y{background:var(--ink)!important;color:var(--bg)!important}
+.so-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.so-act .btn{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.so-act .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.so-poster{width:72px;height:96px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line)}
+.so-why{font-size:13px;color:var(--mute);margin-top:2px}
+.so-foryou{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,78%);gap:10px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;margin-bottom:4px}
+.so-foryou .card{padding:12px;cursor:pointer}
+.so-map{height:min(62vh,520px);border-radius:18px;border:1px solid var(--line);overflow:hidden;background:var(--line);z-index:0}
+.so-map .leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .so-map .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.85) contrast(.9)}}
+:root[data-theme=dark] .so-map .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.85) contrast(.9)}
+.so-pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);background:#111}
+.so-pin.p1{background:#6b6b6b}.so-pin.p2{background:#fff;border-color:#111}.so-pin.p3{background:#c9c9c9;border-color:#888}
+.so-pin.me{background:#fff;border:5px solid #111;width:16px;height:16px}
+.so-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 2px 4px}.so-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #111}
+.so-map .leaflet-popup-content-wrapper,.so-map .leaflet-popup-tip{background:var(--card);color:var(--ink);border-radius:14px}
+.so-map .leaflet-popup-content{margin:12px 14px;font:14px/1.45 Inter,sans-serif}
+.so-map .leaflet-popup-content button{margin-top:8px;min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.so-map a{color:var(--ink)}
+.so-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+@media(max-width:520px){.so-two{grid-template-columns:1fr}}
+.so-two .card h3{margin:0 0 6px;font:700 17px Outfit,sans-serif}.so-two ul{margin:0;padding-left:18px;font-size:14px}.so-two li{margin:3px 0}
+.so-two .card.pro{background:var(--ink);color:var(--bg);border-color:var(--ink)}.so-two .card.pro .mute{color:inherit;opacity:.7}
+.so-st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.so-st.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.so-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.so-row:first-child{border-top:0}
+.so-row .so-b{font-size:14px}.so-row .ib{width:38px;height:38px;font-size:15px}
+.so-form .g2 label{margin-top:10px}
+.so-empty{text-align:center;padding:26px 18px}.so-empty svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
+.so-empty h3{margin:8px 0 4px;font:700 20px Outfit,sans-serif}
+.so-form input[type=date],.so-form input[type=time],.so-form input[type=url],.so-form input[type=email]{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;color:var(--ink);font-family:inherit}
+.so-check{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-weight:500;margin:10px 0 0}
 .view[hidden]{display:none}
 </style>
 <header><div class="in"><button class="home" id="homeBtn" aria-label="Accueil"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.5c-1.7 0-8.2-9.2-9.1-14C2.2 4.6 6.4 1.5 12 1.5s9.8 3.1 9.1 7c-.9 4.8-7.4 14-9.1 14z" fill="currentColor"/><path d="M5.6 5.9h12.8L8.3 15.9h7.4" stroke="var(--bg)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>COUTEAU <b>ZIK</b></h1></button><button class="ib gsb" id="gsBtn" aria-label="Rechercher"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="badge" id="badge"></button><button class="ib" id="setBtn" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div></header>
@@ -725,6 +770,15 @@ audio{width:100%;margin-top:10px}
   <div id="ear-g" hidden></div>
 </section>
 
+<!-- ============ SORTIES & ÉVÉNEMENTS ============ -->
+<section class="view" id="v-sorties" hidden>
+  <div class="row sp"><h2>Sorties</h2><button class="btn" id="soAddTop" hidden>+ Concert</button></div>
+  <p class="small mute" style="margin:-4px 0 12px">Les concerts publiés par les salles, bars, festivals et organisateurs.</p>
+  <div class="seg" id="soSeg" style="margin-bottom:12px"><button data-t="list" class="on">Agenda</button><button data-t="map">Carte</button><button data-t="pro">Espace pro</button></div>
+  <div id="soBody"></div>
+</section>
+
+
 </main>
 
 <nav class="tabs" aria-label="Sections"><div class="in">
@@ -733,6 +787,7 @@ audio{width:100%;margin-top:10px}
   <button data-v="theorie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg>Théorie</button>
   <button data-v="map"><svg viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/></svg>Map</button>
   <button data-v="morceaux"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 4.8l3.8-1 3.2 15.4-3.8 1z" transform="translate(-2 .4)"/></svg>Biblio</button>
+  <button data-v="sorties"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sorties</button>
   <button data-v="parcours"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/><path d="M17.5 3.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></svg>Moi</button>
 </div></nav>
 
@@ -1584,8 +1639,8 @@ function voicing(c){const sh=chordShape(npc(c.r),c.q);if(sh)return sh.f.map((v,i
 function strum(c,when=0){voicing(c).forEach((m,i)=>pluck(m,when+i*0.03,0.4))}
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','studio','theorie','map','morceaux','parcours'];
-function go(v){if(v==='accorder')S.st='tun';if(v==='metronome')S.st='met';v={accorder:'studio',metronome:'studio',oreille:'studio',styles:'map'}[v]||v;if(!VIEWS.includes(v))v='accueil';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v&&!AUTH_PENDING)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='theorie')renderTheory();if(v==='studio')stShow(S.st||'tun');if(v==='map')renderMap();if(v==='parcours')renderParcours();if(v==='accueil')renderHome()}
+const VIEWS=['accueil','studio','theorie','map','morceaux','sorties','parcours'];
+function go(v){if(v==='accorder')S.st='tun';if(v==='metronome')S.st='met';v={accorder:'studio',metronome:'studio',oreille:'studio',styles:'map'}[v]||v;if(!VIEWS.includes(v))v='accueil';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v&&!AUTH_PENDING)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(v==='theorie')renderTheory();if(v==='studio')stShow(S.st||'tun');if(v==='map')renderMap();if(v==='parcours')renderParcours();if(v==='sorties')renderSorties();if(v==='accueil')renderHome()}
 $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 window.addEventListener('hashchange',()=>{if(!AUTH_PENDING)go(location.hash.slice(1))});
 function badge(){const T=curTun();$('#badge').textContent=T.n;$('#badge').title=INST[S.inst].n+' · '+T.n}
@@ -2730,7 +2785,7 @@ Ne donne jamais de paroles. Si tu n'es pas sûr d'une info, ne l'invente pas. Si
    ========================================================= */
 const CZ={cfg:window.CZ_CONFIG||{},sb:null,user:null,applying:false,pushT:null,state:'',filled:{}};
 CZ.on=!!(CZ.cfg.supabaseUrl&&CZ.cfg.supabaseKey);
-const SYNC=['songs','artists','me','portrait','goals','log','port','ear','gear','melody','notation','a4','inst','tun','custom','tagCol','snd','bpm','sig','scale','tonic','atab','gview','groot','htiles'];
+const SYNC=['songs','artists','me','portrait','goals','log','port','ear','gear','melody','notation','a4','inst','tun','custom','tagCol','snd','bpm','sig','scale','tonic','atab','gview','groot','htiles','going'];
 const SYNC_DATA=['songs','artists','me','goals','log','port','gear'];
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function czStatus(t){CZ.state=t;const el=$('#czState');if(el)el.textContent=t;const c=$('#czChip');if(c)c.textContent=CZ.user?'☁ '+t:'Se connecter';const b=$('#setBtn');if(b){b.dataset.sync=!CZ.user?'':/chec|Hors/.test(t)?'err':/attente|Synchronisation/.test(t)?'wait':'ok';b.title=CZ.user?'Compte : '+t:'Réglages'}}
@@ -2781,13 +2836,13 @@ function bindAccount(){const pf=$('#czP');if(pf){let mode='in';pf.querySelectorA
 $('#setBtn').onclick=()=>{setTimeout(()=>{if($('#stOnb'))$('#stOnb').onclick=()=>{closeModal();onbOpen()};if($('#stInst'))$('#stInst').onclick=()=>{closeModal();doInstall()}},0);openModal(`<div class="mhead"><h3>Réglages</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
   <label>Notation</label><div class="seg" id="stN"><button data-n="en" class="${S.notation==='en'?'on':''}">C D E F G A B</button><button data-n="fr" class="${S.notation==='fr'?'on':''}">Do Ré Mi Fa…</button></div>
   <label>Diapason (La 4)</label><div class="row" style="flex-wrap:nowrap"><button class="ib" id="a4M">−</button><output id="a4V" style="flex:1;text-align:center;font:600 22px Outfit,sans-serif">${S.a4} Hz</output><button class="ib" id="a4P">+</button></div>
-  <label>Compte</label><div id="czBox">${accountHTML()}</div>
+  <label>Compte</label><div id="czBox">${accountHTML()}</div>${CZ.user?'<div id="soAcct"></div>':''}
   <label>Application</label><div class="row" style="gap:8px">${INSTALL.ev||INSTALL.ios?'<button class="btn" id="stInst">⤓ Installer sur cet appareil</button>':''}<button class="btn" id="stOnb">Refaire l’accueil de bienvenue</button></div><p class="hint" style="margin:6px 0 0">${navigator.onLine?'En ligne':'Hors ligne'} · l’accordeur, le métronome, la théorie, tes morceaux et les fiches déjà vues marchent sans réseau.</p>
   <label>Couleurs des étiquettes (genres, statuts)</label><div class="seg" id="stC"><button data-c="c" class="${S.tagCol==='c'?'on':''}">Couleurs douces</button><button data-c="m" class="${S.tagCol==='m'?'on':''}">Noir & blanc</button></div>
   <label>Sauvegarde complète (biblio, artistes, parcours)</label><div class="row"><button class="btn" id="bkC">Copier la sauvegarde</button><button class="btn" id="bkR">Restaurer…</button></div><div id="bkBox"></div>
   <label>Confidentialité</label><p class="small" style="margin:0">Sans compte, tout reste dans ton navigateur. Avec un compte, tes données (morceaux, fiches, parcours, photos) sont stockées sur un serveur européen pour être synchronisées, et ne sont ni vendues ni partagées. <a href="confidentialite.html" target="_blank" rel="noopener" style="color:var(--ink)">Politique de confidentialité</a></p>
   <label>Accordeur, dictaphone et micro</label><p class="small" style="margin:0">Dans l'aperçu Claude, le micro est bloqué par sécurité. Pour l'accordeur et le dictaphone, ouvre le fichier HTML de l'app hébergé en HTTPS (Netlify Drop ou GitHub Pages, gratuits), ou directement dans Chrome sur ordinateur. Tout le reste fonctionne ici.</p>`);
-  bindAccount();
+  bindAccount();soAcct();
   $('#stC').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tagCol=b.dataset.c;store.set('tagCol',S.tagCol);$$('#stC button').forEach(x=>x.classList.toggle('on',x===b));refreshAll()};
   $('#stN').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.notation=b.dataset.n;store.set('notation',S.notation);$$('#stN button').forEach(x=>x.classList.toggle('on',x===b));refreshAll()};
   const a4=d=>{S.a4=Math.max(415,Math.min(466,S.a4+d));store.set('a4',S.a4);$('#a4V').textContent=S.a4+' Hz'};$('#a4M').onclick=()=>a4(-1);$('#a4P').onclick=()=>a4(1);
@@ -2814,7 +2869,7 @@ function refreshAll(){renderInst();renderTheory();renderList();if(S.curAl&&!$('#
 
 /* ---------- ACCUEIL ---------- */
 const HICO={pt:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/>',ent:'<path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/>',cor:'<path d="M6 3v18M10 3v18M14 3v18M18 3v18"/><path d="M4 7h16" stroke-dasharray="1 2"/>',wo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',tun:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/>',met:'<path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/>',kb:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v9M12 5v14M16 5v9"/>',dic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',sc:'<path d="M4 18c3-8 5-12 8-12s5 4 8 12"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="6" r="1.3" fill="currentColor"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/>',ch:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M13 3v18M5 9h14M5 15h14"/><circle cx="11" cy="12" r="1.4" fill="currentColor"/>',ci:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/>',ear:'<path d="M7 10a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 10a2 2 0 1 1 4 0"/>'};
-Object.assign(HICO,{st:'<circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/>',cat:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3.2 15.4-3.8 1z"/>',song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',jr:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'});
+Object.assign(HICO,{so:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',st:'<circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="12" cy="18.5" r="2.5"/><path d="M6 8v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12.5V16"/>',cat:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 3.2 15.4-3.8 1z"/>',song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',jr:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'});
 /* tableau de bord de l'accueil : tuiles vivantes, personnalisables */
 const DTILES=[
  ['tun','Accordeur',c=>c.T.n,()=>{S.st='tun';go('studio')}],
@@ -2834,6 +2889,7 @@ const DTILES=[
  ['goal','Objectifs',c=>c.G?c.G.title:'Aucun en cours',()=>{S.pc='obj';go('parcours')}],
  ['jr','Pratique',c=>c.st?c.st+' jour'+(c.st>1?'s':'')+' d’affilée':'Ton journal de pratique',()=>{S.pc='journal';go('parcours')}],
  ['pt','Portrait musical',()=>ptValid(S.ptr)?PTP[ptCode(S.ptr.s)][0]:'Quel musicien es-tu ?',()=>{S.pc='portrait';go('parcours')}],
+ ['so','Sorties',()=>SO.loaded&&SO.ev.length?SO.ev.length+' concert'+(SO.ev.length>1?'s':'')+' à venir':'Concerts et événements',()=>go('sorties')],
  ['me','Mon espace',c=>'Niveau '+c.V.L+' · '+c.X.xp+' XP',()=>{S.pc='profil';go('parcours')}]];
 const DT_DEF=['tun','met','ent','sc','ch','wo','cat','song'];
 function dtList(){const v=store.get('htiles',null);return (Array.isArray(v)?v:DT_DEF).filter(id=>DTILES.some(t=>t[0]===id))}
@@ -3284,6 +3340,257 @@ async function doInstall(){if(INSTALL.ev){INSTALL.ev.prompt();const r=await INST
 addEventListener('offline',()=>{document.body.classList.add('offline');toast('Hors ligne : l’accordeur, le métronome, la théorie et tes morceaux restent disponibles')});
 addEventListener('online',()=>{document.body.classList.remove('offline');toast('De retour en ligne');czFlush()});
 if(!navigator.onLine)document.body.classList.add('offline');
+
+/* =========================================================
+   SORTIES & ÉVÉNEMENTS · comptes public et pro
+   Un compte pro = un compte qui a une page de lieu validée (table venues).
+   Les concerts (table events) sont publiés par les pros et lus par tout le monde.
+   ========================================================= */
+const SO={tab:'list',when:'all',free:false,near:false,going:false,style:'',q:'',ev:[],venues:[],loaded:false,loading:null,err:'',uid:null,demo:false,mine:null,mineEv:[],admin:false,pos:null,map:null};
+S.going=store.get('going',{});
+(function(){const lim=Date.now()-36*3600e3;let ch=false;Object.keys(S.going).forEach(k=>{const g=S.going[k];if(!g||!g.d||new Date(g.d).getTime()<lim){delete S.going[k];ch=true}});if(ch)store.set('going',S.going)})();
+const SO_KIND={salle:'Salle de concert',bar:'Bar concert',festival:'Festival',asso:'Association',orga:'Organisateur'};
+const SO_ICO={pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z" transform="translate(0 -1)"/><path d="M14 5v14" stroke-dasharray="2 2"/>'};
+const soIco=(k,s)=>`<svg viewBox="0 0 24 24" style="width:${s||18}px;height:${s||18}px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px">${SO_ICO[k]}</svg>`;
+const soDay=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+const soF=(d,o)=>new Date(d).toLocaleString('fr-FR',o);
+const soList=s=>String(s||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean).slice(0,20);
+const soKm=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const soInCat=n=>{const k=akey(n);return CATBY[k]||(S.artists[k]&&S.artists[k].name)?k:''};
+
+/* --- données de démonstration : clairement marquées « exemple fictif » --- */
+function soDemo(){const at=(dd,h,m)=>{const d=new Date();d.setDate(d.getDate()+dd);d.setHours(h,m||0,0,0);return d.toISOString()};
+  const V=[{id:'dv1',kind:'salle',name:'La Cave à Riffs (exemple)',city:'Lyon',address:'Exemple, Lyon',lat:45.7597,lng:4.8422,styles:['Metalcore','Hardcore'],capacity:350,about:'Salle fictive pour montrer à quoi ressemblera une page de lieu.'},
+    {id:'dv2',kind:'bar',name:'Le Larsen (exemple)',city:'Paris',address:'Exemple, Paris',lat:48.8606,lng:2.3770,styles:['Rock','Metal'],capacity:120,about:'Bar concert fictif : jams, scènes ouvertes, groupes locaux.'},
+    {id:'dv3',kind:'festival',name:'Fest des Ombres (exemple)',city:'Nantes',address:'Exemple, Nantes',lat:47.2184,lng:-1.5536,styles:['Metal','Deathcore'],capacity:5000,about:'Festival fictif.'},
+    {id:'dv4',kind:'asso',name:'Asso Décibels (exemple)',city:'Bordeaux',address:'Exemple, Bordeaux',lat:44.8378,lng:-0.5792,styles:['Punk','Hardcore'],about:'Association fictive.'}];
+  const E=[['de1','dv1','Soirée metalcore 2000s',at(0,20,30),['August Burns Red','Nocturne Alley'],['Metalcore'],18],
+    ['de2','dv2','Jam du jeudi',at(1,21),[],['Rock','Metal'],0],
+    ['de3','dv2','Scène ouverte : groupes locaux',at(3,20),['Les Cendres','Hollow Pulse'],['Metal'],5],
+    ['de4','dv3','Fest des Ombres, jour 1',at(9,16),['Gojira','Architects','Les Cendres'],['Metal','Metalcore'],45],
+    ['de5','dv4','Punk-HxC Night',at(5,19,30),['Rise Against','Quiet Riot Kids'],['Punk','Hardcore'],10],
+    ['de6','dv1','Release party : premier EP',at(16,20),['Nocturne Alley'],['Metalcore'],8]];
+  const by={};V.forEach(v=>{v.status='approved';by[v.id]=v});
+  return {venues:V,ev:E.map(x=>({id:x[0],venue_id:x[1],title:x[2],starts_at:x[3],bands:x[4],styles:x[5],price:x[6],demo:1,venue:by[x[1]]})).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))}}
+
+async function soWaitSb(){for(let i=0;i<50&&CZ.on&&!CZ.sb;i++)await new Promise(r=>setTimeout(r,150));return CZ.sb}
+function soLoad(){if(SO.loading)return SO.loading;SO.loading=(async()=>{SO.err='';const sb=await soWaitSb();const uid=CZ.user&&CZ.user.id||'';
+  try{if(sb){const since=new Date(Date.now()-6*3600e3).toISOString();
+      const [ev,vn]=await Promise.all([sb.from('events').select('*').gte('starts_at',since).order('starts_at').limit(500),sb.from('venues').select('id,kind,name,city,address,lat,lng,styles,capacity,website,contact,about,status')]);
+      if(ev.error||vn.error)throw ev.error||vn.error;
+      SO.venues=(vn.data||[]).filter(v=>v.status==='approved');const by={};SO.venues.forEach(v=>by[v.id]=v);
+      SO.ev=(ev.data||[]).filter(e=>by[e.venue_id]).map(e=>Object.assign(e,{venue:by[e.venue_id]}));
+      SO.mine=null;SO.mineEv=[];SO.admin=false;
+      if(uid){const [m,a]=await Promise.all([sb.from('venues').select('*').eq('owner',uid).maybeSingle(),sb.rpc('is_admin')]);SO.mine=m.data||null;SO.admin=a.data===true;
+        if(SO.mine){const r=await sb.from('events').select('*').eq('venue_id',SO.mine.id).order('starts_at',{ascending:false}).limit(200);SO.mineEv=r.data||[]}}}
+  }catch(e){console.warn('Sorties',e);SO.err=/relation|does not exist|schema cache/i.test(e.message||'')?'tables':'net'}
+  SO.uid=uid;SO.loaded=true;SO.loading=null})();return SO.loading}
+function soData(){return SO.demo?soDemo():{venues:SO.venues,ev:SO.ev}}
+
+/* --- recommandations « pour toi » : groupes suivis, portrait musical, styles du profil --- */
+function soCtx(){const fol=new Set(artistsList().filter(a=>a.a.follow===true).map(a=>a.k)),sty=new Set((S.me.styles||[]).map(akey)),pb=new Set();
+  try{if(typeof ptValid==='function'&&ptValid(S.ptr)){ptBands(S.ptr.s,25).forEach(b=>pb.add(akey(b.name)));ptStyles(S.ptr.s,4).forEach(s=>sty.add(akey(s)))}}catch(e){}return {fol,sty,pb}}
+function soWhy(e,c){const w=[];let s=0;(e.bands||[]).forEach(b=>{const k=akey(b);if(c.fol.has(k)){s+=3;w.push('Tu suis '+b)}else if(c.pb.has(k)){s+=2;w.push(b+' est proche de ton portrait')}});
+  const st=(e.styles||[]).concat(...(e.bands||[]).map(b=>(CATBY[akey(b)]||{}).genres||[])).find(x=>c.sty.has(akey(x)));if(st){s+=1;if(!w.length)w.push('Ton style : '+st)}return {s,w}}
+
+function soFilter(L){const now=new Date(),t0=soDay(now),dow=now.getDay(),off=dow===0?-2:dow===6?-1:5-dow,fri=t0+off*864e5,mon=fri+3*864e5,q=akey(SO.q);
+  return L.filter(e=>{const t=new Date(e.starts_at).getTime(),v=e.venue||{};
+    if(SO.when==='tonight'&&soDay(t)!==t0)return false;
+    if(SO.when==='week'&&!(t>=Math.max(fri,t0)&&t<mon))return false;
+    if(SO.when==='month'&&t>t0+31*864e5)return false;
+    if(SO.free&&!(e.price!=null&&+e.price===0))return false;
+    if(SO.going&&!S.going[e.id])return false;
+    if(SO.style&&!(e.styles||[]).some(x=>akey(x)===SO.style))return false;
+    if(SO.near&&SO.pos&&!(v.lat!=null&&soKm(SO.pos,v)<=50))return false;
+    if(q&&!akey([e.title,v.name,v.city,(e.bands||[]).join(' '),(e.styles||[]).join(' ')].join(' ')).includes(q))return false;
+    return true})}
+
+function soPrice(e){return e.price==null||e.price===''?'':(+e.price===0?'Gratuit':(+e.price).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €')}
+function soBands(L){return (L||[]).map(b=>soInCat(b)?`<button data-so-art="${esc(b)}" title="Voir la fiche">${esc(b)}</button>`:esc(b)).join(' · ')}
+function soCard(e,c){const d=new Date(e.starts_at),v=e.venue||{},today=soDay(d)===soDay(new Date()),go=!!S.going[e.id],why=c?soWhy(e,c):{w:[]},km=SO.pos&&v.lat!=null?Math.round(soKm(SO.pos,v)):null,pr=soPrice(e);
+  return `<div class="card so-ev" data-so-id="${esc(e.id)}"><div class="so-d${today?' now':''}"><b>${d.getDate()}</b><span>${esc(soF(d,{month:'short'}).replace('.',''))}</span></div>
+  <div class="so-b"><div class="so-meta">${esc(soF(d,{weekday:'short',hour:'2-digit',minute:'2-digit'}))} · <button data-so-venue="${esc(v.id)}">${esc(v.name||'Lieu')}</button> · ${esc(v.city||'')}${km!=null?' · à '+km+' km':''}</div>
+  <h3>${esc(e.title)}</h3>${(e.bands||[]).length?`<div class="so-bands">${soBands(e.bands)}</div>`:''}
+  <div class="so-tags">${e.demo?'<span class="tag">Exemple fictif</span>':''}${why.w.length?'<span class="tag so-tag-y">Pour toi</span>':''}${pr?`<span class="tag">${esc(pr)}</span>`:''}${(e.styles||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+  ${why.w.length?`<div class="so-why">${esc(why.w.slice(0,2).join(' · '))}</div>`:''}${e.about?`<p class="small" style="margin:6px 0 0">${esc(e.about)}</p>`:''}
+  <div class="so-act"><button class="btn${go?' on':''}" data-so-go="${esc(e.id)}">${go?'✓ J’y vais':'J’y vais'}</button><button class="btn" data-so-ics="${esc(e.id)}">${soIco('cal',16)} Calendrier</button>${okUrl(e.ticket_url)?`<a class="btn" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)" href="${esc(e.ticket_url)}" target="_blank" rel="noopener">${soIco('tix',16)} Billets</a>`:''}<button class="so-rep" data-so-rep="event:${esc(e.id)}" title="Signaler ce concert" aria-label="Signaler ce concert">⚑</button></div></div>
+  ${okUrl(e.poster_url)?`<img class="so-poster" src="${esc(e.poster_url)}" alt="Affiche" loading="lazy">`:''}</div>`}
+
+function soFiltersHTML(all){const sty=[...new Set(all.flatMap(e=>e.styles||[]))].sort((a,b)=>a.localeCompare(b,'fr')),ng=Object.keys(S.going).length;
+  const ch=(k,v,t)=>`<button class="chip${SO[k]===v?' on':''}" data-so-f="${k}" data-v="${v}">${t}</button>`;
+  return `<input type="search" id="soQ" placeholder="Ville, salle, groupe, style" value="${esc(SO.q)}" style="margin-bottom:10px">
+  <div class="chips" id="soF">${ch('when','all','Tout')}${ch('when','tonight','Ce soir')}${ch('when','week','Ce week-end')}${ch('when','month','Ce mois')}${ch('free',true,'Gratuit')}${ch('near',true,soIco('pin',15)+' Près de moi')}${ng?ch('going',true,'J’y vais ('+ng+')'):''}
+  ${sty.length?`<select id="soStyle" style="width:auto;min-height:40px;border-radius:999px;padding:0 12px;font-size:14px"><option value="">Tous les styles</option>${sty.map(s=>`<option value="${esc(akey(s))}" ${SO.style===akey(s)?'selected':''}>${esc(s)}</option>`).join('')}</select>`:''}</div>`}
+
+function soBanner(){return SO.demo?`<div class="so-banner"><span><b>Aperçu</b> : ces lieux et concerts sont des exemples fictifs, pour voir à quoi ressemblera la section.</span><button class="btn" data-so-demo="0" style="min-height:36px">Quitter</button></div>`:''}
+function soEmptyHTML(){const why=SO.err==='tables'?'La base n’a pas encore les tables des sorties (voir SETUP.md, étape 8).':SO.err==='net'?'Impossible de joindre le serveur pour le moment.':!CZ.on?'Les sorties s’affichent sur le site en ligne, une fois les comptes configurés.':'Aucun lieu n’a encore publié de date. Les salles, bars et organisateurs peuvent créer leur compte pro gratuitement.';
+  return `<div class="card so-empty"><svg viewBox="0 0 24 24">${SO_ICO.tix}</svg><h3>Pas encore de concert à l’affiche</h3><p class="small mute" style="margin:0 0 14px">${esc(why)}</p><div class="row" style="justify-content:center"><button class="btn pri" data-so-demo="1">Voir un aperçu</button><button class="btn" data-so-tab="pro">Je suis un lieu ou un orga</button></div></div>`}
+
+function renderSorties(){const B=$('#soBody');if(!B)return;$$('#soSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===SO.tab));
+  const uid=CZ.user&&CZ.user.id||'';if(!SO.loaded||SO.uid!==uid){B.innerHTML='<p class="hint">Chargement des concerts…</p>';soLoad().then(()=>{if(!$('#v-sorties').hidden)renderSorties()});return}
+  $('#soAddTop').hidden=!(SO.mine&&SO.mine.status==='approved');
+  if(SO.tab==='pro'){soRenderPro(B);return}
+  const D=soData();if(!D.ev.length&&!D.venues.length){B.innerHTML=soEmptyHTML();soMapStop();return}
+  const L=soFilter(D.ev);let h=soBanner()+soFiltersHTML(D.ev);
+  if(SO.tab==='map'){B.innerHTML=h+`<div id="soMap" class="so-map"></div><div class="so-leg"><span><i style="background:#111"></i>Ce soir</span><span><i style="background:#6b6b6b"></i>Cette semaine</span><span><i style="background:#fff"></i>Plus tard</span><span><i style="background:#c9c9c9;border-color:#888"></i>Pas de date</span></div><p class="hint" id="soMapH"></p>`;soBind();soMapDraw(D,L);return}
+  soMapStop();const c=soCtx(),fy=L.map(e=>({e,r:soWhy(e,c)})).filter(x=>x.r.s>0).sort((a,b)=>b.r.s-a.r.s||new Date(a.e.starts_at)-new Date(b.e.starts_at)).slice(0,6);
+  if(fy.length)h+=`<div class="so-day">Pour toi</div><div class="so-foryou drag">${fy.map(x=>`<div class="card" data-so-jump="${esc(x.e.id)}"><div class="small mute">${esc(soF(x.e.starts_at,{weekday:'short',day:'numeric',month:'short'}))} · ${esc(x.e.venue.city||'')}</div><b style="display:block;margin:2px 0">${esc(x.e.title)}</b><div class="so-why">${esc(x.r.w[0]||'')}</div></div>`).join('')}</div>`;
+  if(!L.length)h+='<p class="hint">Aucun concert ne correspond à ces filtres.</p>';
+  let last=null;const t0=soDay(new Date());L.forEach(e=>{const dd=soDay(e.starts_at);if(dd!==last){last=dd;const lab=dd===t0?'Ce soir':dd===t0+864e5?'Demain':soF(e.starts_at,{weekday:'long',day:'numeric',month:'long'});h+=`<div class="so-day">${esc(lab)}</div>`}h+=soCard(e,c)});
+  if(!SO.demo&&CZ.on&&!SO.mine)h+=`<p class="hint" style="text-align:center;margin-top:18px">Tu organises des concerts ? <button class="lnk" data-so-tab="pro" style="padding:0">Crée ton compte pro</button></p>`;
+  B.innerHTML=h;soBind()}
+
+function soBind(){const q=$('#soQ');if(q)q.oninput=()=>{SO.q=q.value;clearTimeout(soBind.t);soBind.t=setTimeout(()=>{renderSorties();const n=$('#soQ');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
+  const st=$('#soStyle');if(st)st.onchange=()=>{SO.style=st.value;renderSorties()}}
+
+function soNear(){if(SO.near){SO.near=false;renderSorties();return}if(!navigator.geolocation){toast('Localisation indisponible sur cet appareil');return}
+  toast('Recherche de ta position…');navigator.geolocation.getCurrentPosition(p=>{SO.pos={lat:p.coords.latitude,lng:p.coords.longitude};SO.near=true;renderSorties()},()=>toast('Position refusée : autorise la localisation pour ce site'),{maximumAge:6e5,timeout:12000})}
+
+/* --- carte (Leaflet + OpenStreetMap, sans clé) --- */
+let SO_LF=null;
+function soLeaflet(){if(window.L&&window.L.map)return Promise.resolve();if(SO_LF)return SO_LF;
+  const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+  SO_LF=loadScript('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js').catch(e=>{SO_LF=null;throw e});return SO_LF}
+function soMapStop(){if(SO.map){try{SO.map.remove()}catch(e){}SO.map=null}}
+async function soMapDraw(D,L){soMapStop();try{await soLeaflet()}catch(e){const h=$('#soMapH');if(h)h.textContent='La carte n’a pas pu se charger (hors ligne ?). L’agenda reste disponible.';return}
+  const el=$('#soMap');if(!el||SO.tab!=='map')return;const M=window.L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:true});SO.map=M;
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(M);
+  const now=Date.now(),t0=soDay(now),byV={};L.forEach(e=>{(byV[e.venue_id]=byV[e.venue_id]||[]).push(e)});const pts=[];
+  D.venues.forEach(v=>{if(v.lat==null||v.lng==null)return;const E=(byV[v.id]||[]).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)),f=E[0];
+    if(!f&&(SO.when!=='all'||SO.free||SO.going||SO.style||SO.q))return;
+    const t=f?new Date(f.starts_at).getTime():0,cls=!f?'p3':soDay(t)===t0?'':t<t0+7*864e5?'p1':'p2';
+    const ic=window.L.divIcon({className:'',html:`<div class="so-pin ${cls}"></div>`,iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-10]});
+    const html=`<b>${esc(v.name)}</b><br><span style="opacity:.7">${esc(SO_KIND[v.kind]||'')} · ${esc(v.city)}</span>${E.slice(0,3).map(e=>`<div style="margin-top:6px"><b>${esc(soF(e.starts_at,{day:'numeric',month:'short'}))}</b> · ${esc(e.title)}</div>`).join('')||'<div style="margin-top:6px;opacity:.7">Pas de date annoncée</div>'}${E.length>3?`<div style="opacity:.7">+ ${E.length-3} autre${E.length>4?'s':''}</div>`:''}<br><button data-so-venue="${esc(v.id)}">Voir le lieu</button>`;
+    window.L.marker([v.lat,v.lng],{icon:ic,title:v.name}).addTo(M).bindPopup(html);pts.push([v.lat,v.lng])});
+  if(SO.pos){window.L.marker([SO.pos.lat,SO.pos.lng],{icon:window.L.divIcon({className:'',html:'<div class="so-pin me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),title:'Toi'}).addTo(M);pts.push([SO.pos.lat,SO.pos.lng])}
+  if(pts.length>1)M.fitBounds(pts,{padding:[30,30],maxZoom:13});else if(pts.length)M.setView(pts[0],12);else M.setView([46.6,2.4],5);
+  const h=$('#soMapH');if(h)h.textContent=pts.length?L.length+' concert'+(L.length>1?'s':'')+' sur la carte · touche un point pour voir la programmation.':'Aucun lieu à afficher pour ces filtres.';
+  setTimeout(()=>{try{M.invalidateSize()}catch(e){}},120)}
+
+/* --- page d'un lieu --- */
+function soVenue(id){const D=soData(),v=D.venues.find(x=>x.id===id)||(SO.mine&&SO.mine.id===id?SO.mine:null);if(!v)return;const E=D.ev.filter(e=>e.venue_id===id),c=soCtx();
+  openModal(`<div class="mhead"><h3>${esc(v.name)}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
+  <div class="so-tags"><span class="tag so-tag-y">${esc(SO_KIND[v.kind]||'Lieu')}</span>${v.demo||String(v.id).startsWith('dv')?'<span class="tag">Exemple fictif</span>':''}${v.capacity?`<span class="tag">${esc(v.capacity)} places</span>`:''}${(v.styles||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+  <p class="small" style="margin:8px 0">${soIco('pin',16)} ${esc([v.address,v.city].filter(Boolean).join(', '))}${v.lat!=null?` · <a href="https://www.openstreetmap.org/?mlat=${+v.lat}&mlon=${+v.lng}#map=17/${+v.lat}/${+v.lng}" target="_blank" rel="noopener" style="color:var(--ink)">Itinéraire</a>`:''}</p>
+  ${v.about?`<p style="margin:8px 0">${esc(v.about)}</p>`:''}${okUrl(v.website)||v.contact?`<p class="small">${okUrl(v.website)?`<a href="${esc(v.website)}" target="_blank" rel="noopener" style="color:var(--ink)">Site web</a>`:''}${okUrl(v.website)&&v.contact?' · ':''}${v.contact?esc(v.contact):''}</p>`:''}
+  <label>Prochaines dates</label><div id="soVE">${E.length?E.map(e=>soCard(e,c)).join(''):'<p class="small mute" style="margin:0">Pas de date annoncée pour le moment.</p>'}</div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" data-so-rep="venue:${esc(v.id)}">Signaler ce lieu</button></div>`);
+  $('#mBox').onclick=soClick}
+
+/* --- actions --- */
+function soFind(id){return soData().ev.find(e=>e.id===id)||SO.mineEv.find(e=>e.id===id)}
+function soIcs(e){const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),v=e.venue||{},end=e.ends_at||new Date(new Date(e.starts_at).getTime()+3*3600e3).toISOString(),tx=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//COUTEAU ZIK//Sorties//FR','BEGIN:VEVENT','UID:'+e.id+'@couteau-zik','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(e.starts_at),'DTEND:'+f(end),'SUMMARY:'+tx(e.title),'LOCATION:'+tx([v.name,v.address,v.city].filter(Boolean).join(', ')),'DESCRIPTION:'+tx([(e.bands||[]).join(', '),soPrice(e),e.ticket_url].filter(Boolean).join('\n')),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=(e.title||'concert').replace(/[^\wÀ-ÿ-]+/g,'_').slice(0,40)+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function soGoing(id,btn){const e=soFind(id);if(!e)return;if(S.going[id])delete S.going[id];else S.going[id]={t:e.title,d:e.starts_at,v:(e.venue||{}).name||''};store.set('going',S.going);const on=!!S.going[id];
+  $$(`[data-so-go="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',on);b.textContent=on?'✓ J’y vais':'J’y vais'});toast(on?'Ajouté à tes sorties':'Retiré de tes sorties')}
+function soReport(kind,id){if(String(id).startsWith('d')&&SO.demo){toast('C’est un exemple fictif');return}if(!CZ.user){toast('Connecte-toi pour signaler');return}
+  openModal(`<div class="mhead"><h3>Signaler ${kind==='venue'?'ce lieu':'ce concert'}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div><p class="small mute" style="margin-top:0">Fausse information, contenu choquant, arnaque… Ton signalement est lu par l’équipe, jamais par le lieu.</p><textarea id="soRepT" maxlength="500" style="min-height:110px" placeholder="Explique en quelques mots"></textarea><button class="btn pri" id="soRepOk" style="margin-top:10px;width:100%">Envoyer le signalement</button>`);
+  $('#soRepOk').onclick=async()=>{const r=$('#soRepT').value.trim();if(r.length<2){toast('Ajoute une raison');return}const {error}=await CZ.sb.from('reports').insert({target_kind:kind,target_id:id,reason:r});closeModal();toast(error?'Échec de l’envoi':'Merci, c’est signalé')}}
+function soClick(e){const t=e.target.closest('[data-so-go],[data-so-ics],[data-so-rep],[data-so-venue],[data-so-art],[data-so-demo],[data-so-tab],[data-so-f],[data-so-jump]');if(!t)return;
+  if(t.dataset.soGo){soGoing(t.dataset.soGo);return}
+  if(t.dataset.soIcs){const ev=soFind(t.dataset.soIcs);if(ev)soIcs(ev);return}
+  if(t.dataset.soRep){const [k,id]=t.dataset.soRep.split(':');soReport(k,id);return}
+  if(t.dataset.soVenue){soVenue(t.dataset.soVenue);return}
+  if(t.dataset.soArt){closeModal();openArtistAt(t.dataset.soArt);return}
+  if(t.dataset.soDemo){SO.demo=t.dataset.soDemo==='1';if(SO.demo&&SO.tab==='pro')SO.tab='list';renderSorties();return}
+  if(t.dataset.soTab){SO.tab=t.dataset.soTab;closeModal();renderSorties();window.scrollTo(0,0);return}
+  if(t.dataset.soJump){const c=$(`#soBody .so-ev[data-so-id="${CSS.escape(t.dataset.soJump)}"]`);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.animate([{outline:'2px solid var(--ink)'},{outline:'2px solid transparent'}],{duration:1400})}return}
+  if(t.dataset.soF){const k=t.dataset.soF;if(k==='near'){soNear();return}if(k==='when')SO.when=t.dataset.v;else SO[k]=!SO[k];renderSorties()}}
+
+/* --- espace pro --- */
+function soStatusHTML(v){return !v?'<span class="so-st">Compte public</span>':v.status==='approved'?'<span class="so-st ok">✓ Compte pro validé</span>':v.status==='rejected'?'<span class="so-st">Demande pro refusée</span>':'<span class="so-st">Compte pro en attente de validation</span>'}
+function soRenderPro(B){soMapStop();let h='';
+  if(!CZ.on||!CZ.sb){B.innerHTML=`<div class="card" style="margin-bottom:10px"><p class="small" style="margin:0">Les comptes pro fonctionnent sur le site en ligne, une fois la base configurée.</p></div>`+soTwoHTML();return}
+  if(SO.err==='tables'){B.innerHTML=`<div class="card" style="margin-bottom:10px"><p class="small" style="margin:0">La base n’a pas encore les tables des comptes pro. Lance <code>supabase/sorties.sql</code> dans Supabase (voir SETUP.md, étape 8).</p></div>`+soTwoHTML();return}
+  if(!CZ.user){B.innerHTML=soTwoHTML()+`<div class="card"><b>Connecte-toi d’abord</b><p class="small mute" style="margin:4px 0 10px">Un compte pro, c’est ton compte habituel avec en plus la page de ton lieu. Crée un compte ou connecte-toi, puis reviens ici.</p><button class="btn pri" id="soLogin">Se connecter</button></div>`;$('#soLogin').onclick=()=>$('#setBtn').click();return}
+  const v=SO.mine;
+  if(!v){h=soTwoHTML()+`<div class="card"><b>Tu programmes des concerts ?</b><p class="small mute" style="margin:4px 0 10px">Salle, bar, festival, association ou organisateur : crée la page de ton lieu. Après une vérification rapide (pour éviter les faux lieux), tu pourras publier tes dates, qui apparaîtront dans l’agenda et sur la carte.</p><button class="btn pri" id="soAsk">Demander un compte pro</button></div>`}
+  else{h=`<div class="card"><div class="row sp"><div style="min-width:0"><div class="small mute">${esc(SO_KIND[v.kind]||'')} · ${esc(v.city)}</div><b style="font:700 20px Outfit,sans-serif">${esc(v.name)}</b></div>${soStatusHTML(v)}</div>
+    ${v.status==='pending'?'<p class="small mute" style="margin:8px 0 0">Ta demande est en cours de vérification. Tu pourras publier tes dates dès qu’elle sera validée.</p>':v.status==='rejected'?'<p class="small mute" style="margin:8px 0 0">Ta demande n’a pas été validée. Corrige les informations de ta page et renvoie-la.</p>':''}
+    ${v.lat==null?'<p class="small" style="margin:8px 0 0">⚠ Position introuvable : ton lieu n’apparaît pas sur la carte. Vérifie l’adresse.</p>':''}
+    <div class="row" style="margin-top:10px"><button class="btn" id="soEditV">${v.status==='rejected'?'Corriger et renvoyer':'Modifier ma page'}</button>${v.status==='approved'?`<button class="btn" data-so-venue="${esc(v.id)}">Voir ma page publique</button>`:''}</div></div>`;
+    if(v.status==='approved'){const now=Date.now(),up=SO.mineEv.filter(e=>new Date(e.starts_at).getTime()>=now-6*3600e3).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)),past=SO.mineEv.filter(e=>!up.includes(e));
+      h+=`<div class="row sp" style="margin-top:20px"><h2 style="margin:0">Mon agenda</h2><button class="btn pri" id="soAdd">+ Concert</button></div>
+      <div class="card" style="margin-top:10px">${up.length?up.map(soProRow).join(''):'<p class="small mute" style="margin:0">Aucune date à venir. Ajoute ton premier concert : il apparaîtra tout de suite dans l’agenda et sur la carte.</p>'}</div>
+      ${past.length?`<details style="margin-top:10px"><summary class="small mute" style="cursor:pointer;padding:6px 0">Dates passées (${past.length})</summary><div class="card">${past.map(soProRow).join('')}</div></details>`:''}
+      <p class="hint">Astuce : « Dupliquer » recopie une date une semaine plus tard, pratique pour les jams et scènes ouvertes récurrentes.</p>`}}
+  if(SO.admin)h+=`<h2 style="margin-top:26px">Administration</h2><div id="soAdm"><p class="hint">Chargement…</p></div>`;
+  B.innerHTML=h;
+  if($('#soAsk'))$('#soAsk').onclick=()=>soVenueForm(null);if($('#soEditV'))$('#soEditV').onclick=()=>soVenueForm(v);if($('#soAdd'))$('#soAdd').onclick=()=>soEventForm(null);
+  B.querySelectorAll('[data-so-ed]').forEach(b=>b.onclick=()=>soEventForm(SO.mineEv.find(e=>e.id===b.dataset.soEd)));
+  B.querySelectorAll('[data-so-dup]').forEach(b=>b.onclick=()=>soEventForm(SO.mineEv.find(e=>e.id===b.dataset.soDup),true));
+  B.querySelectorAll('[data-so-del]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Sûr ?';b.style.width='auto';return}const {error}=await CZ.sb.from('events').delete().eq('id',b.dataset.soDel);toast(error?'Suppression impossible':'Concert supprimé');await soReload()});
+  if(SO.admin)soAdmin()}
+function soTwoHTML(){return `<div class="so-two"><div class="card"><h3>Compte public</h3><p class="small mute" style="margin:0 0 6px">Musiciens et fans</p><ul><li>Profil et portrait musical</li><li>Agenda et carte des concerts</li><li>« J’y vais » et ajout au calendrier</li><li>Recommandations selon tes goûts</li></ul></div>
+  <div class="card pro"><h3>Compte pro</h3><p class="small mute" style="margin:0 0 6px">Salles, bars, festivals, assos, organisateurs</p><ul><li>Page du lieu : adresse, jauge, styles</li><li>Agenda de concerts, dates récurrentes</li><li>Point sur la carte des sorties</li><li>Gratuit, validé à la main</li></ul></div></div>`}
+function soProRow(e){const d=new Date(e.starts_at);return `<div class="so-row"><div class="so-d" style="width:48px"><b style="font-size:20px">${d.getDate()}</b><span>${esc(soF(d,{month:'short'}).replace('.',''))}</span></div><div class="so-b" style="min-width:0"><b>${esc(e.title)}</b><div class="small mute">${esc(soF(d,{weekday:'short',hour:'2-digit',minute:'2-digit'}))}${(e.bands||[]).length?' · '+esc(e.bands.join(', ')):''}${soPrice(e)?' · '+esc(soPrice(e)):''}</div></div>
+  <button class="ib" data-so-ed="${esc(e.id)}" title="Modifier" aria-label="Modifier">✎</button><button class="ib" data-so-dup="${esc(e.id)}" title="Dupliquer une semaine plus tard" aria-label="Dupliquer">⧉</button><button class="ib" data-so-del="${esc(e.id)}" title="Supprimer" aria-label="Supprimer">✕</button></div>`}
+async function soReload(){SO.loaded=false;await soLoad();if(!$('#v-sorties').hidden)renderSorties()}
+
+async function soGeo(q){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=fr&q='+encodeURIComponent(q));const j=await r.json();if(j&&j[0])return {lat:+j[0].lat,lng:+j[0].lon}}catch(e){}return null}
+function soVenueForm(v){const x=v||{kind:'salle',styles:[]};
+  openModal(`<div class="mhead"><h3>${v?'Ma page pro':'Demande de compte pro'}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
+  <form id="soVF" class="so-form"><label>Type</label><select id="soVk">${Object.keys(SO_KIND).map(k=>`<option value="${k}" ${x.kind===k?'selected':''}>${SO_KIND[k]}</option>`).join('')}</select>
+  <label>Nom du lieu ou de l’organisation *</label><input type="text" id="soVn" required minlength="2" maxlength="120" value="${esc(x.name||'')}">
+  <div class="g2"><div><label>Ville *</label><input type="text" id="soVc" required maxlength="80" value="${esc(x.city||'')}"></div><div><label>Jauge</label><input type="number" id="soVj" min="0" max="200000" inputmode="numeric" value="${esc(x.capacity||'')}"></div></div>
+  <label>Adresse</label><input type="text" id="soVa" maxlength="200" value="${esc(x.address||'')}" placeholder="Numéro et rue (sert à placer le lieu sur la carte)">
+  <label>Styles programmés</label><input type="text" id="soVs" value="${esc((x.styles||[]).join(', '))}" placeholder="Metal, Punk, Rock…">
+  <label>Site web ou réseau</label><input type="url" id="soVw" value="${esc(x.website||'')}" placeholder="https://">
+  <label>Contact public</label><input type="text" id="soVt" maxlength="160" value="${esc(x.contact||'')}" placeholder="E-mail ou téléphone de booking (visible par tous)">
+  <label>Présentation</label><textarea id="soVp" maxlength="2000" style="min-height:90px">${esc(x.about||'')}</textarea>
+  <button class="btn pri" style="width:100%;margin-top:14px">${v?'Enregistrer':'Envoyer ma demande'}</button><p class="hint" id="soVM">${v?'':'Ta page sera visible par tous une fois validée. Tu peux la modifier à tout moment.'}</p>
+  ${v?'<button type="button" class="btn ghost small" id="soVdel" style="margin-top:6px;min-height:36px">Supprimer ma page pro et mes concerts</button>':''}</form>`);
+  $('#soVF').onsubmit=async e=>{e.preventDefault();const M=$('#soVM'),w=$('#soVw').value.trim();if(w&&!okUrl(w)){M.textContent='Le lien doit commencer par https://';return}
+    const row={kind:$('#soVk').value,name:$('#soVn').value.trim(),city:$('#soVc').value.trim(),address:$('#soVa').value.trim()||null,styles:soList($('#soVs').value),capacity:$('#soVj').value?Math.round(+$('#soVj').value):null,website:w||null,contact:$('#soVt').value.trim()||null,about:$('#soVp').value.trim()||null};
+    M.textContent='Recherche de l’adresse sur la carte…';const moved=!v||v.address!==row.address||v.city!==row.city||v.lat==null;
+    if(moved){const g=(row.address&&await soGeo(row.address+', '+row.city))||await soGeo(row.city);row.lat=g?g.lat:null;row.lng=g?g.lng:null}
+    M.textContent='Enregistrement…';const r=v?await CZ.sb.from('venues').update(row).eq('id',v.id):await CZ.sb.from('venues').insert(row);
+    if(r.error){M.textContent='Erreur : '+(/duplicate|unique/i.test(r.error.message)?'tu as déjà une page pro.':r.error.message);return}
+    closeModal();toast(v?'Page enregistrée':'Demande envoyée : tu seras validé très vite');await soReload()};
+  if($('#soVdel'))$('#soVdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer : tout supprimer définitivement';return}const {error}=await CZ.sb.from('venues').delete().eq('id',v.id);closeModal();toast(error?'Suppression impossible':'Page pro supprimée');await soReload()}}
+
+function soEventForm(ev,dup){if(!SO.mine||SO.mine.status!=='approved')return;const x=ev||{bands:[],styles:SO.mine.styles||[]};
+  let d=ev?new Date(ev.starts_at):(()=>{const t=new Date();t.setDate(t.getDate()+7);t.setHours(20,30,0,0);return t})();if(dup)d=new Date(d.getTime()+7*864e5);
+  const p2=n=>String(n).padStart(2,'0'),dv=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),tv=p2(d.getHours())+':'+p2(d.getMinutes()),free=ev&&+ev.price===0&&ev.price!=null;
+  openModal(`<div class="mhead"><h3>${ev&&!dup?'Modifier le concert':dup?'Dupliquer le concert':'Nouveau concert'}</h3><button class="ib" data-close aria-label="Fermer">✕</button></div>
+  <form id="soEF" class="so-form"><label>Titre *</label><input type="text" id="soEt" required minlength="2" maxlength="140" value="${esc(x.title||'')}" placeholder="Soirée metalcore, Jam du jeudi…">
+  <div class="g2"><div><label>Date *</label><input type="date" id="soEd" required value="${dv}"></div><div><label>Heure *</label><input type="time" id="soEh" required value="${tv}"></div></div>
+  <label>Groupes à l’affiche</label><input type="text" id="soEb" value="${esc((x.bands||[]).join(', '))}" placeholder="Séparés par des virgules"><p class="hint" id="soEbH" style="margin-top:4px"></p>
+  <label>Styles</label><input type="text" id="soEs" value="${esc((x.styles||[]).join(', '))}" placeholder="Metalcore, Hardcore…">
+  <div class="g2"><div><label>Prix (€)</label><input type="number" id="soEp" min="0" step="0.5" inputmode="decimal" value="${ev&&ev.price!=null&&!free?esc(ev.price):''}" ${free?'disabled':''}></div><div><label>&nbsp;</label><label class="so-check"><input type="checkbox" id="soEf" ${free?'checked':''}> Entrée gratuite</label></div></div>
+  <label>Lien billetterie</label><input type="url" id="soEl" value="${esc(x.ticket_url||'')}" placeholder="https://">
+  <label>Affiche (lien d’image)</label><input type="url" id="soEi" value="${esc(x.poster_url||'')}" placeholder="https://…jpg">
+  <label>Infos</label><textarea id="soEa" maxlength="2000" style="min-height:80px" placeholder="Ouverture des portes, âge minimum, accès…">${esc(x.about||'')}</textarea>
+  <button class="btn pri" style="width:100%;margin-top:14px">${ev&&!dup?'Enregistrer':'Publier'}</button><p class="hint" id="soEM"></p></form>`);
+  const hint=()=>{const L=soList($('#soEb').value),k=L.filter(soInCat);$('#soEbH').textContent=k.length?'Reliés à leur fiche du catalogue : '+k.join(', '):L.length?'Les groupes du catalogue seront reliés à leur fiche.':''};hint();$('#soEb').oninput=hint;
+  $('#soEf').onchange=()=>{$('#soEp').disabled=$('#soEf').checked};
+  $('#soEF').onsubmit=async e=>{e.preventDefault();const M=$('#soEM'),l=$('#soEl').value.trim(),i=$('#soEi').value.trim();if((l&&!okUrl(l))||(i&&!okUrl(i))){M.textContent='Les liens doivent commencer par https://';return}
+    const when=new Date($('#soEd').value+'T'+$('#soEh').value);if(isNaN(when)){M.textContent='Date ou heure invalide.';return}
+    const row={venue_id:SO.mine.id,title:$('#soEt').value.trim(),starts_at:when.toISOString(),bands:soList($('#soEb').value),styles:soList($('#soEs').value),price:$('#soEf').checked?0:($('#soEp').value===''?null:Math.max(0,+$('#soEp').value)),ticket_url:l||null,poster_url:i||null,about:$('#soEa').value.trim()||null};
+    M.textContent='Enregistrement…';const r=ev&&!dup?await CZ.sb.from('events').update(row).eq('id',ev.id):await CZ.sb.from('events').insert(row);
+    if(r.error){M.textContent='Erreur : '+r.error.message;return}closeModal();toast(ev&&!dup?'Concert modifié':'Concert publié ✓');await soReload()}}
+
+async function soAdmin(){const box=$('#soAdm');if(!box)return;const [p,r]=await Promise.all([CZ.sb.from('venues').select('*').neq('status','approved').order('created_at'),CZ.sb.from('reports').select('*').order('created_at',{ascending:false}).limit(50)]);
+  const P=(p.data||[]).filter(v=>v.status==='pending'),R=r.data||[];
+  box.innerHTML=`<label>Demandes pro à valider (${P.length})</label><div class="card">${P.length?P.map(v=>`<div class="so-row"><div class="so-b" style="min-width:0"><b>${esc(v.name)}</b><div class="small mute">${esc(SO_KIND[v.kind]||'')} · ${esc([v.address,v.city].filter(Boolean).join(', '))}${v.website?' · '+esc(v.website):''}${v.contact?' · '+esc(v.contact):''}</div>${v.about?`<div class="small">${esc(v.about)}</div>`:''}</div><button class="btn pri" data-adm-ok="${esc(v.id)}" style="min-height:36px">Valider</button><button class="btn" data-adm-no="${esc(v.id)}" style="min-height:36px">Refuser</button></div>`).join(''):'<p class="small mute" style="margin:0">Aucune demande en attente.</p>'}</div>
+  <label>Signalements (${R.length})</label><div class="card">${R.length?R.map(x=>{const e=x.target_kind==='event'?SO.ev.find(y=>y.id===x.target_id):null,v=x.target_kind==='venue'?SO.venues.find(y=>y.id===x.target_id):null;return `<div class="so-row"><div class="so-b" style="min-width:0"><b>${x.target_kind==='event'?'Concert':'Lieu'} : ${esc(e?e.title+' ('+e.venue.name+')':v?v.name:'introuvable ou passé')}</b><div class="small">${esc(x.reason)}</div><div class="small mute">${esc(soF(x.created_at,{dateStyle:'short',timeStyle:'short'}))}</div></div>${e?`<button class="btn" data-adm-delev="${esc(e.id)}" style="min-height:36px">Retirer le concert</button>`:''}${v?`<button class="btn" data-adm-no="${esc(v.id)}" style="min-height:36px">Suspendre le lieu</button>`:''}<button class="btn ghost" data-adm-cl="${x.id}" style="min-height:36px">Classer</button></div>`}).join(''):'<p class="small mute" style="margin:0">Aucun signalement.</p>'}</div>`;
+  box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;let q=null;
+    if(b.dataset.admOk)q=CZ.sb.from('venues').update({status:'approved'}).eq('id',b.dataset.admOk);
+    else if(b.dataset.admNo)q=CZ.sb.from('venues').update({status:'rejected'}).eq('id',b.dataset.admNo);
+    else if(b.dataset.admDelev)q=CZ.sb.from('events').delete().eq('id',b.dataset.admDelev);
+    else if(b.dataset.admCl)q=CZ.sb.from('reports').delete().eq('id',+b.dataset.admCl);
+    if(!q)return;b.disabled=true;const {error}=await q;toast(error?'Action impossible : '+error.message:'Fait ✓');await soReload()}}
+
+/* type de compte affiché dans Réglages › Compte */
+async function soAcct(){const el=$('#soAcct');if(!el||!CZ.user)return;await soLoad();if(!$('#soAcct'))return;
+  $('#soAcct').innerHTML=SO.err?'':`<div class="row" style="margin-top:8px">${soStatusHTML(SO.mine)}${SO.admin?'<span class="so-st">Admin</span>':''}<button class="lnk small" id="soAcctGo" style="padding:0">${SO.mine?'Ouvrir mon espace pro':'Passer en compte pro'}</button></div>`;
+  const b=$('#soAcctGo');if(b)b.onclick=()=>{closeModal();SO.tab='pro';go('sorties')}}
+
+$('#soSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;SO.tab=b.dataset.t;renderSorties()};
+$('#soBody').addEventListener('click',soClick);
+$('#soAddTop').onclick=()=>soEventForm(null);
+
 /* ---------- démarrage ---------- */
 czInit();
 const PUBH=/^#u=/.test(location.hash)?profDecode(location.hash.slice(3)):null;

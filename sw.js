@@ -22,9 +22,10 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  // Données vivantes : jamais en cache (compte, lecteur, recherches en ligne)
+  // Données vivantes : jamais en cache (compte, lecteur, recherches en ligne, fonds de carte des sorties)
   if (u.hostname.endsWith('supabase.co') || u.hostname === 'api.deezer.com' || u.hostname.endsWith('wikipedia.org') ||
-      (u.hostname === 'www.theaudiodb.com' && u.pathname.includes('/api/')) || u.hostname === 'widget.deezer.com') return;
+      (u.hostname === 'www.theaudiodb.com' && u.pathname.includes('/api/')) || u.hostname === 'widget.deezer.com' ||
+      u.hostname.endsWith('openstreetmap.org')) return;
 
   // Le site lui-même : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
   if (u.origin === self.location.origin) {
