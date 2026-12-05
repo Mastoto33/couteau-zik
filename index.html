@@ -3054,7 +3054,7 @@ const CO_SUBS=[[2,'Croches'],[3,'Triolets'],[4,'Doubles'],[6,'Sextolets']];
 /* styles : 16 pas par mesure (12 en shuffle). K kick, S caisse claire (g = ghost), H charley (o = ouvert, c = crash), G guitare (O ouvert, m étouffé), B basse */
 const CO_STY={
  mc:{n:'Metalcore 2000s',bpm:[90,140,200],spb:4,st:16,pr:[[0,'5'],[8,'5'],[3,'5'],[10,'5']],sc:['min','hmin'],
-  K:'x.x.x.x.x.x.x.x.',S:'....x.......x...',H:'x.x.x.x.x.x.x.x.',G:'O.mmm.mmO.mmm.mm',B:'x.x.x.x.x.x.x.x.',d:'Rythmique galopante, double pédale en croches, à la As I Lay Dying.'},
+  K:'x.x.x.x.x.x.x.x.',S:'....x.......x...',H:'b.r.b.r.b.r.b.r.',G:'O.mmm.mmO.mmm.mm',B:'x.x.x.x.x.x.x.x.',d:'Rythmique galopante, double pédale en croches, à la As I Lay Dying.'},
  bd:{n:'Breakdown',bpm:[70,120,160],spb:4,st:16,pr:[[0,'5'],[0,'5'],[1,'5'],[0,'5']],sc:['phr','min'],
   K:'x..x..x.x..x.x..',S:'........x.......',H:'c...x...c...x...',G:'m..m..m.O..m.m..',B:'x..x..x.x..x.x..',d:'Demi-tempo, chugs synchronisés avec la grosse caisse. Pour bosser la précision main droite.'},
  rk:{n:'Rock',bpm:[90,120,160],spb:4,st:16,pr:[[0,'5'],[10,'5'],[5,'5'],[0,'5']],sc:['pmin','mix'],
@@ -3063,6 +3063,8 @@ const CO_STY={
   K:'x.....x.....',S:'...x.....x..',H:'x.xx.xx.xx.x',G:'shuffle',B:'walk',d:'12 mesures en shuffle (croches ternaires). La base de toute impro.'},
  fk:{n:'Funk',bpm:[80,100,120],spb:4,st:16,pr:[[0,'m7'],[0,'m7'],[5,'7'],[5,'7']],sc:['dor','pmin'],
   K:'x..x......x..x..',S:'....x..g.g..x..g',H:'xxxxxxxxxxxxxxxx',G:'..x...x...x.x...',B:'x..x..o...x.x..5',d:'Groove en doubles croches. Idéal pour la main droite en 16e et le placement.'},
+ th:{n:'Thrash',bpm:[140,180,230],spb:2,st:8,pr:[[0,'5'],[1,'5'],[0,'5'],[3,'5']],sc:['phr','min'],
+  K:'x.x.x.x.',S:'.x.x.x.x',H:'x.x.x.x.',G:'Ommmmmmm',B:'xxxxxxxx',d:'Skank beat à la Slayer/Metallica : aller-retour en croches rapides, endurance main droite.'},
  pp:{n:'Pop',bpm:[80,100,130],spb:4,st:16,pr:[[0,'M'],[7,'M'],[9,'m'],[5,'M']],sc:['maj','pmaj'],
   K:'x.......x.x.....',S:'....x.......x...',H:'x.x.x.x.x.x.x.x.',G:'x...x...x...x...',B:'x...x...x.x.x...',d:'I-V-vi-IV en majeur. Pour travailler mélodie et phrasé.'}};
 const coName=pc=>disp(nname(objOf(((pc%12)+12)%12,[1,3,6,8,10].includes(((pc%12)+12)%12))));
@@ -3071,7 +3073,7 @@ function coDefStyle(){const s=(S.me.styles||[]).join(' ').toLowerCase();return /
 
 /* moteur audio : séquenceur au pas, programmation en avance (Web Audio) */
 const CE={on:false,bpm:90,spb:4,step:0,next:0,timer:null,q:[],raf:0,fn:null,vis:null,bus:null,gin:null,nb:null,wl:null};
-function ceBus(){const c=ac();if(!CE.bus){const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;CE.bus=c.createGain();CE.bus.gain.value=0.8;CE.bus.connect(cp).connect(c.destination);
+function ceBus(){const c=ac();if(!CE.bus){const cp=c.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=3;cp.attack.value=0.01;cp.release.value=0.2;const lm=c.createDynamicsCompressor();lm.threshold.value=-3;lm.knee.value=0;lm.ratio.value=20;lm.attack.value=0.001;lm.release.value=0.08;CE.bus=c.createGain();CE.bus.gain.value=0.5;CE.bus.connect(cp).connect(lm).connect(c.destination);
   const ws=c.createWaveShaper(),cv=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1024-1;cv[i]=Math.tanh(x*28)*0.9}ws.curve=cv;ws.oversample='2x';
   const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;const pk=c.createBiquadFilter();pk.type='peaking';pk.frequency.value=700;pk.gain.value=-5;pk.Q.value=1;
   const og=c.createGain();og.gain.value=0.16;CE.gin=c.createGain();CE.gin.connect(hp).connect(ws).connect(pk).connect(lp).connect(og).connect(CE.bus);
@@ -3079,17 +3081,50 @@ function ceBus(){const c=ac();if(!CE.bus){const cp=c.createDynamicsCompressor();
   return CE.bus}
 function coEnv(g,t,a,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(a,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
 function coNoise(t,d,type,f,vol){const c=ac(),s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=CE.nb;fl.type=type;fl.frequency.value=f;coEnv(g,t,vol,d);s.connect(fl).connect(g).connect(ceBus());s.start(t,Math.random()*0.5);s.stop(t+d+0.02)}
-function coKick(t,v=1){const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.11);coEnv(g,t,0.95*v,0.32);o.connect(g).connect(ceBus());o.start(t);o.stop(t+0.35);coNoise(t,0.012,'highpass',2500,0.25*v)}
-function coSnare(t,v=1){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(160,t+0.08);coEnv(g,t,0.45*v,0.1);o.connect(g).connect(ceBus());o.start(t);o.stop(t+0.12);coNoise(t,0.2,'highpass',1400,0.55*v)}
-function coHat(t,open,v=1){coNoise(t,open?0.28:0.045,'highpass',7500,(open?0.22:0.16)*v)}
-function coCrash(t){coNoise(t,1.4,'highpass',4200,0.3);coNoise(t,0.5,'bandpass',9000,0.15)}
-function coBass(m,t,d,v=1){const c=ac(),f=440*Math.pow(2,(m-69)/12),o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='sine';o.frequency.value=f;o2.frequency.value=f;
+let coKind='hi';
+/* banque de samples réels (CC0) : batterie Virtuosity Drums, guitare Black And Green Guitars, basse Black And Blue Basses */
+const SMP={ok:false,st:'',p:0,b:{},prom:null,amps:{},ohh:null,
+ names:['kick1','kick2','kick3','snare1','snare2','snare3','ghost','rim','hh1','hh2','hh3','hho','hhp','crash1','crash2','ride1','ride2','bell','htom','ltom'].map(x=>'dr_'+x)
+  .concat([40,43,46,49,52,55,58,61,64,67,70,73].map(m=>'gt_o'+m),[40,43,46,49,52,55,58].map(m=>'gt_s'+m),[23,26,29,32,35,38,41].map(m=>'ba_o'+m),[23,26,29,32,35,38,41].map(m=>'ba_s'+m))};
+function smpLoad(onp){if(SMP.prom)return SMP.prom;const c=ac();let done=0;SMP.st='load';
+  const dec=ab=>new Promise((ok,ko)=>{const p=c.decodeAudioData(ab,ok,ko);if(p&&p.then)p.then(ok,ko)});
+  SMP.prom=Promise.all(SMP.names.map(n=>fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(dec).then(buf=>{
+    const d=buf.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));let on=0;while(on<d.length&&Math.abs(d[on])<pk*0.02)on++;
+    SMP.b[n]={buf,off:Math.max(0,on/buf.sampleRate-0.002)};done++;SMP.p=done/SMP.names.length;onp&&onp(SMP.p)})))
+   .then(()=>{SMP.ok=true;SMP.st='ok'}).catch(()=>{SMP.st='err';SMP.prom=null});return SMP.prom}
+function smpPlay(n,t,v=1,rate=1,dur=0,dest,rel=0.06){const S0=SMP.b[n];if(!S0)return null;const c=ac(),s=c.createBufferSource(),g=c.createGain();s.buffer=S0.buf;s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(dest||ceBus());
+  const tt=Math.max(c.currentTime,t);s.start(tt,S0.off);if(dur){g.gain.setValueAtTime(v,tt+dur);g.gain.linearRampToValueAtTime(0.0001,tt+dur+rel);s.stop(tt+dur+rel+0.02)}return g}
+const smpRR=(a)=>a[Math.floor(Math.random()*a.length)];
+const smpHum=v=>v*(0.88+Math.random()*0.17);
+function smpNear(pre,list,m){let b=list[0];list.forEach(x=>{if(Math.abs(x-m)<Math.abs(b-m)||(Math.abs(x-m)===Math.abs(b-m)&&x<b))b=x});return [pre+b,Math.pow(2,(m-b)/12)]}
+const SMP_GO=[40,43,46,49,52,55,58,61,64,67,70,73],SMP_GS=[40,43,46,49,52,55,58],SMP_B=[23,26,29,32,35,38,41];
+/* ampli : boost de médiums, saturation, baffle 4x12 simulé ; deux prises panoramiquées gauche/droite */
+function smpAmp(kind,pan){const k=kind+pan;if(SMP.amps[k])return SMP.amps[k];const c=ac(),hi=kind==='hi';
+  const inp=c.createGain(),hp=c.createBiquadFilter(),ts=c.createBiquadFilter(),ws=c.createWaveShaper(),cv=new Float32Array(4096),drv=hi?38:9;
+  for(let i=0;i<4096;i++){const x=i/2048-1;cv[i]=Math.tanh(x*drv)/Math.tanh(drv)}ws.curve=cv;ws.oversample='4x';
+  hp.type='highpass';hp.frequency.value=hi?140:90;ts.type='peaking';ts.frequency.value=hi?850:700;ts.Q.value=0.8;ts.gain.value=hi?9:4;
+  const c1=c.createBiquadFilter(),c2=c.createBiquadFilter(),c3=c.createBiquadFilter(),c4=c.createBiquadFilter(),pn=c.createStereoPanner?c.createStereoPanner():c.createGain(),og=c.createGain();
+  c1.type='highpass';c1.frequency.value=75;c2.type='peaking';c2.frequency.value=hi?420:500;c2.gain.value=hi?-6:-3;c2.Q.value=1.2;c3.type='peaking';c3.frequency.value=2600;c3.gain.value=hi?3:2;c4.type='lowpass';c4.frequency.value=hi?5200:4800;c4.Q.value=0.9;
+  if(pn.pan)pn.pan.value=pan;og.gain.value=hi?0.32:0.36;inp.connect(hp).connect(ts).connect(ws).connect(c1).connect(c2).connect(c3).connect(c4).connect(og).connect(pn).connect(ceBus());
+  return SMP.amps[k]=inp}
+function smpGtr(m,t,d,mute,iv,kind){const L=smpAmp(kind,-0.75),R=smpAmp(kind,0.75);
+  iv.forEach((i,j)=>{const[n,r]=mute?smpNear('gt_s',SMP_GS,m+i):smpNear('gt_o',SMP_GO,m+i);const v=smpHum(mute?0.9:0.8)*(j?0.8:1);
+    const dd=mute?Math.min(d*0.7,0.12):d,rl=mute?0.03:0.06;smpPlay(n,t,v,r,dd,L,rl);smpPlay(n,t+0.011+Math.random()*0.006,v,r*1.0015,dd,R,rl)})}
+function smpBass(m,t,d,v){const sh=d<0.22,[n,r]=smpNear(sh?'ba_s':'ba_o',SMP_B,m);smpPlay(n,t,smpHum(0.95*v),r,Math.max(d,0.08))}
+function smpClean(ms,t,v,d){ms.forEach((m,i)=>{const[n,r]=smpNear('gt_o',SMP_GO,m);smpPlay(n,t+i*0.009,smpHum(v*2.6),r,d||0)})}
+function smpHat(t,kind,v){if(SMP.ohh&&kind!=='hho'){const g=SMP.ohh;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0.0001,t,0.02)}catch(e){}SMP.ohh=null}
+  const n=kind==='x'?smpRR(['dr_hh1','dr_hh2','dr_hh3']):'dr_'+kind,g=smpPlay(n,t,smpHum(v*(kind==='x'?0.42:0.45)));if(kind==='hho')SMP.ohh=g}
+function coKick(t,v=1){if(SMP.ok){smpPlay(smpRR(['dr_kick1','dr_kick2','dr_kick3']),t,smpHum(0.95*v));return}const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.11);coEnv(g,t,0.95*v,0.32);o.connect(g).connect(ceBus());o.start(t);o.stop(t+0.35);coNoise(t,0.012,'highpass',2500,0.25*v)}
+function coSnare(t,v=1){if(SMP.ok){v<0.5?smpPlay('dr_ghost',t,smpHum(0.3)):smpPlay(smpRR(['dr_snare1','dr_snare2','dr_snare3']),t,smpHum(0.85*v));return}const c=ac(),o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(160,t+0.08);coEnv(g,t,0.45*v,0.1);o.connect(g).connect(ceBus());o.start(t);o.stop(t+0.12);coNoise(t,0.2,'highpass',1400,0.55*v)}
+function coHat(t,open,v=1){if(SMP.ok){smpHat(t,open?'hho':'x',v);return}coNoise(t,open?0.28:0.045,'highpass',7500,(open?0.22:0.16)*v)}
+function coCrash(t){if(SMP.ok){smpPlay(smpRR(['dr_crash1','dr_crash2']),t,smpHum(0.6));return}coNoise(t,1.4,'highpass',4200,0.3);coNoise(t,0.5,'bandpass',9000,0.15)}
+function coBass(m,t,d,v=1){if(SMP.ok){smpBass(m,t,d,v);return}const c=ac(),f=440*Math.pow(2,(m-69)/12),o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='sine';o.frequency.value=f;o2.frequency.value=f;
   lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(260,t+d);lp.Q.value=2;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.42*v,t+0.006);g.gain.setValueAtTime(0.42*v,t+d*0.8);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
   o.connect(lp);o2.connect(lp);lp.connect(g).connect(ceBus());[o,o2].forEach(x=>{x.start(t);x.stop(t+d+0.02)})}
-function coGtr(m,t,d,mute,iv=[0,7,12]){ceBus();const c=ac(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mute?700:2600;
+function coGtr(m,t,d,mute,iv=[0,7,12]){if(SMP.ok){smpGtr(m,t,d,mute,iv,coKind);return}ceBus();const c=ac(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mute?700:2600;
   if(mute)coEnv(g,t,0.9,Math.min(d,0.16));else{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.9,t+0.004);g.gain.setValueAtTime(0.8,t+d*0.85);g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
   lp.connect(g).connect(CE.gin);iv.forEach(i=>[-6,6].forEach(dt=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=440*Math.pow(2,(m+i-69)/12);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+0.03)}))}
-function coClean(ms,t,v=0.3){const c=ac(),w=t-c.currentTime;ms.forEach((m,i)=>pluck(m,Math.max(0,w+i*0.012-0.02),v))}
+function coClean(ms,t,v=0.3,d=0){if(SMP.ok){smpClean(ms,t,v,d);return}const c=ac(),w=t-c.currentTime;ms.forEach((m,i)=>pluck(m,Math.max(0,w+i*0.012-0.02),v))}
 function ceStart(bpm,spb,fn,vis){ceStop();if(typeof met!=='undefined'&&met.on)metStop();const c=ac();ceBus();Object.assign(CE,{on:true,bpm,spb,step:0,fn,vis,q:[],next:c.currentTime+0.12});ceSched();CE.timer=setInterval(ceSched,25);CE.raf=requestAnimationFrame(ceDraw);
   try{if(navigator.wakeLock&&!CE.wl)navigator.wakeLock.request('screen').then(w=>{CE.wl=w}).catch(()=>{})}catch(e){}}
 function ceSched(){const c=ac();while(CE.next<c.currentTime+0.15){let r=null;try{r=CE.fn(CE.step,CE.next)}catch(e){}CE.q.push({t:CE.next,s:CE.step,r});CE.next+=60/CE.bpm/CE.spb;CE.step++}}
@@ -3112,15 +3147,20 @@ function actShred(cfg){const st={bpm:cfg.r0,bar:-1,lastUp:0};
     if(sub===0)click(t,beat===0?2:0);else if(cfg.subClk)click(t,-1);return {beat,bar,bpm:CE.bpm}};
   return {bpm:cfg.r0,spb:cfg.sub,fn,vis:(s,r)=>{const b=$('#coBeats');if(b)b.innerHTML=coDots(4,r.beat,[0]);const g=$('#coBig');if(g&&g.textContent!=String(r.bpm)){g.textContent=r.bpm;g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}
     const l=$('#coLab');if(l){const left=cfg.rb-(r.bar%cfg.rb);l.textContent=r.bpm>=cfg.r1?'Objectif atteint : tiens-le !':`+${cfg.rs} BPM dans ${left} mesure${left>1?'s':''}`}}}}
-function actJam(sk,t,bpm,mix){const Y=CO_STY[sk],n=Y.st,pr=Y.pr,gr=36+t,br=24+t<28?36+t:24+t;let lastCh=-1;
+function actJam(sk,t,bpm,mix){coKind=sk==='mc'||sk==='bd'||sk==='th'?'hi':'cr';const Y=CO_STY[sk],n=Y.st,pr=Y.pr,gr=36+t,br=24+t<28?36+t:24+t;let lastCh=-1;
   const fn=(s,tm)=>{const i=s%n,bar=Math.floor(s/n),ci=bar%pr.length,ch=pr[ci],stepD=60/CE.bpm/Y.spb,root=ch[0];
     if(mix.ck&&i%Y.spb===0)click(tm,i===0?2:0);
-    if(mix.dr){if(Y.K[i]==='x')coKick(tm);const sn=Y.S[i];if(sn==='x')coSnare(tm);else if(sn==='g')coSnare(tm,0.25);const h=Y.H[i];if(h==='x')coHat(tm,false,i%2?0.6:1);else if(h==='o')coHat(tm,true);else if(h==='c')coCrash(tm);if(i===0&&ci===0&&bar%(pr.length*2)===0)coCrash(tm)}
+    if(mix.dr){const td=tm+(Math.random()-0.5)*0.006,Lf=n/4,fl=bar%4===3&&i>=n-Lf;
+      if(i===0&&bar%4===0)coCrash(td);
+      if(fl){const sq=Lf>=4?['s','s','h','l']:Lf===3?['s','h','l']:['h','l'],k=sq[i-(n-Lf)],tv=0.75+0.25*(i-(n-Lf))/Lf;if(k==='s')coSnare(td,tv);else if(SMP.ok)smpPlay(k==='h'?'dr_htom':'dr_ltom',td,smpHum(0.8*tv));else coKick(td,0.6);if(i===n-Lf)coKick(td)}
+      else{if(Y.K[i]==='x')coKick(td);const sn=Y.S[i];if(sn==='x')coSnare(td);else if(sn==='g')coSnare(td,0.25);const h=Y.H[i];
+        if(h==='x')coHat(td,false,i%2?0.6:1);else if(h==='o')coHat(td,true);else if(h==='c'){if(!(i===0&&bar%4===0))coCrash(td)}
+        else if(h==='r'||h==='b'){if(SMP.ok)smpPlay(h==='b'?'dr_bell':smpRR(['dr_ride1','dr_ride2']),td,smpHum(h==='b'?0.4:0.32));else coHat(td,false,0.7)}}}
     if(mix.ba){if(Y.B==='walk'){if(i%3!==1){const w=[0,4,7,9,10,9,7,4],k=Math.floor(i/3)*2+(i%3===2?1:0);coBass(br+root+w[k],tm,stepD*(i%3===0?1.8:0.9))}}
       else{const b=Y.B[i];if(b==='x')coBass(br+root,tm,stepD*1.8);else if(b==='o')coBass(br+root+12,tm,stepD*1.5);else if(b==='5')coBass(br+root+7,tm,stepD*0.9)}}
     if(mix.gt){if(Y.G==='shuffle'){if(i%3!==1){const k=Math.floor(i/3)%2;coGtr(gr+root,tm,stepD*(i%3===0?1.8:0.9),true,[0,k?9:7])}}
-      else if(sk==='fk'){if(Y.G[i]==='x')coClean([gr+12+root,gr+19+root,gr+22+root,gr+27+root],tm,0.22)}
-      else if(sk==='pp'){if(Y.G[i]==='x'){const q=ch[1]==='m'?3:4;coClean([gr+12+root,gr+19+root,gr+24+root,gr+24+root+q],tm,0.25)}}
+      else if(sk==='fk'){if(Y.G[i]==='x')coClean([gr+12+root,gr+19+root,gr+22+root,gr+27+root],tm,0.22,stepD*1.2)}
+      else if(sk==='pp'){if(Y.G[i]==='x'){const q=ch[1]==='m'?3:4;coClean([gr+12+root,gr+19+root,gr+24+root,gr+24+root+q],tm,0.25,stepD*3.8)}}
       else{const g=Y.G[i];if(g==='O'){let L=1;while(i+L<n&&Y.G[i+L]==='.')L++;coGtr(gr+root,tm,stepD*Math.max(L,1.6),false)}else if(g==='m')coGtr(gr+root,tm,stepD,true,[0,7])}}
     return {ci,beat:Math.floor(i/Y.spb)}};
   return {bpm,spb:Y.spb,fn,vis:(s,r)=>{const b=$('#coBeats');if(b)b.innerHTML=coDots(4,r.beat,[0]);if(r.ci!==lastCh){lastCh=r.ci;$$('#coChords span').forEach((x,j)=>x.classList.toggle('on',j===r.ci))}}}}
@@ -3188,7 +3228,7 @@ function pcCoach(c){const box=$('#pcBody'),st=c.st,dm=S.log.filter(e=>e.d===toda
   box.innerHTML=head+tabs+`<div style="margin-top:12px">${body}</div><div class="card co-live" id="coLive" style="margin-top:12px"><div id="coStage"><div class="co-idle small mute">Branche ta guitare, mets un casque si tu peux, et lance quand tu es prêt.</div></div>
     <div class="co-prog"><i id="coProg" style="width:0%"></i></div><div class="row sp" style="margin-top:6px"><span class="small mute" id="coNext"></span><button class="chip" id="coSkip" hidden>Passer ▸</button><span style="flex:1"></span><b id="coTime" class="co-time">0:00</b></div><p class="co-msg" id="coMsg"></p>
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><button class="btn pri co-go" id="coGo" data-l="${goL}">▶ ${goL}</button>${CO.tab==='shred'?'<button class="btn" id="coRec" hidden>✓ Propre</button>':''}<button class="btn" id="coEnd" hidden>■ Fin</button></div></div>
-    <p class="hint">Les sons (clic, batterie, basse, guitare) sont fabriqués en direct par ton navigateur : rien à télécharger, aucun droit d’auteur. Avec un casque, la latence est plus faible.</p>`;
+    <p class="hint">Les jams utilisent de vrais instruments enregistrés, libres de droits (licence CC0) : batterie Virtuosity Drums (Versilian Studios et Karoryfer Samples), guitare Black And Green Guitars et basse Black And Blue Basses (Karoryfer Samples). La guitare passe dans un ampli simulé, enregistrée deux fois à gauche et à droite comme sur un vrai album. Avec un casque, la latence est plus faible.</p>`;
   coachStop();RUN.label='';
   $('#coSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;CO.tab=b.dataset.t;pcCoach(c)};
   $$('#pcBody .co-step').forEach(w=>{const r=w.querySelector('input'),v=w.querySelector('b'),set=x=>{r.value=Math.max(40,Math.min(240,x));v.textContent=r.value;r.onchange&&r.onchange()};r.oninput=()=>{v.textContent=r.value};w.onclick=e=>{const b=e.target.closest('[data-d]');if(b)set(+r.value+ +b.dataset.d)}});
@@ -3210,7 +3250,8 @@ function pcCoach(c){const box=$('#pcBody'),st=c.st,dm=S.log.filter(e=>e.d===toda
     else if(CO.tab==='shred'){const cfg={scale:CO.scale,sub:CO.sub,r0:CO.r0,r1:Math.max(CO.r0,CO.r1),rs:CO.rs,rb:CO.rb,subClk:CO.subClk},nm=CO_SCALES.find(x=>x[0]===CO.scale)[1];RUN.label=RUN.label||`Shred ${nm}`;
       coRun([{k:'Shred',t:nm+' en '+coName(tk)+', '+CO_SUBS.find(x=>x[0]===CO.sub)[1].toLowerCase(),bpm:CO.r0,mk:()=>actShred(cfg)}],true);$('#coRec').hidden=false}
     else{const Y=CO_STY[CO.style];RUN.label=`Jam ${Y.n}`;coRun([{k:'Jam',t:Y.n+' en '+coName(tk),bpm:CO.jbpm,chords:Y.pr.map(ch=>coChordLab(tk,ch)),mk:()=>actJam(CO.style,tk,CO.jbpm,COACH.mix)}],true)}};
-  $('#coGo').onclick=()=>coToggle(start);$('#coSkip').onclick=()=>{if(!RUN.on||RUN.free||RUN.i>=RUN.steps.length-1)return;ceStop();RUN.rest=false;RUN.paused=false;RUN.i++;coStepGo();coBtns()};
+  if(CO.tab==='jam')smpLoad();
+  $('#coGo').onclick=()=>{const b=$('#coGo');if(!RUN.on&&(CO.tab==='jam'||CO.tab==='seance')&&!SMP.ok&&SMP.st!=='err'){b.disabled=true;b.textContent='Chargement des instruments…';smpLoad(p=>{b.textContent='Chargement des instruments… '+Math.round(p*100)+' %'}).then(()=>{b.disabled=false;if(SMP.st==='err')toast('Sons réels indisponibles hors ligne : sons de synthèse à la place');coToggle(start)});return}coToggle(start)};$('#coSkip').onclick=()=>{if(!RUN.on||RUN.free||RUN.i>=RUN.steps.length-1)return;ceStop();RUN.rest=false;RUN.paused=false;RUN.i++;coStepGo();coBtns()};
   $('#coEnd').onclick=()=>{if(RUN.el>=30)coDone();else{coachStop();pcCoach(c)}}}
 
 /* ---------- SCÈNES DU MONDE ---------- */
