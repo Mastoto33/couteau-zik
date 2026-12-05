@@ -65,8 +65,22 @@ La clé Anthropic reste sur le serveur : elle n'apparaît jamais dans le site.
 3. Tu es connecté : tes données se synchronisent toutes seules (« ☁ Synchronisé » dans Parcours).
 4. Ouvre une fiche artiste du catalogue › **Remplir automatiquement** : Wikipédia, MusicBrainz et Claude complètent la fiche.
 
+## 8. Activer les comptes pro et les Sorties
+
+1. Menu **SQL Editor** › **New query** : copie tout le contenu de `supabase/sorties.sql`, colle-le, puis **Run**. Les tables `venues` (pages des lieux), `events` (concerts), `reports` (signalements) et `admins` apparaissent.
+2. Crée ton propre compte sur le site si ce n'est pas déjà fait.
+3. Deviens administrateur : dans une nouvelle requête, lance cette ligne en remplaçant l'adresse par la tienne :
+   `insert into public.admins (user_id) select id from auth.users where email = 'ton@email.fr' on conflict do nothing;`
+4. Recharge le site : dans **Sorties** › **Espace pro**, une partie **Administration** liste les demandes de compte pro à valider et les signalements.
+
+Comment ça marche :
+- Tout compte est un **compte public**. Un lieu ou un organisateur fait une **demande de compte pro** depuis Sorties › Espace pro.
+- Tant que tu ne l'as pas validée, sa page reste invisible et il ne peut rien publier. Une fois validée, il ajoute ses concerts (avec un bouton « Dupliquer » pour les dates récurrentes), qui apparaissent dans l'agenda et sur la carte.
+- La carte utilise OpenStreetMap (gratuit, sans clé). L'adresse d'un lieu est placée sur la carte grâce au service Nominatim d'OpenStreetMap.
+
 ## Si quelque chose bloque
 
 - **Pas d'e-mail reçu** : regarde les spams, puis l'étape 3 (SMTP).
 - **« Connecte-toi pour générer des fiches »** : tu n'es pas connecté sur cet appareil.
+- **« La base n’a pas encore les tables des sorties »** : lance `supabase/sorties.sql` (étape 8).
 - **« Le service de génération ne répond pas »** : vérifie le secret `ANTHROPIC_API_KEY` et le crédit Anthropic. Les journaux de la fonction se trouvent dans **Edge Functions** › `generate` › **Logs**.
