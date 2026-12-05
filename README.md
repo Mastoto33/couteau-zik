@@ -6,7 +6,7 @@ Le couteau suisse du musicien, dans une seule page web.
 - **Théorie** : gammes, modes, positions de la penta, degrés et accords, cercle des quintes, conseil du jour.
 - **Map** : 134 styles musicaux en carte généalogique, en arbre et en liste, chacun avec sa présentation.
 - **Biblio** : catalogue de 335 artistes pré-remplis et « Ma biblio » perso, fiches façon wiki (albums, accordages, tonalités, matos), songbook avec détection de tonalité et transposition, base du matos.
-- **Parcours** : profil de musicien, niveaux et XP, badges, objectifs par étapes, journal de pratique, jeux d'oreille, portfolio.
+- **Parcours** : profil de musicien, portrait musical (test en 32 affirmations : 4 familles, 16 portraits, groupes et styles proches), niveaux et XP, badges, objectifs par étapes, journal de pratique, jeux d'oreille, portfolio.
 
 Sans compte, les données restent dans le navigateur. Avec un compte (voir `SETUP.md`), elles sont synchronisées sur tous les appareils, et les fiches générées par Claude alimentent un catalogue commun.
 
