@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths: [index.html, tools/disco.mjs]
   schedule:
-    - cron: '47 4 * * 3'
+    - cron: '47 4 * * *'
 
 permissions:
   contents: write

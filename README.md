@@ -19,6 +19,6 @@ Sans compte, les données restent dans le navigateur. Avec un compte (voir `SETU
 - `confidentialite.html` : politique de confidentialité (deux champs à compléter).
 - `SETUP.md` : guide de mise en route des comptes.
 
-Les discographies du catalogue sont collectées chaque semaine sur MusicBrainz par une GitHub Action (`tools/disco.mjs` → `disco.json`), comme les logos et photos (`tools/media.mjs` → `media.json`).
+Les discographies du catalogue sont collectées chaque jour sur MusicBrainz par une GitHub Action (`tools/disco.mjs` → `disco.json`), comme les logos et photos (`tools/media.mjs` → `media.json`).
 
 Sources en ligne utilisées par la version hébergée : Wikipédia (présentations), MusicBrainz (discographies, titres) et Cover Art Archive (pochettes).
