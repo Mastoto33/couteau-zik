@@ -28,4 +28,5 @@ UI3 = {
 "Un test ludique en quelques minutes : ta famille, ton portrait et les groupes qui te ressemblent":"A fun test in a few minutes: your family, your portrait and the bands like you",
 "▶ Écouter":"▶ Listen",
 "Passer":"Skip","Continuer":"Continue","Concerts à":"Gigs in","Sorties":"Gigs","Mon espace":"My space","Portrait musical":"Music portrait","Concerts et événements":"Gigs and events","Moi":"Me",
+"Joue":"Play","Découvre":"Discover","Sors":"Go out","Accordeur, exercices, coach":"Tuner, exercises, coach","Groupes, styles, scènes du monde":"Bands, styles, world scenes","Les concerts près de chez toi":"Gigs near you","changer":"change","Lieu ou groupe":"Venue or band","Explore tes styles":"Explore your styles","Tous les styles →":"All styles →","Un groupe, un style, une ville…":"A band, a style, a city…","Un de tes groupes":"One of your bands",
 }
