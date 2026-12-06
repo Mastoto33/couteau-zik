@@ -1,6 +1,6 @@
 /* COUTEAU ZIK — service worker : le site marche sans réseau (outils, théorie, morceaux, fiches déjà vues) */
 const V = 'cz-v1';
-const CORE = ['./', 'index.html', 'config.js', 'site.webmanifest', 'favicon.svg', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CORE = ['./', 'index.html', 'config.js', 'site.webmanifest', 'favicon.svg', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'icon-maskable-512.png'];
 const MAX_IMG = 150;
 
 self.addEventListener('install', e => {
