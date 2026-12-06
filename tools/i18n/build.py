@@ -1,7 +1,7 @@
 import json,re,sys,importlib.util
 sys.path.insert(0,'/home/claude/i18n')
 D={}
-for mod in ['ui','ui2','content']:
+for mod in ['ui','ui2','ui3','content']:
     try:
         m=importlib.import_module(mod)
         for k in dir(m):
