@@ -2,12 +2,15 @@
 
 Joue. Découvre. Sors. L’app des musiciens et de leur scène, dans une seule page web.
 
-- **Studio** : accordeur au micro (guitare 6/7 cordes, basse 4/5 cordes, accordages Drop et perso), clavier (piano, guitare, son doux) avec enregistreur, dictaphone voix avec détection de tonalité, métronome.
-- **Théorie** : gammes, modes, positions de la penta, degrés et accords, cercle des quintes, conseil du jour.
-- **Map** : 134 styles musicaux en carte généalogique, en arbre et en liste, chacun avec sa présentation.
-- **Biblio** : catalogue de 335 artistes pré-remplis et « Ma biblio » perso, fiches façon wiki (albums, accordages, tonalités, matos), songbook avec détection de tonalité et transposition, base du matos.
-- **Sorties** : agenda et carte des concerts (OpenStreetMap) publiés par les comptes pro (salles, bars, festivals, assos, organisateurs), filtres (ce soir, ce week-end, gratuit, près de moi, style), recommandations « Pour toi » selon tes groupes suivis, ton portrait et tes styles, « J’y vais » et ajout au calendrier. Espace pro : demande de compte, page du lieu, agenda avec dates récurrentes ; validation et signalements par un administrateur.
-- **Moi** : profil de musicien (instruments, styles, groupes favoris, lien de profil à partager), portrait musical (test en 32 affirmations : 4 familles, 16 portraits, groupes et styles proches), progression (niveau, XP et badges, coach d'entraînement avec exercices au clic, gammes en shred à tempo progressif et jams par style générés dans le navigateur, objectifs par étapes, journal de pratique, jeux d'oreille) et portfolio.
+L'app est organisée en cinq onglets, dans le même ordre pour tous :
+
+- **Accueil** : court et adapté au profil (séance du jour, reprendre, raccourcis à personnaliser, groupe à découvrir ; concerts et portrait pour les non-musiciens).
+- **Joue** : *Outils* (accordeur au micro pour guitare 6/7 cordes et basse 4/5 cordes, accordages Drop et perso, métronome, cordes, clavier avec enregistreur, dictaphone avec détection de tonalité), *Apprendre* (gammes, modes, positions de la penta, degrés et accords, cercle des quintes, conseil du jour), *S'entraîner* (coach avec exercices au clic, gammes en shred à tempo progressif et jams par style, exercices, jeux d'oreille), *Morceaux* (songbook avec détection de tonalité et transposition).
+- **Découvre** : *Groupes* (catalogue de plus de 500 artistes et favoris, fiches façon wiki), *Styles* (134 styles en carte généalogique, en arbre et en liste), *Pays* (scènes metal du monde), *Matos*, *Portrait* (test en 32 affirmations : 4 familles, 16 portraits, groupes et styles proches).
+- **Sors** : agenda et carte des concerts (OpenStreetMap) publiés par les comptes pro, filtres (ce soir, ce week-end, gratuit, près de moi, style), recommandations « Pour toi », « J’y vais » et ajout au calendrier.
+- **Moi** : *Profil* (instruments, styles, groupes favoris, lien à partager), *Progression* (niveau, XP et badges, objectifs, journal de pratique), *Portfolio*, *Espace pro* (demande de compte, page du lieu, agenda avec dates récurrentes ; validation et signalements par un administrateur).
+
+Chaque écran a son adresse (`#joue/outils`, `#decouvre/pays`, `#moi/pro`…) ; les anciennes (`#studio`, `#morceaux`, `#map`…) mènent au bon onglet.
 
 Sans compte, les données restent dans le navigateur. Avec un compte (voir `SETUP.md`), elles sont synchronisées sur tous les appareils, et les fiches générées par Claude alimentent un catalogue commun.
 
