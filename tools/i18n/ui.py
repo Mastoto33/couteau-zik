@@ -151,7 +151,7 @@ UI = {
 "Discographie (un album par ligne : # – Titre)":"Discography (one album per line: # – Title)","Un album par ligne : # – Frail Words Collapse":"One album per line: # – Frail Words Collapse",
 "Ajouter un genre":"Add a genre","Ajouter une tonalité":"Add a key","+ ex. Do mineur":"+ e.g. C minor","ex. En activité":"e.g. Active",
 "Source : Blabbermouth, Planet Rock":"Source: Blabbermouth, Planet Rock","Source : Ultimate Classic Rock, Metal Injection":"Source: Ultimate Classic Rock, Metal Injection",
-"Infos : Catalogue COUTEAU ZIK, vérifié le # décembre #":"Info: COUTEAU ZIK catalogue, checked on # December #",
+"Infos : Catalogue ZCENE, vérifié le # décembre #":"Info: ZCENE catalogue, checked on # December #",
 "Thèmes des paroles :":"Lyrical themes:","Anecdote :":"Trivia:","Statut :":"Status:",
 "✓ Fiche complète":"✓ Full profile","Wikipédia ↗":"Wikipedia ↗",
 "Trois guitares":"Three guitars","Galop en palm mute":"Palm-muted gallop","Deux ou trois guitares harmonisées à la tierce":"Two or three guitars harmonised in thirds",

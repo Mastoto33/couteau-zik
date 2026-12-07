@@ -1,4 +1,4 @@
-// Collecte des logos et photos de groupes pour COUTEAU ZIK.
+// Collecte des logos et photos de groupes pour ZCENE.
 // Lancé par .github/workflows/media.yml (serveurs GitHub) : lit la liste des groupes dans index.html,
 // interroge TheAudioDB (logos, photos, fanart) et Deezer (photo), puis écrit media.json.
 // Incrémental : un groupe déjà trouvé est revérifié tous les 60 jours, un groupe introuvable tous les 14 jours.
@@ -30,7 +30,7 @@ for (const k of Object.keys(out.a)) if (!bands.has(k)) delete out.a[k];
 async function getJSON(url, tries = 3) {
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: { 'user-agent': 'CouteauZik/1.0 (https://mastoto33.github.io/couteau-zik/)' } });
+      const r = await fetch(url, { headers: { 'user-agent': 'ZCENE/1.0 (https://mastoto33.github.io/couteau-zik/)' } });
       if (r.status === 429) { await sleep(15000); continue; }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.json();

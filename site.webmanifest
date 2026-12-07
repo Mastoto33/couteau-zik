@@ -1,7 +1,7 @@
 {
-  "name": "COUTEAU ZIK",
-  "short_name": "Couteau Zik",
-  "description": "Le couteau suisse du musicien",
+  "name": "ZCENE",
+  "short_name": "ZCENE",
+  "description": "Joue. Découvre. Sors.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f4f4",

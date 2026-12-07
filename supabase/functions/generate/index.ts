@@ -1,4 +1,4 @@
-// COUTEAU ZIK — fonction serveur « generate »
+// ZCENE — fonction serveur « generate »
 // Génère une fiche artiste ou album avec Claude, la met en cache dans le catalogue partagé,
 // et applique un quota quotidien par utilisateur. La clé API Anthropic reste côté serveur.
 import { createClient } from "jsr:@supabase/supabase-js@2";

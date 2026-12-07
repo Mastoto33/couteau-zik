@@ -1,6 +1,6 @@
-# COUTEAU ZIK
+# ZCENE
 
-Le couteau suisse du musicien, dans une seule page web.
+Joue. Découvre. Sors. L’app des musiciens et de leur scène, dans une seule page web.
 
 - **Studio** : accordeur au micro (guitare 6/7 cordes, basse 4/5 cordes, accordages Drop et perso), clavier (piano, guitare, son doux) avec enregistreur, dictaphone voix avec détection de tonalité, métronome.
 - **Théorie** : gammes, modes, positions de la penta, degrés et accords, cercle des quintes, conseil du jour.
