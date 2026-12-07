@@ -1,4 +1,4 @@
-// COUTEAU ZIK — configuration des comptes (voir SETUP.md).
+// ZCENE — configuration des comptes (voir SETUP.md).
 // URL du projet Supabase et clé « anon public » : publiques par conception,
 // la sécurité repose sur les règles d'accès (Row Level Security) de la base.
 // Ne mets JAMAIS la clé « service_role » ici.

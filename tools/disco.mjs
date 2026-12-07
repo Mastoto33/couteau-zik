@@ -1,4 +1,4 @@
-// Discographies des groupes du catalogue pour COUTEAU ZIK.
+// Discographies des groupes du catalogue pour ZCENE.
 // Lancé par .github/workflows/disco.yml (serveurs GitHub) : lit la liste des groupes dans index.html,
 // interroge MusicBrainz (albums studio, avec l'identifiant qui sert aux pochettes) et écrit disco.json.
 // Incrémental : un groupe trouvé est revérifié tous les 30 jours, un groupe introuvable tous les 14 jours.
@@ -9,7 +9,7 @@ const DAY = 864e5, NOW = Date.now();
 const LIMIT = +(process.env.DISCO_LIMIT || 1000);
 const FORCE = process.env.DISCO_FORCE === '1';
 const BUDGET = +(process.env.DISCO_MINUTES || 45) * 60e3;            // on s'arrête à temps pour que le job publie ce qui est fait
-const UA = 'CouteauZik/1.0 (https://mastoto33.github.io/couteau-zik/)';
+const UA = 'ZCENE/1.0 (https://mastoto33.github.io/couteau-zik/)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const akey = s => String(s || '').trim().toLowerCase();

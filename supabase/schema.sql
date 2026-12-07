@@ -1,4 +1,4 @@
--- COUTEAU ZIK — schéma de la base Supabase
+-- ZCENE — schéma de la base Supabase
 -- À coller dans Supabase › SQL Editor › New query, puis « Run ».
 
 -- 1. Données personnelles de chaque utilisateur (biblio, parcours, réglages)

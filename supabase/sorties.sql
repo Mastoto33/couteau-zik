@@ -1,4 +1,4 @@
--- COUTEAU ZIK — comptes pro et « Sorties & événements »
+-- ZCENE — comptes pro et « Sorties & événements »
 -- À coller dans Supabase › SQL Editor › New query, puis « Run » (après schema.sql).
 -- Le script peut être relancé sans risque.
 --

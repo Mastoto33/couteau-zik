@@ -1,4 +1,4 @@
-# Mettre en route les comptes de COUTEAU ZIK
+# Mettre en route les comptes de ZCENE
 
 Durée : environ 20 minutes. Tant que ces étapes ne sont pas faites, le site fonctionne quand même, sans comptes : les données restent dans le navigateur de chacun.
 
